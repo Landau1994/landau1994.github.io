@@ -190,6 +190,15 @@ photos:
 - [腾讯混元](https://hunyuan.tencent.com/) - 腾讯大模型
 - [讯飞星火](https://xinghuo.xfyun.cn/) - 科大讯飞大模型
 
+### 通用智能体
+- [OpenAI Codex](https://openai.com/codex/) - OpenAI 编码智能体
+- [Google Antigravity](https://antigravity.google/) - Google 智能体优先的开发平台
+- [DeepSeek Harness](https://www.deepseek.com/harness/) - DeepSeek 开源 Agent harness
+  - [GitHub](https://github.com/deepseek-ai/deepseek-harness) - 开源仓库
+- [Tencent WorkBuddy](https://www.workbuddy.ai/) - 腾讯 AI 办公 Agent 工作台
+- [Z.ai ZCode](https://zcode.z.ai/) - Z.ai 官方 GLM Agent harness
+- [Kimi Agent](https://www.kimi.com/agent) - 月之暗面 Kimi 智能体
+
 ### 开源模型社区
 - [Hugging Face](https://huggingface.co/) - 最大的开源模型社区
   - [Hugging Face Models](https://huggingface.co/models) - 模型库
