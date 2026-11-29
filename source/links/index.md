@@ -33,13 +33,43 @@ photos:
 - [bioRxiv](https://www.biorxiv.org/) - 生物学预印本服务器
 - [arXiv](https://arxiv.org/) - 物理、数学、计算机科学预印本
 
-### 顶级期刊
+### 主流期刊
+
 - [Nature](https://www.nature.com/)
+  - [Nature Genetics](https://www.nature.com/ng/) - 遗传学
+  - [Nature Methods](https://www.nature.com/nmeth/) - 方法学
+  - [Nature Biotechnology](https://www.nature.com/nbt/) - 生物技术
+  - [Nature Medicine](https://www.nature.com/nm/) - 转化医学
+  - [Nature Communications](https://www.nature.com/ncomms/) - 综合
+  - [Nature Reviews Genetics](https://www.nature.com/nrg/) - 综述
 - [Science](https://www.science.org/)
+  - [Science Advances](https://www.science.org/journal/sciadv) - 综合
+  - [Science Translational Medicine](https://www.science.org/journal/scitranslmed) - 转化医学
+  - [Science Immunology](https://www.science.org/journal/sciimmunol) - 免疫学
+  - [Science Signaling](https://www.science.org/journal/scisignal) - 信号传导
 - [Cell](https://www.cell.com/)
-- [Nature Methods](https://www.nature.com/nmeth/) - 方法学期刊
-- [Genome Biology](https://genomebiology.biomedcentral.com/)
-- [Bioinformatics](https://academic.oup.com/bioinformatics)
+  - [Cell Genomics](https://www.cell.com/cell-genomics/home) - 基因组学
+  - [Cell Systems](https://www.cell.com/cell-systems/home) - 系统生物学
+  - [Molecular Cell](https://www.cell.com/molecular-cell/home) - 分子生物学
+  - [Cell Reports](https://www.cell.com/cell-reports/home) - 综合
+  - [Cell Metabolism](https://www.cell.com/cell-metabolism/home) - 代谢
+
+#### 生物信息学与基因组学
+
+- [Nucleic Acids Research](https://academic.oup.com/nar) - 核酸研究（NAR）
+- [Genome Biology](https://genomebiology.biomedcentral.com/) - 基因组学
+- [Genome Research](https://genome.cshlp.org/) - 基因组学
+- [Bioinformatics](https://academic.oup.com/bioinformatics) - 生物信息学
+- [Briefings in Bioinformatics](https://academic.oup.com/bib) - 生信综述
+- [BMC Bioinformatics](https://bmcbioinformatics.biomedcentral.com/) - 生信方法
+
+#### 医学与临床
+
+- [NEJM](https://www.nejm.org/) - 新英格兰医学杂志
+- [The Lancet](https://www.thelancet.com/) - 柳叶刀
+- [JAMA](https://jamanetwork.com/) - 美国医学会杂志
+
+> 信息学与医学专业期刊（NAR、Bioinformatics、NEJM 等）同样常刊载生信方法与应用文章，选刊时不必只盯 CNS。
 
 ---
 
