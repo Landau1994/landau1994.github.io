@@ -37,4 +37,4 @@ photos:
 
 #### 关于作者
 
-生物信息学博士。知乎主页[https://www.zhihu.com/people/landau1994]。
+生物信息学博士。知乎主页：[https://www.zhihu.com/people/landau1994](https://www.zhihu.com/people/landau1994)；谷歌学术主页：[Google Scholar](https://scholar.google.com/citations?user=_sPu0NgAAAAJ&hl=en)。
