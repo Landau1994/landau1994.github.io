@@ -12,7 +12,7 @@ description:
 photos:
 ---
 
-![计算生物学/生物信息学家成长之路](/images/combio_roadmap.png)
+![计算生物学/生物信息学家成长之路](/images/combio_roadmap.webp)
 
 #### 以下摘录有趣、有意义、有影响力的链接
 

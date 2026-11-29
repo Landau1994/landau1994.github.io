@@ -118,9 +118,5 @@ comments:
 server_name:
 server_url:
 
-  
-mathjax:
-  enable: true
-
 ## Baidu ziyuan auto-commit. see https://ziyuan.baidu.com/
 baidu_auto_push: false

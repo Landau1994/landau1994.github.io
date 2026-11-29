@@ -8,7 +8,7 @@ authorDesc: An apprentice in bioinformatics
 mathjax: true
 date: 2026-02-25
 categories:
-  - note
+  - others
 tags:
   - 生物信息学
   - 资源导航

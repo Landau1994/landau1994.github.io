@@ -26,21 +26,19 @@ archive_dir: archives
 category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
-skip_render:
-  - README.md
 
 # Writing
 new_post_name: :title.md # File name of new posts
 default_layout: post
 titlecase: false # Transform title into titlecase
 external_link.enable: true # Open external links in new tab
-filename_case: 0s
+filename_case: 0
 render_drafts: false
 post_asset_folder: false
 relative_link: false
 future: true
+syntax_highlighter: highlight.js
 highlight:
-  enable: false
   line_number: false
   auto_detect: false
   tab_replace: false
@@ -56,7 +54,6 @@ index_generator:
   
 # Category & Tag
 default_category: genomics
-defatul_tag: genomics
 category_map:
    基因组学: genomics
    编程实践: implementation
@@ -144,3 +141,11 @@ mermaid:
 # Pandoc renderer settings
 pandoc:
   timeout: 60000
+  # Emit \(...\) / \[...\] instead of pandoc's HTML approximations, so
+  # hexo-filter-mathjax typesets every formula into consistent SVG.
+  # Disable pandoc's YAML metadata block: a `---` horizontal rule in the body
+  # would otherwise be parsed as metadata and abort the render.
+  args:
+    - --mathjax
+    - -f
+    - markdown-yaml_metadata_block
