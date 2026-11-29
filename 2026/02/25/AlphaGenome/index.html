@@ -30,17 +30,7 @@
 
 <meta name="keywords" content="AlphageGenome,Unet">
 
-<meta name="description " content="关注从数据和模型中获取生物知识的博客">
-
-    <script type="text/x-mathjax-config">
-        MathJax.Hub.Config({
-            tex2jax: {
-                inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                processEscapes: true
-            }
-        });
-    </script>
-
+<meta name="description" content="关注从数据和模型中获取生物知识的博客">
 
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
@@ -58,11 +48,7 @@
 
     
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><style>mjx-container[jax="SVG"] {
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
 
@@ -245,7 +231,7 @@ mjx-container[display="true"] + br {
         <li><a href="/">最近</a></li>
         
             
-                <li class="">
+                <li class="active">
                     <a href="/categories/genomics" data-name="基因组学">基因组学</a>
                 </li>
             
@@ -295,28 +281,48 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title">AlphaGenome 简介</h2>
             <div class="post-meta">
-                本文共计3480个字 |
+                本文共计3715个字 |
                 您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
             </div>
         </div>
         <div class="post-content markdown-body">
-            <h1 id="nature-2026-advancing-regulatory-variant-effect-prediction-with-alphagenome">Nature 2026 Advancing regulatory variant effect prediction with AlphaGenome</h1>
+            <h1 id="nature-2026-advancing-regulatory-variant-effect-prediction-with-alphagenome">Nature
+2026 Advancing regulatory variant effect prediction with
+AlphaGenome</h1>
 <h2 id="quick-summary">Quick Summary</h2>
 <blockquote>
-<p>AlphaGenome 是由 Google DeepMind 开发并发表于 <em>Nature</em> 的一种统一的深度学习模型，旨在解决基因组序列建模中“长距离上下文”与“高分辨率预测”之间的权衡难题。该模型接受 <strong>1 Mb</strong> 的 DNA 序列作为输入，能够以 <strong>单碱基分辨率</strong> 同时预测 5,930 个（人类）和 1,128 个（小鼠）功能基因组轨道，涵盖基因表达、剪接（位点、使用率及连接）、染色质可及性、组蛋白修饰、转录因子结合以及 3D 染色体接触图谱。在 26 项变异效应预测（VEP）基准测试中，AlphaGenome 在 <strong>25 项</strong> 上达到或超过了现有的最佳模型（SOTA），并展示了在解释罕见病和癌症（如 T-ALL 中的 <em>TAL1</em> 增强子突变）非编码区变异机制方面的强大能力。</p>
+<p>AlphaGenome 是由 Google DeepMind 开发并发表于 <em>Nature</em>
+的一种统一的深度学习模型，旨在解决基因组序列建模中“长距离上下文”与“高分辨率预测”之间的权衡难题。该模型接受
+<strong>1 Mb</strong> 的 DNA 序列作为输入，能够以
+<strong>单碱基分辨率</strong> 同时预测 5,930 个（人类）和 1,128
+个（小鼠）功能基因组轨道，涵盖基因表达、剪接（位点、使用率及连接）、染色质可及性、组蛋白修饰、转录因子结合以及
+3D 染色体接触图谱。在 26 项变异效应预测（VEP）基准测试中，AlphaGenome 在
+<strong>25 项</strong>
+上达到或超过了现有的最佳模型（SOTA），并展示了在解释罕见病和癌症（如
+T-ALL 中的 <em>TAL1</em>
+增强子突变）非编码区变异机制方面的强大能力。</p>
 </blockquote>
 <h2 id="key-points">Key Points</h2>
 <ul>
-<li><p><strong>统一的全能架构</strong>：在一个模型中同时实现了长序列建模（1 Mb 上下文）和单碱基输出精度，打破了以往模型（如 Enformer 牺牲分辨率，SpliceAI 牺牲长度）的局限。</p></li>
-<li><p><strong>SOTA 性能</strong>：在 22/24 个基因组轨道预测任务和 25/26 个变异效应预测任务中表现优于现有最佳模型（包括 Borzoi, Orca, Pangolin 等）。</p></li>
-<li><p><strong>剪接预测的突破</strong>：不仅预测剪接位点，还引入了直接预测 <strong>剪接连接（Splice Junctions）</strong> 的机制，能更准确地识别外显子跳跃等复杂剪接变异。</p></li>
-<li><p><strong>高效蒸馏</strong>：通过“预训练+蒸馏”策略，将大型集成模型的知识压缩到单个学生模型中，在单个 GPU 上推理时间小于 1 秒，大幅降低了应用门槛。</p></li>
+<li><p><strong>统一的全能架构</strong>：在一个模型中同时实现了长序列建模（1
+Mb 上下文）和单碱基输出精度，打破了以往模型（如 Enformer
+牺牲分辨率，SpliceAI 牺牲长度）的局限。</p></li>
+<li><p><strong>SOTA 性能</strong>：在 22/24 个基因组轨道预测任务和 25/26
+个变异效应预测任务中表现优于现有最佳模型（包括 Borzoi, Orca, Pangolin
+等）。</p></li>
+<li><p><strong>剪接预测的突破</strong>：不仅预测剪接位点，还引入了直接预测
+<strong>剪接连接（Splice Junctions）</strong>
+的机制，能更准确地识别外显子跳跃等复杂剪接变异。</p></li>
+<li><p><strong>高效蒸馏</strong>：通过“预训练+蒸馏”策略，将大型集成模型的知识压缩到单个学生模型中，在单个
+GPU 上推理时间小于 1 秒，大幅降低了应用门槛。</p></li>
 </ul>
 <h2 id="methods">Methods</h2>
 <h3 id="data">Data</h3>
 <ul>
-<li><p><strong>训练数据</strong>：来自 ENCODE, GTEx, FANTOM5, 4D Nucleome 等项目的公开数据。</p></li>
-<li><p><strong>涵盖模态</strong>：RNA-seq, CAGE, PRO-cap, DNase-seq, ATAC-seq, ChIP-seq (TF &amp; Histone), Hi-C/Micro-C。</p></li>
+<li><p><strong>训练数据</strong>：来自 ENCODE, GTEx, FANTOM5, 4D
+Nucleome 等项目的公开数据。</p></li>
+<li><p><strong>涵盖模态</strong>：RNA-seq, CAGE, PRO-cap, DNase-seq,
+ATAC-seq, ChIP-seq (TF &amp; Histone), Hi-C/Micro-C。</p></li>
 <li><p><strong>物种</strong>：人类 (hg38) 和 小鼠 (mm10)。</p></li>
 </ul>
 <h3 id="model-architecture">Model Architecture</h3>
@@ -324,23 +330,38 @@ mjx-container[display="true"] + br {
 <li><p><strong>主干</strong>：U-Net 风格的编码器-解码器架构 。</p>
 <ul>
 <li><p><strong>Encoder</strong>：卷积层将 1 Mb 序列下采样。</p></li>
-<li><p><strong>Transformer Tower</strong>：处理长距离依赖关系，并生成用于预测接触图谱的 2D 嵌入。</p></li>
-<li><p><strong>Decoder</strong>：通过跳跃连接（Skip connections）将特征上采样回 1 bp 分辨率。</p></li>
+<li><p><strong>Transformer
+Tower</strong>：处理长距离依赖关系，并生成用于预测接触图谱的 2D
+嵌入。</p></li>
+<li><p><strong>Decoder</strong>：通过跳跃连接（Skip
+connections）将特征上采样回 1 bp 分辨率。</p></li>
 </ul></li>
-<li><p><strong>输出头</strong>：针对不同模态在不同分辨率（1 bp, 128 bp, 2048 bp）输出预测结果。特别设计了能够捕捉供体-受体相互作用的剪接连接预测头 。</p></li>
+<li><p><strong>输出头</strong>：针对不同模态在不同分辨率（1 bp, 128 bp,
+2048
+bp）输出预测结果。特别设计了能够捕捉供体-受体相互作用的剪接连接预测头
+。</p></li>
 </ul>
 <h3 id="training-strategy">Training Strategy</h3>
 <ul>
 <li><p><strong>两阶段训练</strong>：</p>
 <ol type="1">
-<li><p><strong>预训练 (Pre-training)</strong>：在 8 个 TPUv3 核心上进行序列并行训练，学习预测实验轨道数据 。</p></li>
-<li><p><strong>蒸馏 (Distillation)</strong>：训练一个学生模型来模仿“全折叠（all-fold）”教师模型集成的预测。此阶段引入了更强的增强策略（如随机突变），显著提升了模型的鲁棒性和变异效应预测能力 。</p></li>
+<li><p><strong>预训练 (Pre-training)</strong>：在 8 个 TPUv3
+核心上进行序列并行训练，学习预测实验轨道数据 。</p></li>
+<li><p><strong>蒸馏
+(Distillation)</strong>：训练一个学生模型来模仿“全折叠（all-fold）”教师模型集成的预测。此阶段引入了更强的增强策略（如随机突变），显著提升了模型的鲁棒性和变异效应预测能力
+。</p></li>
 </ol></li>
 </ul>
 <h2 id="results">Results</h2>
 <table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th><strong>Metric</strong></th>
 <th><strong>Value (AlphaGenome)</strong></th>
 <th><strong>Baseline (SOTA)</strong></th>
@@ -348,31 +369,31 @@ mjx-container[display="true"] + br {
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>VEP Benchmarks</td>
 <td><strong>25/26</strong></td>
 <td>-</td>
 <td>在 26 项变异效应预测基准中，25 项达到或超越 SOTA</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Gene Expr LFC (Pearson r)</td>
 <td><strong>+14.7%</strong></td>
 <td>(vs Borzoi)</td>
 <td>细胞类型特异性基因表达预测的相对提升</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Contact Map (Pearson r)</td>
 <td><strong>+6.3%</strong></td>
 <td>(vs Orca)</td>
 <td>3D 基因组接触图谱预测的相对提升</td>
 </tr>
-<tr class="even">
+<tr>
 <td>eQTL Sign Prediction (auROC)</td>
 <td><strong>0.80</strong></td>
 <td>0.75 (Borzoi)</td>
 <td>预测 eQTL 效应方向的准确性</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>ClinVar (Deep Intronic)</td>
 <td><strong>0.66</strong></td>
 <td>0.64 (Pangolin)</td>
@@ -382,36 +403,47 @@ mjx-container[display="true"] + br {
 </table>
 <h2 id="figures">Figures</h2>
 <table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th><strong>Figure</strong></th>
 <th><strong>Description</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Fig 1</td>
-<td>模型架构、训练流程（预训练与蒸馏）概览，以及与 SOTA 模型在各项基准上的性能对比摘要 。</td>
+<td>模型架构、训练流程（预训练与蒸馏）概览，以及与 SOTA
+模型在各项基准上的性能对比摘要 。</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Fig 2</td>
-<td>展示了模型在 LDLR 等基因座上的高精度轨道预测（包括剪接连接），以及各模态预测值与观测值的高相关性 。</td>
+<td>展示了模型在 LDLR
+等基因座上的高精度轨道预测（包括剪接连接），以及各模态预测值与观测值的高相关性
+。</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Fig 3</td>
-<td>剪接变异预测深入分析：展示了模型如何准确预测导致外显子跳跃的罕见变异，并在 ClinVar 基准测试中领先 。</td>
+<td>剪接变异预测深入分析：展示了模型如何准确预测导致外显子跳跃的罕见变异，并在
+ClinVar 基准测试中领先 。</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Fig 4</td>
-<td>基因表达变异预测（eQTL）：展示了在 GTEx eQTL 效应值和方向预测上的显著提升，以及在 GWAS 信号解读中的应用 。</td>
+<td>基因表达变异预测（eQTL）：展示了在 GTEx eQTL
+效应值和方向预测上的显著提升，以及在 GWAS 信号解读中的应用 。</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Fig 5</td>
-<td>染色质状态变异预测（caQTL/bQTL）：展示了对染色质可及性和转录因子结合变异的精准预测 。</td>
+<td>染色质状态变异预测（caQTL/bQTL）：展示了对染色质可及性和转录因子结合变异的精准预测
+。</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Fig 6</td>
-<td>跨模态案例分析：解析 T-ALL 中 TAL1 癌基因的非编码突变机制，展示模型如何通过多模态输出揭示致病机理 。</td>
+<td>跨模态案例分析：解析 T-ALL 中 TAL1
+癌基因的非编码突变机制，展示模型如何通过多模态输出揭示致病机理 。</td>
 </tr>
 </tbody>
 </table>
@@ -419,44 +451,65 @@ mjx-container[display="true"] + br {
 <h3 id="strengths">Strengths</h3>
 <ul>
 <li><p><strong>多模态整合</strong>：成功将此前分裂的多个领域（如剪接、表达、3D结构）整合到一个统一框架中，且在各子任务上均不输于专用模型。</p></li>
-<li><p><strong>分辨率优势</strong>：相比 Borzoi/Enformer，提供了单碱基分辨率的输出，这对于识别精细的剪接位点和 TF 结合位点至关重要。</p></li>
-<li><p><strong>机制可解释性</strong>：不仅能预测“变异致病”，还能通过多模态输出（如“该变异破坏了 CTCF 结合并改变了 3D 结构从而影响表达”）提供机制解释 。</p></li>
+<li><p><strong>分辨率优势</strong>：相比
+Borzoi/Enformer，提供了单碱基分辨率的输出，这对于识别精细的剪接位点和 TF
+结合位点至关重要。</p></li>
+<li><p><strong>机制可解释性</strong>：不仅能预测“变异致病”，还能通过多模态输出（如“该变异破坏了
+CTCF 结合并改变了 3D 结构从而影响表达”）提供机制解释 。</p></li>
 </ul>
 <h3 id="weaknesses">Weaknesses</h3>
 <ul>
-<li><p><strong>远端调控局限</strong>：尽管输入长达 1 Mb，但在预测距离超过 100 kb 的远端调控元件影响时，性能仍有下降，仍是一个挑战 。</p></li>
-<li><p><strong>组织特异性</strong>：虽然表现优异，但在跨细胞背景下精确复现某些组织特异性模式方面仍有提升空间 。</p></li>
-<li><p><strong>非编码基因覆盖</strong>：目前的训练和评估主要集中在蛋白编码基因，对 microRNAs 等非编码基因的覆盖不足 。</p></li>
+<li><p><strong>远端调控局限</strong>：尽管输入长达 1
+Mb，但在预测距离超过 100 kb
+的远端调控元件影响时，性能仍有下降，仍是一个挑战 。</p></li>
+<li><p><strong>组织特异性</strong>：虽然表现优异，但在跨细胞背景下精确复现某些组织特异性模式方面仍有提升空间
+。</p></li>
+<li><p><strong>非编码基因覆盖</strong>：目前的训练和评估主要集中在蛋白编码基因，对
+microRNAs 等非编码基因的覆盖不足 。</p></li>
 </ul>
 <h3 id="questions">Questions</h3>
 <ul>
-<li><p>如何进一步扩展模型以处理更长范围（&gt;1 Mb）的相互作用，以捕捉超长距离的增强子-启动子互作？</p></li>
+<li><p>如何进一步扩展模型以处理更长范围（&gt;1
+Mb）的相互作用，以捕捉超长距离的增强子-启动子互作？</p></li>
 <li><p>未来的版本是否会整合单细胞数据，以提高在复杂组织中细胞类型特异性的分辨率？</p></li>
 </ul>
 <h2 id="connections">Connections</h2>
 <h3 id="related-papers">Related Papers</h3>
 <ul>
-<li><p><strong>Borzoi (Linder et al., 2025)</strong>: 上一代多模态 SOTA，AlphaGenome 的主要对比基线。</p></li>
-<li><p><strong>Enformer (Avsec et al., 2021)</strong>: 本文第一作者之前的开创性工作，引入了 Transformer 处理长序列。</p></li>
-<li><p><strong>Orca (Zhou, 2022)</strong>: 3D 基因组预测的专用模型，被 AlphaGenome 在接触图谱任务上超越。</p></li>
-<li><p><strong>Pangolin / SpliceAI</strong>: 剪接预测领域的标杆，AlphaGenome 在剪接任务上的对比对象。</p></li>
+<li><p><strong>Borzoi (Linder et al., 2025)</strong>: 上一代多模态
+SOTA，AlphaGenome 的主要对比基线。</p></li>
+<li><p><strong>Enformer (Avsec et al., 2021)</strong>:
+本文第一作者之前的开创性工作，引入了 Transformer 处理长序列。</p></li>
+<li><p><strong>Orca (Zhou, 2022)</strong>: 3D 基因组预测的专用模型，被
+AlphaGenome 在接触图谱任务上超越。</p></li>
+<li><p><strong>Pangolin / SpliceAI</strong>:
+剪接预测领域的标杆，AlphaGenome 在剪接任务上的对比对象。</p></li>
 </ul>
 <h3 id="related-concepts">Related Concepts</h3>
 <ul>
-<li><p><strong>Sequence-to-Function</strong>: 从序列直接预测功能的建模范式。</p></li>
-<li><p><strong>In Silico Mutagenesis (ISM)</strong>: 计算机模拟诱变，用于解析模型预测背后的序列基序（Motif）。</p></li>
-<li><p><strong>Knowledge Distillation</strong>: 知识蒸馏，本文用于提升模型推理效率和鲁棒性的关键技术。</p></li>
+<li><p><strong>Sequence-to-Function</strong>:
+从序列直接预测功能的建模范式。</p></li>
+<li><p><strong>In Silico Mutagenesis (ISM)</strong>:
+计算机模拟诱变，用于解析模型预测背后的序列基序（Motif）。</p></li>
+<li><p><strong>Knowledge Distillation</strong>:
+知识蒸馏，本文用于提升模型推理效率和鲁棒性的关键技术。</p></li>
 </ul>
 <h3 id="potential-applications">Potential Applications</h3>
 <ul>
-<li><p><strong>全基因组关联分析 (GWAS) 解读</strong>：为非编码区 GWAS 信号提供因果变异和分子机制的假设（如确定 eQTL 的方向）。</p></li>
+<li><p><strong>全基因组关联分析 (GWAS) 解读</strong>：为非编码区 GWAS
+信号提供因果变异和分子机制的假设（如确定 eQTL 的方向）。</p></li>
 <li><p><strong>临床变异解读</strong>：辅助诊断罕见病，特别是针对那些现有工具难以解释的深层内含子变异或非编码调控变异。</p></li>
-<li><p><strong>序列设计</strong>：用于设计具有特定组织特异性的增强子或优化反义寡核苷酸（ASO）疗法 。</p></li>
+<li><p><strong>序列设计</strong>：用于设计具有特定组织特异性的增强子或优化反义寡核苷酸（ASO）疗法
+。</p></li>
 </ul>
 <h2 id="notes">Notes</h2>
 <ul>
-<li><p>这是 AlphaGenome 的正式发表版本（Nature 2026），与之前的 bioRxiv 版本相比，基准测试结果更加完善（如 VEP SOTA 数从 24/26 更新为 25/26）。</p></li>
-<li><p>论文明确指出，该模型并未在“个人基因组预测（personal genome prediction）”任务上进行基准测试，这是该领域模型的一个已知弱点 。</p></li>
+<li><p>这是 AlphaGenome 的正式发表版本（Nature 2026），与之前的 bioRxiv
+版本相比，基准测试结果更加完善（如 VEP SOTA 数从 24/26 更新为
+25/26）。</p></li>
+<li><p>论文明确指出，该模型并未在“个人基因组预测（personal genome
+prediction）”任务上进行基准测试，这是该领域模型的一个已知弱点
+。</p></li>
 </ul>
 
             

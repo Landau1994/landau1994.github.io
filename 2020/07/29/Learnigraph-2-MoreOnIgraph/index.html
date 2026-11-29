@@ -30,17 +30,7 @@
 
 <meta name="keywords" content="Biology, Data Science,AI,Informatics,Modeling;">
 
-<meta name="description " content="更多关于igraph的知识">
-
-    <script type="text/x-mathjax-config">
-        MathJax.Hub.Config({
-            tex2jax: {
-                inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                processEscapes: true
-            }
-        });
-    </script>
-
+<meta name="description" content="更多关于igraph的知识">
 
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
@@ -58,11 +48,7 @@
 
     
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><style>mjx-container[jax="SVG"] {
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
 
@@ -249,7 +235,7 @@ mjx-container[display="true"] + br {
                     <a href="/categories/genomics" data-name="基因组学">基因组学</a>
                 </li>
             
-                <li class="">
+                <li class="active">
                     <a href="/categories/implementation" data-name="编程实践">编程实践</a>
                 </li>
             
@@ -295,20 +281,22 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title">Learn-igraph-More about igraph</h2>
             <div class="post-meta">
-                本文共计9026个字 |
+                本文共计9070个字 |
                 您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
             </div>
         </div>
         <div class="post-content markdown-body">
             <h4 id="说明">0. 说明</h4>
-<p>我们接着讲更多关于对igraph对象的操作，参考<a target="_blank" rel="noopener" href="https://sites.fas.harvard.edu/~airoldi/pub/books/BookDraft-CsardiNepuszAiroldi2016.pdf">Statistical Network Analysis with igraph</a>第一章。</p>
+<p>我们接着讲更多关于对igraph对象的操作，参考<a target="_blank" rel="noopener" href="https://sites.fas.harvard.edu/~airoldi/pub/books/BookDraft-CsardiNepuszAiroldi2016.pdf">Statistical
+Network Analysis with igraph</a>第一章。</p>
 <h4 id="创建igraph-对象">1. 创建igraph 对象</h4>
 <p>使用管道</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">library<span class="punctuation">(</span>igraph<span class="punctuation">)</span></span><br><span class="line">library<span class="punctuation">(</span>igraphdata<span class="punctuation">)</span></span><br><span class="line">library<span class="punctuation">(</span>magrittr<span class="punctuation">)</span></span><br><span class="line">library<span class="punctuation">(</span>tidyverse<span class="punctuation">)</span></span><br><span class="line">library<span class="punctuation">(</span>ggraph<span class="punctuation">)</span></span><br><span class="line">library<span class="punctuation">(</span>ggnetwork<span class="punctuation">)</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># Notable graphs</span></span><br><span class="line"><span class="comment"># make_graph can create some notable graphs. The name of the graph (case insensitive), a character scalar must be suppliced as the edges argument, and other arguments are ignored. (A warning is given is they are specified.)</span></span><br><span class="line"><span class="comment"># eg.</span></span><br><span class="line"><span class="comment"># Cubical</span></span><br><span class="line"><span class="comment"># The Platonic graph of the cube. A convex regular polyhedron with 8 vertices and 12 edges.</span></span><br><span class="line">g <span class="operator">&lt;-</span> make_graph<span class="punctuation">(</span><span class="string">"Cubical"</span><span class="punctuation">)</span> <span class="operator">%&gt;%</span></span><br><span class="line">  set_vertex_attr<span class="punctuation">(</span><span class="string">"name"</span><span class="punctuation">,</span>value <span class="operator">=</span> <span class="built_in">LETTERS</span><span class="punctuation">[</span><span class="number">1</span><span class="operator">:</span><span class="number">4</span><span class="punctuation">]</span><span class="punctuation">)</span></span><br><span class="line"></span><br><span class="line">g  <span class="operator">%&gt;%</span></span><br><span class="line">  add_layout_<span class="punctuation">(</span>with_fr<span class="punctuation">(</span><span class="punctuation">)</span><span class="punctuation">)</span> <span class="operator">%&gt;%</span></span><br><span class="line">  plot<span class="punctuation">(</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p><img src="/figure/posts/Learnigraph-2-MoreOnIgraph_files/figure-gfm/unnamed-chunk-1-1.png" style="display: block; margin: auto;"></p>
 <p>补充：更为实际的案例中，需要使用数据集来创建图。<strong>igraph</strong>作者提供了一些根据数据集创建好的igraph对象：</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">library<span class="punctuation">(</span>igraphdata<span class="punctuation">)</span></span><br><span class="line"><span class="comment">### data:Loads specified data sets, or list the available data sets.</span></span><br><span class="line">data<span class="punctuation">(</span>package<span class="operator">=</span><span class="string">"igraphdata"</span><span class="punctuation">)</span></span><br><span class="line"><span class="comment"># Data sets in package ‘igraphdata’:</span></span><br><span class="line"><span class="comment"># </span></span><br><span class="line"><span class="comment"># Koenigsberg                 Bridges of Koenigsberg from Euler's times</span></span><br><span class="line"><span class="comment"># UKfaculty                   Friendship network of a UK university faculty</span></span><br><span class="line"><span class="comment"># USairports                  US airport network, 2010 December</span></span><br><span class="line"><span class="comment"># enron                       Enron Email Network</span></span><br><span class="line"><span class="comment"># foodwebs                    A collection of food webs</span></span><br><span class="line"><span class="comment"># immuno                      Immunoglobulin interaction network</span></span><br><span class="line"><span class="comment"># karate                      Zachary's karate club network</span></span><br><span class="line"><span class="comment"># kite                        Krackhardt's kite</span></span><br><span class="line"><span class="comment"># macaque                     Visuotactile brain areas and connections</span></span><br><span class="line"><span class="comment"># rfid                        Hospital encounter network data</span></span><br><span class="line"><span class="comment"># yeast                       Yeast protein interaction network</span></span><br></pre></td></tr></table></figure>
-<h4 id="使用iraph对象查看边和点的信息">2. 使用iraph对象查看边和点的信息</h4>
+<h4 id="使用iraph对象查看边和点的信息">2.
+使用iraph对象查看边和点的信息</h4>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line"><span class="comment">### already</span></span><br><span class="line">data<span class="punctuation">(</span><span class="string">"macaque"</span><span class="punctuation">)</span></span><br><span class="line">macaque</span><br></pre></td></tr></table></figure>
 <pre><code>## IGRAPH f7130f3 DN-- 45 463 -- 
 ## + attr: Citation (g/c), Author (g/c), shape (v/c), name (v/c)

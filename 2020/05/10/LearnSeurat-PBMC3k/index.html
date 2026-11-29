@@ -30,17 +30,7 @@
 
 <meta name="keywords" content="Biology, Data Science,AI,Informatics,Modeling;">
 
-<meta name="description " content="LearnSeurat_1">
-
-    <script type="text/x-mathjax-config">
-        MathJax.Hub.Config({
-            tex2jax: {
-                inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                processEscapes: true
-            }
-        });
-    </script>
-
+<meta name="description" content="LearnSeurat_1">
 
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
@@ -58,11 +48,7 @@
 
     
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><style>mjx-container[jax="SVG"] {
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
 
@@ -249,7 +235,7 @@ mjx-container[display="true"] + br {
                     <a href="/categories/genomics" data-name="基因组学">基因组学</a>
                 </li>
             
-                <li class="">
+                <li class="active">
                     <a href="/categories/implementation" data-name="编程实践">编程实践</a>
                 </li>
             
@@ -295,7 +281,7 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title">LearnSeurat_PBMC3k</h2>
             <div class="post-meta">
-                本文共计45277个字 |
+                本文共计46050个字 |
                 您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
             </div>
         </div>
@@ -312,7 +298,10 @@ mjx-container[display="true"] + br {
 <h3 id="基本预处理">2. 基本预处理</h3>
 <p>作者在原教程说：</p>
 <blockquote>
-<p>The steps below encompass the standard pre-processing workflow for scRNA-seq data in Seurat. These represent the selection and filtration of cells based on QC metrics, data normalization and scaling, and the detection of highly variable features.</p>
+<p>The steps below encompass the standard pre-processing workflow for
+scRNA-seq data in Seurat. These represent the selection and filtration
+of cells based on QC metrics, data normalization and scaling, and the
+detection of highly variable features.</p>
 </blockquote>
 <h4 id="细胞质控">2.1 细胞质控</h4>
 <p>三种基本的QC metrics</p>
@@ -320,15 +309,22 @@ mjx-container[display="true"] + br {
 <ol type="1">
 <li>The number of unique genes detected in each cell.
 <ul>
-<li>Low-quality cells or empty droplets will often have very few genes</li>
-<li>Cell doublets or multiplets may exhibit an aberrantly high gene count</li>
+<li>Low-quality cells or empty droplets will often have very few
+genes</li>
+<li>Cell doublets or multiplets may exhibit an aberrantly high gene
+count</li>
 </ul></li>
-<li>Similarly, the total number of molecules detected within a cell (correlates strongly with unique genes)</li>
+<li>Similarly, the total number of molecules detected within a cell
+(correlates strongly with unique genes)</li>
 <li>The percentage of reads that map to the mitochondrial genome
 <ul>
-<li>Low-quality / dying cells often exhibit extensive mitochondrial contamination</li>
-<li>We calculate mitochondrial QC metrics with the <code>PercentageFeatureSet</code> function, which calculates the percentage of counts originating from a set of features</li>
-<li>We use the set of all genes starting with <code>MT-</code> as a set of mitochondrial genes</li>
+<li>Low-quality / dying cells often exhibit extensive mitochondrial
+contamination</li>
+<li>We calculate mitochondrial QC metrics with the
+<code>PercentageFeatureSet</code> function, which calculates the
+percentage of counts originating from a set of features</li>
+<li>We use the set of all genes starting with <code>MT-</code> as a set
+of mitochondrial genes</li>
 </ul></li>
 </ol>
 </blockquote>
@@ -349,24 +345,32 @@ mjx-container[display="true"] + br {
 <p>最终选择的质控标准为：</p>
 <blockquote>
 <ul>
-<li>We filter cells that have unique feature counts over 2,500 or less than 200</li>
+<li>We filter cells that have unique feature counts over 2,500 or less
+than 200</li>
 <li>We filter cells that have &gt;5% mitochondrial counts</li>
 </ul>
 </blockquote>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">pbmc <span class="operator">&lt;-</span> subset<span class="punctuation">(</span>pbmc<span class="punctuation">,</span> subset <span class="operator">=</span> nFeature_RNA <span class="operator">&gt;</span> <span class="number">200</span> <span class="operator">&amp;</span> nFeature_RNA <span class="operator">&lt;</span> <span class="number">2500</span> <span class="operator">&amp;</span> percent.mt <span class="operator">&lt;</span> <span class="number">5</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <h4 id="标准化">2.2 标准化</h4>
 <blockquote>
-<p>After removing unwanted cells from the dataset, the next step is to normalize the data. By default, we employ a global-scaling normalization method “LogNormalize” that normalizes the feature expression measurements for each cell by the total expression, multiplies this by a scale factor (10,000 by default), and log-transforms the result. Normalized values are stored in pbmc[[“RNA”]]<span class="citation" data-cites="data">@data</span>.</p>
+<p>After removing unwanted cells from the dataset, the next step is to
+normalize the data. By default, we employ a global-scaling normalization
+method “LogNormalize” that normalizes the feature expression
+measurements for each cell by the total expression, multiplies this by a
+scale factor (10,000 by default), and log-transforms the result.
+Normalized values are stored in pbmc[[“RNA”]]<span class="citation" data-cites="data">@data</span>.</p>
 </blockquote>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">pbmc <span class="operator">&lt;-</span> NormalizeData<span class="punctuation">(</span>pbmc<span class="punctuation">,</span> normalization.method <span class="operator">=</span> <span class="string">"LogNormalize"</span><span class="punctuation">,</span> scale.factor <span class="operator">=</span> <span class="number">10000</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <h4 id="特征选择">2.3 特征选择</h4>
 <p>哪些基因能反应不同细胞之间的异质性？是那些表达差异大的基因；</p>
-<p>注意<code>FindVariableFeatures</code>是S3 generic，泛型函数。 如何查看一个泛型函数的源代码呢，我们先用<code>methods</code>函数匹配该范型函数的名字：</p>
+<p>注意<code>FindVariableFeatures</code>是S3 generic，泛型函数。
+如何查看一个泛型函数的源代码呢，我们先用<code>methods</code>函数匹配该范型函数的名字：</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">methods<span class="punctuation">(</span>FindVariableFeatures<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <pre><code>## [1] FindVariableFeatures.Assay*   FindVariableFeatures.default*
 ## [3] FindVariableFeatures.Seurat* 
 ## see '?methods' for accessing help and source code</code></pre>
-<p>星号表明我们不能直接通过运行函数名字来查看其源代码，但是我们可以通过运行 <strong>getAnywhere</strong>函数来获取这个函数，</p>
+<p>星号表明我们不能直接通过运行函数名字来查看其源代码，但是我们可以通过运行
+<strong>getAnywhere</strong>函数来获取这个函数，</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">getAnywhere<span class="punctuation">(</span>FindVariableFeatures.Seurat<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <pre><code>## A single object matching 'FindVariableFeatures.Seurat' was found
 ## It was found in the following places
@@ -535,14 +539,24 @@ mjx-container[display="true"] + br {
 <h4 id="scaling-the-data">2.4 Scaling the data</h4>
 <p>这步的目的是为了后续的PCA：</p>
 <blockquote>
-<p>Next, we apply a linear transformation (‘scaling’) that is a standard pre-processing step prior to dimensional reduction techniques like PCA. The <strong>ScaleData</strong> function: + Shifts the expression of each gene, so that the mean expression across cells is 0 + Scales the expression of each gene, so that the variance across cells is 1 + This step gives equal weight in downstream analyses, so that highly-expressed genes do not dominate + The results of this are stored in <strong>pbmc[[“RNA”]]<span class="citation" data-cites="scale.data">@scale.data</span></strong></p>
+<p>Next, we apply a linear transformation (‘scaling’) that is a standard
+pre-processing step prior to dimensional reduction techniques like PCA.
+The <strong>ScaleData</strong> function: + Shifts the expression of each
+gene, so that the mean expression across cells is 0 + Scales the
+expression of each gene, so that the variance across cells is 1 + This
+step gives equal weight in downstream analyses, so that highly-expressed
+genes do not dominate + The results of this are stored in
+<strong>pbmc[[“RNA”]]<span class="citation" data-cites="scale.data">@scale.data</span></strong></p>
 </blockquote>
 <p>回归掉percent.mt对于PCA的影响。这步是一步限速步骤；</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">all.genes <span class="operator">&lt;-</span> rownames<span class="punctuation">(</span>pbmc<span class="punctuation">)</span></span><br><span class="line">pbmc <span class="operator">&lt;-</span> ScaleData<span class="punctuation">(</span>pbmc<span class="punctuation">,</span> features <span class="operator">=</span> all.genes<span class="punctuation">,</span>vars.to.regress <span class="operator">=</span> <span class="string">"percent.mt"</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p>有一个问题后面的marker基因一定是HVG吗？</p>
 <h4 id="线性降维pca">2.5 线性降维(PCA)</h4>
 <blockquote>
-<p>Next we perform PCA on the scaled data. By default, only the previously determined variable features are used as input, but can be defined using features argument if you wish to choose a different subset.</p>
+<p>Next we perform PCA on the scaled data. By default, only the
+previously determined variable features are used as input, but can be
+defined using features argument if you wish to choose a different
+subset.</p>
 </blockquote>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">pbmc <span class="operator">&lt;-</span> RunPCA<span class="punctuation">(</span>pbmc<span class="punctuation">,</span> features <span class="operator">=</span> VariableFeatures<span class="punctuation">(</span>object <span class="operator">=</span> pbmc<span class="punctuation">)</span><span class="punctuation">)</span></span><br><span class="line"><span class="comment"># Examine and visualize PCA results a few different ways</span></span><br><span class="line">print<span class="punctuation">(</span>pbmc<span class="punctuation">[[</span><span class="string">"pca"</span><span class="punctuation">]</span><span class="punctuation">]</span><span class="punctuation">,</span> dims <span class="operator">=</span> <span class="number">1</span><span class="operator">:</span><span class="number">5</span><span class="punctuation">,</span> nfeatures <span class="operator">=</span> <span class="number">5</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <pre><code>## PC_ 1 
@@ -565,36 +579,69 @@ mjx-container[display="true"] + br {
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">DimPlot<span class="punctuation">(</span>pbmc<span class="punctuation">,</span> reduction <span class="operator">=</span> <span class="string">"pca"</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p><img src="/figure/posts/LearnSeurat_PBMC3k_files/figure-gfm/unnamed-chunk-15-1.png" style="display: block; margin: auto;"></p>
 <blockquote>
-<p>In particular <strong>DimHeatmap</strong> allows for easy exploration of the primary sources of heterogeneity in a dataset, and can be useful when trying to decide which PCs to include for further downstream analyses. Both cells and features are ordered according to their PCA scores. Setting cells to a number plots the ‘extreme’ cells on both ends of the spectrum, which dramatically speeds plotting for large datasets. Though clearly a supervised analysis, we find this to be a valuable tool for exploring correlated feature sets.</p>
+<p>In particular <strong>DimHeatmap</strong> allows for easy exploration
+of the primary sources of heterogeneity in a dataset, and can be useful
+when trying to decide which PCs to include for further downstream
+analyses. Both cells and features are ordered according to their PCA
+scores. Setting cells to a number plots the ‘extreme’ cells on both ends
+of the spectrum, which dramatically speeds plotting for large datasets.
+Though clearly a supervised analysis, we find this to be a valuable tool
+for exploring correlated feature sets.</p>
 </blockquote>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line"><span class="comment">###     Plot an equal number of genes with both + and - scores.</span></span><br><span class="line">mypal <span class="operator">&lt;-</span> rev<span class="punctuation">(</span>colorRampPalette<span class="punctuation">(</span>RColorBrewer<span class="operator">::</span>brewer.pal<span class="punctuation">(</span><span class="number">11</span><span class="punctuation">,</span><span class="string">"RdBu"</span><span class="punctuation">)</span><span class="punctuation">)</span><span class="punctuation">(</span><span class="number">256</span><span class="punctuation">)</span><span class="punctuation">)</span></span><br><span class="line">DimHeatmap<span class="punctuation">(</span>pbmc<span class="punctuation">,</span> dims <span class="operator">=</span> <span class="number">1</span><span class="punctuation">,</span> cells <span class="operator">=</span> <span class="number">500</span><span class="punctuation">,</span> balanced <span class="operator">=</span> <span class="literal">TRUE</span><span class="punctuation">,</span>fast <span class="operator">=</span> <span class="built_in">F</span><span class="punctuation">)</span><span class="operator">+</span>scale_fill_gradientn<span class="punctuation">(</span>colors  <span class="operator">=</span> mypal<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p><img src="/figure/posts/LearnSeurat_PBMC3k_files/figure-gfm/unnamed-chunk-16-1.png" style="display: block; margin: auto;"></p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">DimHeatmap<span class="punctuation">(</span>pbmc<span class="punctuation">,</span> dims <span class="operator">=</span> <span class="number">1</span><span class="operator">:</span><span class="number">15</span><span class="punctuation">,</span> cells <span class="operator">=</span> <span class="number">500</span><span class="punctuation">,</span> balanced <span class="operator">=</span> <span class="literal">TRUE</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p><img src="/figure/posts/LearnSeurat_PBMC3k_files/figure-gfm/unnamed-chunk-17-1.png" style="display: block; margin: auto;"></p>
-<h4 id="determine-the-dimensionality-of-the-dataset">2.6 Determine the ‘dimensionality’ of the dataset</h4>
+<h4 id="determine-the-dimensionality-of-the-dataset">2.6 Determine the
+‘dimensionality’ of the dataset</h4>
 <blockquote>
-<p>To overcome the extensive technical noise in any single feature for scRNA-seq data, Seurat clusters cells based on their PCA scores, with each PC essentially representing a ‘metafeature’ that combines information across a correlated feature set. The top principal components therefore represent a robust compression of the dataset. However, how many componenets should we choose to include? 10? 20? 100?</p>
+<p>To overcome the extensive technical noise in any single feature for
+scRNA-seq data, Seurat clusters cells based on their PCA scores, with
+each PC essentially representing a ‘metafeature’ that combines
+information across a correlated feature set. The top principal
+components therefore represent a robust compression of the dataset.
+However, how many componenets should we choose to include? 10? 20?
+100?</p>
 </blockquote>
 <p>两种统计方法，<code>JackStraw</code>和<code>ElbowPlot</code>，前者比较耗时，不再展示了，用后者</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">ElbowPlot<span class="punctuation">(</span>pbmc<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p><img src="/figure/posts/LearnSeurat_PBMC3k_files/figure-gfm/unnamed-chunk-18-1.png" style="display: block; margin: auto;"></p>
 <p>作者给出了更进一步的解释</p>
 <blockquote>
-<p>Identifying the true dimensionality of a dataset – can be challenging/uncertain for the user. We therefore suggest these three approaches to consider. The first is more supervised, exploring PCs to determine relevant sources of heterogeneity, and could be used in conjunction with GSEA for example. The second implements a statistical test based on a random null model, but is time-consuming for large datasets, and may not return a clear PC cutoff. The third is a heuristic that is commonly used, and can be calculated instantly. In this example, all three approaches yielded similar results, but we might have been justified in choosing anything between PC 7-12 as a cutoff.</p>
+<p>Identifying the true dimensionality of a dataset – can be
+challenging/uncertain for the user. We therefore suggest these three
+approaches to consider. The first is more supervised, exploring PCs to
+determine relevant sources of heterogeneity, and could be used in
+conjunction with GSEA for example. The second implements a statistical
+test based on a random null model, but is time-consuming for large
+datasets, and may not return a clear PC cutoff. The third is a heuristic
+that is commonly used, and can be calculated instantly. In this example,
+all three approaches yielded similar results, but we might have been
+justified in choosing anything between PC 7-12 as a cutoff.</p>
 </blockquote>
 <blockquote>
 <p>We chose 10 here, but encourage users to consider the following:</p>
 </blockquote>
 <blockquote>
 <ul>
-<li>Dendritic cell and NK aficionados may recognize that genes strongly associated with PCs 12 and 13 define rare immune subsets (i.e. MZB1 is a marker for plasmacytoid DCs). However, these groups are so rare, they are difficult to distinguish from background noise for a dataset of this size without prior knowledge.</li>
-<li>We encourage users to repeat downstream analyses with a different number of PCs (10, 15, or even 50!). As you will observe, the results often do not differ dramatically.</li>
-<li>We advise users to err on the higher side when choosing this parameter. For example, performing downstream analyses with only 5 PCs does signifcanltly and adversely affect results.</li>
+<li>Dendritic cell and NK aficionados may recognize that genes strongly
+associated with PCs 12 and 13 define rare immune subsets (i.e. MZB1 is a
+marker for plasmacytoid DCs). However, these groups are so rare, they
+are difficult to distinguish from background noise for a dataset of this
+size without prior knowledge.</li>
+<li>We encourage users to repeat downstream analyses with a different
+number of PCs (10, 15, or even 50!). As you will observe, the results
+often do not differ dramatically.</li>
+<li>We advise users to err on the higher side when choosing this
+parameter. For example, performing downstream analyses with only 5 PCs
+does signifcanltly and adversely affect results.</li>
 </ul>
 </blockquote>
 <h3 id="后续分析">3. 后续分析</h3>
 <h4 id="聚类">3.1 聚类</h4>
-<p><strong>FindNeighbors</strong>构建构建SNN-graph, 而<strong>FindClusters</strong>用来实现Louvain algorithm，进行图聚类；</p>
+<p><strong>FindNeighbors</strong>构建构建SNN-graph,
+而<strong>FindClusters</strong>用来实现Louvain
+algorithm，进行图聚类；</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">methods<span class="punctuation">(</span>FindNeighbors<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <pre><code>## [1] FindNeighbors.Assay*   FindNeighbors.default* FindNeighbors.dist*   
 ## [4] FindNeighbors.Seurat* 
@@ -685,13 +732,30 @@ mjx-container[display="true"] + br {
 <p><img src="/figure/posts/LearnSeurat_PBMC3k_files/figure-gfm/unnamed-chunk-24-1.png" style="display: block; margin: auto;"></p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">test <span class="operator">&lt;-</span> pbmc<span class="punctuation">[[</span><span class="string">"RNA_snn"</span><span class="punctuation">]</span><span class="punctuation">]</span></span><br><span class="line"></span><br><span class="line">net <span class="operator">&lt;-</span> graph.adjacency<span class="punctuation">(</span>adjmatrix <span class="operator">=</span> as.matrix<span class="punctuation">(</span>x <span class="operator">=</span> test<span class="punctuation">)</span><span class="punctuation">,</span> </span><br><span class="line">                  mode <span class="operator">=</span> <span class="string">"undirected"</span><span class="punctuation">,</span> weighted <span class="operator">=</span> <span class="literal">TRUE</span><span class="punctuation">,</span> </span><br><span class="line">                  diag <span class="operator">=</span> <span class="literal">FALSE</span><span class="punctuation">)</span></span><br><span class="line">plot.igraph<span class="punctuation">(</span>x <span class="operator">=</span> net<span class="punctuation">,</span> </span><br><span class="line">            layout <span class="operator">=</span> as.matrix<span class="punctuation">(</span>x <span class="operator">=</span> Embeddings<span class="punctuation">(</span>object <span class="operator">=</span> pbmc<span class="punctuation">[[</span><span class="string">"umap"</span><span class="punctuation">]</span><span class="punctuation">]</span><span class="punctuation">)</span><span class="punctuation">)</span><span class="punctuation">,</span></span><br><span class="line">            edge.width <span class="operator">=</span> E<span class="punctuation">(</span>graph <span class="operator">=</span> net<span class="punctuation">)</span><span class="operator">$</span>weight<span class="punctuation">,</span> vertex.label <span class="operator">=</span> <span class="literal">NA</span><span class="punctuation">,</span> </span><br><span class="line">                  vertex.size <span class="operator">=</span> <span class="number">0</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p><img src="/figure/posts/LearnSeurat_PBMC3k_files/figure-gfm/unnamed-chunk-25-1.png" style="display: block; margin: auto;"></p>
-<h4 id="finding-differentially-expressed-features-cluster-biomarkers">3.3 Finding differentially expressed features (cluster biomarkers)</h4>
+<h4 id="finding-differentially-expressed-features-cluster-biomarkers">3.3
+Finding differentially expressed features (cluster biomarkers)</h4>
 <p>之前分群结果做差异表达；</p>
 <blockquote>
-<p>Seurat can help you find markers that define clusters via differential expression. By default, it identifes positive and negative markers of a single cluster (specified in <strong>ident.1</strong>), compared to all other cells. <strong>FindAllMarkers</strong> automates this process for all clusters, but you can also test groups of clusters vs. each other, or against all cells.</p>
+<p>Seurat can help you find markers that define clusters via
+differential expression. By default, it identifes positive and negative
+markers of a single cluster (specified in <strong>ident.1</strong>),
+compared to all other cells. <strong>FindAllMarkers</strong> automates
+this process for all clusters, but you can also test groups of clusters
+vs. each other, or against all cells.</p>
 </blockquote>
 <blockquote>
-<p>The <strong>min.pct</strong> argument requires a feature to be detected at a minimum percentage in either of the two groups of cells, and the thresh.test argument requires a feature to be differentially expressed (on average) by some amount between the two groups. You can set both of these to 0, but with a dramatic increase in time - since this will test a large number of features that are unlikely to be highly discriminatory. As another option to speed up these computations, <strong>max.cells.per.ident</strong> can be set. This will downsample each identity class to have no more cells than whatever this is set to. While there is generally going to be a loss in power, the speed increases can be significiant and the most highly differentially expressed features will likely still rise to the top.</p>
+<p>The <strong>min.pct</strong> argument requires a feature to be
+detected at a minimum percentage in either of the two groups of cells,
+and the thresh.test argument requires a feature to be differentially
+expressed (on average) by some amount between the two groups. You can
+set both of these to 0, but with a dramatic increase in time - since
+this will test a large number of features that are unlikely to be highly
+discriminatory. As another option to speed up these computations,
+<strong>max.cells.per.ident</strong> can be set. This will downsample
+each identity class to have no more cells than whatever this is set to.
+While there is generally going to be a loss in power, the speed
+increases can be significiant and the most highly differentially
+expressed features will likely still rise to the top.</p>
 </blockquote>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line"><span class="comment"># find markers for every cluster compared to all remaining cells, report only the positive ones</span></span><br><span class="line">pbmc.markers <span class="operator">&lt;-</span> FindAllMarkers<span class="punctuation">(</span>pbmc<span class="punctuation">,</span> only.pos <span class="operator">=</span> <span class="literal">TRUE</span><span class="punctuation">,</span> min.pct <span class="operator">=</span> <span class="number">0.25</span><span class="punctuation">,</span> logfc.threshold <span class="operator">=</span> <span class="number">0.25</span><span class="punctuation">)</span></span><br><span class="line">pbmc.markers <span class="operator">%&gt;%</span> group_by<span class="punctuation">(</span>cluster<span class="punctuation">)</span> <span class="operator">%&gt;%</span> top_n<span class="punctuation">(</span>n <span class="operator">=</span> <span class="number">2</span><span class="punctuation">,</span> wt <span class="operator">=</span> avg_logFC<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <pre><code>## # A tibble: 18 x 7
@@ -736,7 +800,8 @@ mjx-container[display="true"] + br {
 <p>热图<strong>DoHeatmap</strong></p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">top10 <span class="operator">&lt;-</span> pbmc.markers <span class="operator">%&gt;%</span> </span><br><span class="line">  group_by<span class="punctuation">(</span>cluster<span class="punctuation">)</span> <span class="operator">%&gt;%</span> top_n<span class="punctuation">(</span>n <span class="operator">=</span> <span class="number">10</span><span class="punctuation">,</span> wt <span class="operator">=</span> avg_logFC<span class="punctuation">)</span></span><br><span class="line"></span><br><span class="line">DoHeatmap<span class="punctuation">(</span>pbmc<span class="punctuation">,</span> features <span class="operator">=</span> top10<span class="operator">$</span>gene<span class="punctuation">)</span> <span class="operator">+</span> </span><br><span class="line">  scale_fill_gradientn<span class="punctuation">(</span>colors  <span class="operator">=</span> mypal<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p><img src="/figure/posts/LearnSeurat_PBMC3k_files/figure-gfm/unnamed-chunk-33-1.png" style="display: block; margin: auto;"></p>
-<h4 id="assigning-cell-type-identity-to-clusters">3.4 Assigning cell type identity to clusters</h4>
+<h4 id="assigning-cell-type-identity-to-clusters">3.4 Assigning cell
+type identity to clusters</h4>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">new.cluster.ids <span class="operator">&lt;-</span> <span class="built_in">c</span><span class="punctuation">(</span><span class="string">"Naive CD4 T"</span><span class="punctuation">,</span><span class="string">"CD14+ Mono"</span><span class="punctuation">,</span> <span class="string">"Memory CD4 T"</span><span class="punctuation">,</span>  <span class="string">"B"</span><span class="punctuation">,</span> <span class="string">"CD8 T"</span><span class="punctuation">,</span> <span class="string">"FCGR3A+ Mono"</span><span class="punctuation">,</span> <span class="string">"NK"</span><span class="punctuation">,</span> <span class="string">"DC"</span><span class="punctuation">,</span> <span class="string">"Platelet"</span><span class="punctuation">)</span></span><br><span class="line"><span class="built_in">names</span><span class="punctuation">(</span>new.cluster.ids<span class="punctuation">)</span> <span class="operator">&lt;-</span> levels<span class="punctuation">(</span>pbmc<span class="punctuation">)</span></span><br><span class="line">pbmc <span class="operator">&lt;-</span> RenameIdents<span class="punctuation">(</span>pbmc<span class="punctuation">,</span> new.cluster.ids<span class="punctuation">)</span></span><br><span class="line">DimPlot<span class="punctuation">(</span>pbmc<span class="punctuation">,</span> reduction <span class="operator">=</span> <span class="string">"umap"</span><span class="punctuation">,</span> label <span class="operator">=</span> <span class="literal">TRUE</span><span class="punctuation">,</span> pt.size <span class="operator">=</span> <span class="number">0.5</span><span class="punctuation">)</span> <span class="operator">+</span> NoLegend<span class="punctuation">(</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p><img src="/figure/posts/LearnSeurat_PBMC3k_files/figure-gfm/unnamed-chunk-34-1.png" style="display: block; margin: auto;"></p>
 <h3 id="seurat-object-详解">4. Seurat object 详解</h3>
@@ -749,55 +814,57 @@ mjx-container[display="true"] + br {
 <col style="width: 84%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Slot</th>
 <th>Function</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>assays</code></td>
 <td>A list of assays within this object</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>meta.data</code></td>
 <td>Cell-level meta data</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>active.assay</code></td>
 <td>Name of active, or default, assay</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>active.ident</code></td>
 <td>Identity classes for the current object</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>graphs</code></td>
 <td>A list of nearest neighbor graphs</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>reductions</code></td>
 <td>A list of DimReduc objects</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>project.name</code></td>
 <td>User-defined project name (optional)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>tools</code></td>
-<td>Empty list. Tool developers can store any internal data from their methods here</td>
+<td>Empty list. Tool developers can store any internal data from their
+methods here</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>misc</code></td>
 <td>Empty slot. User can store additional information here</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>version</code></td>
 <td>Seurat version used when creating the object</td>
 </tr>
 </tbody>
 </table>
-<p>这个对象把单细胞数据的所有的基本信息都包含进去了，可以用基本的一些函数去获取这些信息。例如，我们想要知道这个数据对应多少细胞，多少基因，可以用<code>dim</code>;<code>ncol</code>;<code>nrow</code>;细胞或者feature的名字，可以用<code>rownames</code>;<code>colnames</code>; 我们也可以通过<code>names</code>知道里面存储的如原始表达矩阵，或者降维后对象的名字。</p>
+<p>这个对象把单细胞数据的所有的基本信息都包含进去了，可以用基本的一些函数去获取这些信息。例如，我们想要知道这个数据对应多少细胞，多少基因，可以用<code>dim</code>;<code>ncol</code>;<code>nrow</code>;细胞或者feature的名字，可以用<code>rownames</code>;<code>colnames</code>;
+我们也可以通过<code>names</code>知道里面存储的如原始表达矩阵，或者降维后对象的名字。</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line"><span class="built_in">names</span><span class="punctuation">(</span>x <span class="operator">=</span> pbmc<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <pre><code>## [1] "RNA"     "RNA_nn"  "RNA_snn" "pca"     "tsne"    "umap"</code></pre>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">rna <span class="operator">&lt;-</span> pbmc<span class="punctuation">[[</span><span class="string">'RNA'</span><span class="punctuation">]</span><span class="punctuation">]</span></span><br></pre></td></tr></table></figure>
@@ -831,10 +898,17 @@ mjx-container[display="true"] + br {
 <p>The <code>Assay</code> class stores single cell data.</p>
 </blockquote>
 <blockquote>
-<p>For typical scRNA-seq experiments, a Seurat object will have a single Assay (“RNA”). This assay will also store multiple ‘transformations’ of the data, including raw counts (<span class="citation" data-cites="counts">@counts</span> slot), normalized data (<span class="citation" data-cites="data">@data</span> slot), and scaled data for dimensional reduction (<span class="citation" data-cites="scale.data">@scale.data</span> slot).</p>
+<p>For typical scRNA-seq experiments, a Seurat object will have a single
+Assay (“RNA”). This assay will also store multiple ‘transformations’ of
+the data, including raw counts (<span class="citation" data-cites="counts">@counts</span> slot), normalized data (<span class="citation" data-cites="data">@data</span> slot), and scaled data
+for dimensional reduction (<span class="citation" data-cites="scale.data">@scale.data</span> slot).</p>
 </blockquote>
 <blockquote>
-<p>For more complex experiments, an object could contain multiple assays. These could include multi-modal data types (CITE-seq antibody-derived tags, ADTs), or imputed/batch-corrected measurements. Each of those assays has the option to store the same data transformations as well.</p>
+<p>For more complex experiments, an object could contain multiple
+assays. These could include multi-modal data types (CITE-seq
+antibody-derived tags, ADTs), or imputed/batch-corrected measurements.
+Each of those assays has the option to store the same data
+transformations as well.</p>
 </blockquote>
 <p>一个<strong>Assay</strong> 所含有的Slots</p>
 <table>
@@ -843,40 +917,46 @@ mjx-container[display="true"] + br {
 <col style="width: 83%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Slot</th>
 <th>Function</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>counts</code></td>
 <td>Stores unnormalized data such as raw counts or TPMs</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>data</code></td>
 <td>Normalized data matrix</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>scale.data</code></td>
 <td>Scaled data matrix</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>key</code></td>
-<td>A character string to facilitate looking up features from a specific <code>Assay</code></td>
+<td>A character string to facilitate looking up features from a specific
+<code>Assay</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>var.features</code></td>
 <td>A vector of features identified as variable</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>meta.features</code></td>
 <td>Feature-level meta data</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Assay</strong>对象也可以使用以下方法</p>
-<p>Summary information about <code>Assay</code> objects can be had quickly and easily using standard R functions. Object shape/dimensions can be found using the <code>dim</code>, <code>ncol</code>, and <code>nrow</code> functions; cell and feature names can be found using the <code>colnames</code> and <code>rownames</code> functions, respectively, or the <code>dimnames</code> function.</p>
+<p>Summary information about <code>Assay</code> objects can be had
+quickly and easily using standard R functions. Object shape/dimensions
+can be found using the <code>dim</code>, <code>ncol</code>, and
+<code>nrow</code> functions; cell and feature names can be found using
+the <code>colnames</code> and <code>rownames</code> functions,
+respectively, or the <code>dimnames</code> function.</p>
 <p>更多的方法见</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">utils<span class="operator">::</span>methods<span class="punctuation">(</span><span class="built_in">class</span> <span class="operator">=</span> <span class="string">'Assay'</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <pre><code>##  [1] [                    [[                   [[&lt;-                
@@ -907,50 +987,53 @@ mjx-container[display="true"] + br {
 ## NOC2L         0.107278241 0.159514698             0.7849309</code></pre>
 <p>The key</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line"><span class="comment"># Key both accesses and sets the key slot for an Assay object</span></span><br><span class="line"><span class="operator">&gt;</span> Key<span class="punctuation">(</span>object <span class="operator">=</span> rna<span class="punctuation">)</span></span><br><span class="line"><span class="string">"rna_"</span></span><br><span class="line"><span class="operator">&gt;</span> Key<span class="punctuation">(</span>object <span class="operator">=</span> rna<span class="punctuation">)</span> <span class="operator">&lt;-</span> <span class="string">'myRNA_'</span></span><br><span class="line"><span class="operator">&gt;</span> Key<span class="punctuation">(</span>object <span class="operator">=</span> rna<span class="punctuation">)</span></span><br><span class="line"><span class="string">"myRNA_"</span></span><br><span class="line"><span class="comment"># Pull a feature from the RNA assay on the Seurat level</span></span><br><span class="line"><span class="operator">&gt;</span> head<span class="punctuation">(</span>x <span class="operator">=</span> FetchData<span class="punctuation">(</span>object <span class="operator">=</span> pbmc<span class="punctuation">,</span> vars.fetch <span class="operator">=</span> <span class="string">'rna_MS4A1'</span><span class="punctuation">)</span><span class="punctuation">)</span></span><br><span class="line">               rna_MS4A1</span><br><span class="line">AAACATACAACCAC  <span class="number">0.000000</span></span><br><span class="line">AAACATTGAGCTAC  <span class="number">2.583047</span></span><br><span class="line">AAACATTGATCAGC  <span class="number">0.000000</span></span><br><span class="line">AAACCGTGCTTCCG  <span class="number">0.000000</span></span><br><span class="line">AAACCGTGTATGCG  <span class="number">0.000000</span></span><br><span class="line">AAACGCACTGGTAC  <span class="number">0.000000</span></span><br></pre></td></tr></table></figure>
-<p>The <code>DimReduc</code> object represents a dimensional reduction taken upon the Seurat object.</p>
+<p>The <code>DimReduc</code> object represents a dimensional reduction
+taken upon the Seurat object.</p>
 <h4 id="the-dimreduc-object">4.3 The <code>DimReduc</code> object</h4>
-<p>The <code>DimReduc</code> object represents a dimensional reduction taken upon the Seurat object.</p>
+<p>The <code>DimReduc</code> object represents a dimensional reduction
+taken upon the Seurat object.</p>
 <table>
 <colgroup>
 <col style="width: 26%">
 <col style="width: 73%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Slot</th>
 <th>Function</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>cell.embeddings</code></td>
 <td>A matrix with cell embeddings</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>feature.loadings</code></td>
 <td>A matrix with feature loadings</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>feature.loadings.projected</code></td>
 <td>A matrix with projected feature loadings</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>assay.used</code></td>
 <td>Assay used to calculate this dimensional reduction</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>stdev</code></td>
 <td>Standard deviation for the dimensional reduction</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>key</code></td>
-<td>A character string to facilitate looking up features from a specific <code>DimReduc</code></td>
+<td>A character string to facilitate looking up features from a specific
+<code>DimReduc</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>jackstraw</code></td>
 <td>Results from the <code>JackStraw</code> function</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>misc</code></td>
 <td>…</td>
 </tr>
@@ -972,7 +1055,8 @@ mjx-container[display="true"] + br {
 <p>关于面向对象，以及S3对象的教程，更多可见：</p>
 <ol type="1">
 <li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/31160374">R深入|面向对象——泛型函数</a></li>
-<li><a target="_blank" rel="noopener" href="http://adv-r.had.co.nz/OO-essentials.html">OO field guide</a></li>
+<li><a target="_blank" rel="noopener" href="http://adv-r.had.co.nz/OO-essentials.html">OO field
+guide</a></li>
 <li><a target="_blank" rel="noopener" href="https://dataxujing.github.io/R_oop/">R语言面向对象编程</a></li>
 </ol>
 
@@ -989,9 +1073,9 @@ mjx-container[display="true"] + br {
         
         <div class="post-tags">标签：
             
-            <a href="/tags/R/">R</a>
-            
             <a href="/tags/scRNA-seq/">scRNA-seq</a>
+            
+            <a href="/tags/R/">R</a>
             
         </div>
         

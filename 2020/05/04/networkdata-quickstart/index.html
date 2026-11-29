@@ -30,17 +30,7 @@
 
 <meta name="keywords" content="Biology, Data Science,AI,Informatics,Modeling;">
 
-<meta name="description " content="Network data manipulation quick start">
-
-    <script type="text/x-mathjax-config">
-        MathJax.Hub.Config({
-            tex2jax: {
-                inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                processEscapes: true
-            }
-        });
-    </script>
-
+<meta name="description" content="Network data manipulation quick start">
 
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
@@ -58,11 +48,7 @@
 
     
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><style>mjx-container[jax="SVG"] {
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
 
@@ -249,7 +235,7 @@ mjx-container[display="true"] + br {
                     <a href="/categories/genomics" data-name="基因组学">基因组学</a>
                 </li>
             
-                <li class="">
+                <li class="active">
                     <a href="/categories/implementation" data-name="编程实践">编程实践</a>
                 </li>
             
@@ -295,12 +281,13 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title"></h2>
             <div class="post-meta">
-                本文共计2462个字 |
+                本文共计2476个字 |
                 您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
             </div>
         </div>
         <div class="post-content markdown-body">
-            <p>所选例子出自<strong>Modern Statistics for Modern Biology</strong>(Susan Holmes, Wolfgang Huber)</p>
+            <p>所选例子出自<strong>Modern Statistics for Modern
+Biology</strong>(Susan Holmes, Wolfgang Huber)</p>
 <p>无向图的邻接矩阵是一个0-1矩阵：</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">library<span class="punctuation">(</span>igraph<span class="punctuation">)</span></span><br><span class="line">library<span class="punctuation">(</span>ggplot2<span class="punctuation">)</span></span><br><span class="line">library<span class="punctuation">(</span>ggnetwork<span class="punctuation">)</span></span><br><span class="line">library<span class="punctuation">(</span>network<span class="punctuation">)</span></span><br><span class="line">edges1 <span class="operator">&lt;-</span> matrix<span class="punctuation">(</span><span class="built_in">c</span><span class="punctuation">(</span><span class="number">1</span><span class="punctuation">,</span><span class="number">3</span><span class="punctuation">,</span><span class="number">2</span><span class="punctuation">,</span><span class="number">3</span><span class="punctuation">,</span><span class="number">3</span><span class="punctuation">,</span><span class="number">4</span><span class="punctuation">,</span><span class="number">4</span><span class="punctuation">,</span><span class="number">5</span><span class="punctuation">,</span><span class="number">4</span><span class="punctuation">,</span><span class="number">6</span><span class="punctuation">)</span><span class="punctuation">,</span>byrow <span class="operator">=</span> <span class="literal">TRUE</span><span class="punctuation">,</span>ncol <span class="operator">=</span> <span class="number">2</span><span class="punctuation">)</span></span><br><span class="line"></span><br><span class="line"><span class="comment">### generate adjacency matrix</span></span><br><span class="line">edges1 <span class="operator">&lt;-</span> as.data.frame<span class="punctuation">(</span>edges1<span class="punctuation">)</span></span><br><span class="line">mat <span class="operator">&lt;-</span> matrix<span class="punctuation">(</span>data <span class="operator">=</span> <span class="number">0</span><span class="punctuation">,</span>nrow <span class="operator">=</span> <span class="number">6</span><span class="punctuation">,</span>ncol <span class="operator">=</span> <span class="number">6</span><span class="punctuation">)</span></span><br><span class="line"><span class="keyword">for</span><span class="punctuation">(</span>ii <span class="keyword">in</span> <span class="number">1</span><span class="operator">:</span><span class="number">6</span><span class="punctuation">)</span><span class="punctuation">{</span></span><br><span class="line">  mat<span class="punctuation">[</span>edges1<span class="punctuation">[</span>ii<span class="punctuation">,</span><span class="number">1</span><span class="punctuation">]</span><span class="punctuation">,</span>edges1<span class="punctuation">[</span>ii<span class="punctuation">,</span><span class="number">2</span><span class="punctuation">]</span><span class="punctuation">]</span> <span class="operator">&lt;-</span> <span class="number">1</span></span><br><span class="line">  mat<span class="punctuation">[</span>edges1<span class="punctuation">[</span>ii<span class="punctuation">,</span><span class="number">2</span><span class="punctuation">]</span><span class="punctuation">,</span>edges1<span class="punctuation">[</span>ii<span class="punctuation">,</span><span class="number">1</span><span class="punctuation">]</span><span class="punctuation">]</span> <span class="operator">&lt;-</span> <span class="number">1</span></span><br><span class="line"><span class="punctuation">}</span></span><br><span class="line"></span><br><span class="line"><span class="comment">### Prepare data to plot</span></span><br><span class="line">dat_long <span class="operator">&lt;-</span> reshape2<span class="operator">::</span>melt<span class="punctuation">(</span>mat<span class="punctuation">)</span></span><br><span class="line">dat_long<span class="operator">$</span>value <span class="operator">&lt;-</span> as.factor<span class="punctuation">(</span>dat_long<span class="operator">$</span>value<span class="punctuation">)</span></span><br><span class="line">colnames<span class="punctuation">(</span>dat_long<span class="punctuation">)</span> <span class="operator">&lt;-</span> <span class="built_in">c</span><span class="punctuation">(</span><span class="string">"V1"</span><span class="punctuation">,</span><span class="string">"V2"</span><span class="punctuation">,</span><span class="string">"value"</span><span class="punctuation">)</span></span><br><span class="line"><span class="comment">### plot</span></span><br><span class="line">gg <span class="operator">&lt;-</span> ggplot<span class="punctuation">(</span>dat_long<span class="punctuation">)</span><span class="operator">+</span></span><br><span class="line">  geom_tile<span class="punctuation">(</span>aes<span class="punctuation">(</span>V1<span class="punctuation">,</span>V2<span class="punctuation">,</span>fill<span class="operator">=</span>value<span class="punctuation">)</span><span class="punctuation">,</span> color<span class="operator">=</span><span class="string">"#7f7f7f"</span><span class="punctuation">)</span><span class="operator">+</span></span><br><span class="line">  scale_fill_manual<span class="punctuation">(</span>values<span class="operator">=</span><span class="built_in">c</span><span class="punctuation">(</span><span class="string">"white"</span><span class="punctuation">,</span> <span class="string">"black"</span><span class="punctuation">)</span><span class="punctuation">)</span><span class="operator">+</span></span><br><span class="line">  coord_equal<span class="punctuation">(</span><span class="punctuation">)</span><span class="operator">+</span></span><br><span class="line">  labs<span class="punctuation">(</span>x<span class="operator">=</span><span class="literal">NULL</span><span class="punctuation">,</span> y<span class="operator">=</span><span class="literal">NULL</span><span class="punctuation">)</span><span class="operator">+</span></span><br><span class="line">  scale_x_continuous<span class="punctuation">(</span>breaks <span class="operator">=</span> <span class="number">1</span><span class="operator">:</span><span class="number">6</span><span class="punctuation">)</span><span class="operator">+</span></span><br><span class="line">  scale_y_reverse<span class="punctuation">(</span>breaks<span class="operator">=</span><span class="number">1</span><span class="operator">:</span><span class="number">6</span><span class="punctuation">)</span><span class="operator">+</span></span><br><span class="line">  theme_bw<span class="punctuation">(</span><span class="punctuation">)</span><span class="operator">+</span></span><br><span class="line">  theme<span class="punctuation">(</span>panel.grid<span class="operator">=</span>element_blank<span class="punctuation">(</span><span class="punctuation">)</span><span class="punctuation">)</span><span class="operator">+</span></span><br><span class="line">  theme<span class="punctuation">(</span>panel.border<span class="operator">=</span>element_blank<span class="punctuation">(</span><span class="punctuation">)</span><span class="punctuation">)</span></span><br><span class="line">gg</span><br></pre></td></tr></table></figure>
 <p><img src="/figure/posts/networkdata_quickstart_files/figure-gfm/unnamed-chunk-1-1.png" style="display: block; margin: auto;"></p>

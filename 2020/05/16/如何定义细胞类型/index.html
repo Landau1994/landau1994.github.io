@@ -30,17 +30,7 @@
 
 <meta name="keywords" content="Biology, Data Science,AI,Informatics,Modeling;">
 
-<meta name="description " content="关注从数据和模型中获取生物知识的博客">
-
-    <script type="text/x-mathjax-config">
-        MathJax.Hub.Config({
-            tex2jax: {
-                inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                processEscapes: true
-            }
-        });
-    </script>
-
+<meta name="description" content="关注从数据和模型中获取生物知识的博客">
 
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
@@ -58,11 +48,7 @@
 
     
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><style>mjx-container[jax="SVG"] {
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
 
@@ -253,7 +239,7 @@ mjx-container[display="true"] + br {
                     <a href="/categories/implementation" data-name="编程实践">编程实践</a>
                 </li>
             
-                <li class="">
+                <li class="active">
                     <a href="/categories/reference" data-name="文献阅读">文献阅读</a>
                 </li>
             
@@ -295,39 +281,55 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title">如何定义细胞类型</h2>
             <div class="post-meta">
-                本文共计1343个字 |
+                本文共计1392个字 |
                 您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
             </div>
         </div>
         <div class="post-content markdown-body">
             <p>生物学家的传统艺能是进行分类，即使在进入了21世纪，研究的尺度和研究的手段和林奈已经有了很大的不同，但是分类这个古老的问题依然是众多生物研究领域的基础。作为分类这个大问题中的子问题，细胞类型的鉴定是当前细胞生物学研究的一个基础问题和前沿问题。</p>
 <p>比如发育生物学和干细胞生物学的研究，确定细胞的谱系是研究细胞命运决定因素等基础研究以及相关临床转化的基础。这个基础有多重要的呢，假如某个大牛声称自己发现了某种神奇的细胞，这个细胞可以带来医学革命，然而这种类型的细胞很可能就不存在，所为的带来革命的宣传都是忽悠和骗局,基于这种类型的细胞的研究都是建在沙子上的高楼大厦。以上不是我们的想象，而是确实发生的现实案例<a target="_blank" rel="noopener" href="https://www.zhihu.com/question/298711327">哈佛大学由于心肌干细胞不存在而大量撤稿，国内所有阳性指标论文是否都涉嫌造假？</a></p>
-<p>最近，Cell Stem Cell杂志上发表了一篇<a target="_blank" rel="noopener" href="https://linkinghub.elsevier.com/retrieve/pii/S1934-5909(20)30137-5">综述</a>，阐述了细胞身份(Cellular Identity)研究的目的，以及基于高通量测序（特别是单细胞测序），成像以及遗传学等新方法来确定细胞身份的方法。</p>
+<p>最近，Cell Stem Cell杂志上发表了一篇<a target="_blank" rel="noopener" href="https://linkinghub.elsevier.com/retrieve/pii/S1934-5909(20)30137-5">综述</a>，阐述了细胞身份(Cellular
+Identity)研究的目的，以及基于高通量测序（特别是单细胞测序），成像以及遗传学等新方法来确定细胞身份的方法。</p>
 <p>在作者看来，细胞类型鉴定研究的目的分为三条：（图片和引用的话均来自于文献）</p>
 <blockquote>
 <ol type="1">
-<li><p>Detecting features assoicated with a cell type from a pre-defined list of candidates;</p></li>
-<li><p>Identifying new features and cell types through unbiased approaches;</p></li>
+<li><p>Detecting features assoicated with a cell type from a pre-defined
+list of candidates;</p></li>
+<li><p>Identifying new features and cell types through unbiased
+approaches;</p></li>
 <li><p>Defining Cellular Relationships</p></li>
 </ol>
 </blockquote>
 <p>从原理上，鉴定细胞身份的不同feature可以概括如下：</p>
 <figure>
-<img src="https://imgkr.cn-bj.ufileos.com/38ef9067-49cf-4781-bcf9-9d413ce0d476.png" alt="Figure 1. Defining Cell Types"><figcaption>Figure 1. Defining Cell Types</figcaption>
+<img src="https://imgkr.cn-bj.ufileos.com/38ef9067-49cf-4781-bcf9-9d413ce0d476.png" alt="Figure 1. Defining Cell Types">
+<figcaption aria-hidden="true">Figure 1. Defining Cell
+Types</figcaption>
 </figure>
 <p>某个细胞类型的feature可以如何研究呢，见下：</p>
 <figure>
-<img src="https://imgkr.cn-bj.ufileos.com/b4350e21-1b8f-44d1-bb4f-7484f6b65a0a.png" alt="Figure 2. Strategies to Detect Molecular Features Associated with a Cell Type"><figcaption>Figure 2. Strategies to Detect Molecular Features Associated with a Cell Type</figcaption>
+<img src="https://imgkr.cn-bj.ufileos.com/b4350e21-1b8f-44d1-bb4f-7484f6b65a0a.png" alt="Figure 2. Strategies to Detect Molecular Features Associated with a Cell Type">
+<figcaption aria-hidden="true">Figure 2. Strategies to Detect Molecular
+Features Associated with a Cell Type</figcaption>
 </figure>
 <p>不同类型之间的细胞之间的关系的研究见下：</p>
 <figure>
-<img src="https://imgkr.cn-bj.ufileos.com/d01f185b-b288-46b1-b860-348dbd91e01e.png" alt="Figure 3. Strategies to Define Cellular Relationships"><figcaption>Figure 3. Strategies to Define Cellular Relationships</figcaption>
+<img src="https://imgkr.cn-bj.ufileos.com/d01f185b-b288-46b1-b860-348dbd91e01e.png" alt="Figure 3. Strategies to Define Cellular Relationships">
+<figcaption aria-hidden="true">Figure 3. Strategies to Define Cellular
+Relationships</figcaption>
 </figure>
 <p>当然同一类型的细胞在不同组织或者生理条件下会呈现不同的功能。</p>
 <figure>
-<img src="https://imgkr.cn-bj.ufileos.com/a7c9ab59-a271-4686-8738-db98cea163ec.png" alt="Figure 4. Cellular Functions Vary with Context"><figcaption>Figure 4. Cellular Functions Vary with Context</figcaption>
+<img src="https://imgkr.cn-bj.ufileos.com/a7c9ab59-a271-4686-8738-db98cea163ec.png" alt="Figure 4. Cellular Functions Vary with Context">
+<figcaption aria-hidden="true">Figure 4. Cellular Functions Vary with
+Context</figcaption>
 </figure>
-<p>讨论部分最喜欢的一段话是： &gt; Together, our rapidly expanding capability to detect features and functions are revealing that “cell type” that were percevied as monolithic and stable in fact represent composites of multiple cells with distinguishable molecular signatures and have teh capability to adopt new features and functions in new contexts</p>
+<p>讨论部分最喜欢的一段话是： &gt; Together, our rapidly expanding
+capability to detect features and functions are revealing that “cell
+type” that were percevied as monolithic and stable in fact represent
+composites of multiple cells with distinguishable molecular signatures
+and have teh capability to adopt new features and functions in new
+contexts</p>
 <p>更多内容请阅读原文。</p>
 
             

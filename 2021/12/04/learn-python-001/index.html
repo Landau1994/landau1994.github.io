@@ -30,17 +30,7 @@
 
 <meta name="keywords" content="Biology, Data Science,AI,Informatics,Modeling;">
 
-<meta name="description " content="关注从数据和模型中获取生物知识的博客">
-
-    <script type="text/x-mathjax-config">
-        MathJax.Hub.Config({
-            tex2jax: {
-                inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                processEscapes: true
-            }
-        });
-    </script>
-
+<meta name="description" content="关注从数据和模型中获取生物知识的博客">
 
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
@@ -58,11 +48,7 @@
 
     
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><style>mjx-container[jax="SVG"] {
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
 
@@ -249,7 +235,7 @@ mjx-container[display="true"] + br {
                     <a href="/categories/genomics" data-name="基因组学">基因组学</a>
                 </li>
             
-                <li class="">
+                <li class="active">
                     <a href="/categories/implementation" data-name="编程实践">编程实践</a>
                 </li>
             
@@ -295,29 +281,35 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title">learn_python_001</h2>
             <div class="post-meta">
-                本文共计3297个字 |
+                本文共计3323个字 |
                 您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
             </div>
         </div>
         <div class="post-content markdown-body">
-            <h1 id="learn_python_001-top-k-problem">Learn_python_001 Top K problem</h1>
+            <h1 id="learn_python_001-top-k-problem">Learn_python_001 Top K
+problem</h1>
 <h3 id="the-problem">🟧❓ The problem</h3>
 <p>Top K question:</p>
-<p>输入整数数组 arr ，找出其中最小的 k 个数。例如，输入4、5、1、6、2、7、3、8这8个数字，则最小的4个数字是1、2、3、4。</p>
+<p>输入整数数组 arr ，找出其中最小的 k
+个数。例如，输入4、5、1、6、2、7、3、8这8个数字，则最小的4个数字是1、2、3、4。</p>
 <p>示例 1：</p>
 <p>输入：arr = [3,2,1], k = 2 输出：[1,2] 或者 [2,1] 示例 2：</p>
 <p>输入：arr = [0,1,2,1], k = 1 输出：[0]   限制：</p>
 <p>0 &lt;= k &lt;= arr.length &lt;= 10000 0 &lt;= arr[i] &lt;= 10000</p>
-<p>来源：力扣（LeetCode） 链接：https://leetcode-cn.com/problems/zui-xiao-de-kge-shu-lcof 著作权归领扣网络所有。商业转载请联系官方授权，非商业转载请注明</p>
+<p>来源：力扣（LeetCode）
+链接：https://leetcode-cn.com/problems/zui-xiao-de-kge-shu-lcof
+著作权归领扣网络所有。商业转载请联系官方授权，非商业转载请注明</p>
 <h3 id="code">📄 code</h3>
 <p>有三种解法，解法二，三，是符合题目要求的两种（因为题目也考察了排序算法）。详解见https://leetcode-cn.com/problems/zui-xiao-de-kge-shu-lcof/solution/jian-zhi-offer-40-zui-xiao-de-k-ge-shu-j-9yze/</p>
 <figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution1</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">getLeastNumbers</span>(<span class="params">self, arr: <span class="type">List</span>[<span class="built_in">int</span>], k: <span class="built_in">int</span></span>) -&gt; <span class="type">List</span>[<span class="built_in">int</span>]:</span><br><span class="line">        lstStd = arr</span><br><span class="line">        lstStd.sort()</span><br><span class="line">        res = lstStd[:k]</span><br><span class="line">        <span class="keyword">return</span> res</span><br><span class="line"><span class="comment">### solution2:</span></span><br><span class="line"><span class="comment">### wirte your own quick sort</span></span><br><span class="line"><span class="comment">### This was taken from https://leetcode-cn.com/problems/zui-xiao-de-kge-shu-lcof/solution/jian-zhi-offer-40-zui-xiao-de-k-ge-shu-j-9yze/</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Solution2</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">getLeastNumbers</span>(<span class="params">self, arr: <span class="type">List</span>[<span class="built_in">int</span>], k: <span class="built_in">int</span></span>) -&gt; <span class="type">List</span>[<span class="built_in">int</span>]:</span><br><span class="line">        <span class="keyword">def</span> <span class="title function_">quick_sort</span>(<span class="params">arr, l, r</span>):</span><br><span class="line">            <span class="keyword">if</span> l &gt;= r: <span class="keyword">return</span></span><br><span class="line">            i, j = l, r</span><br><span class="line">            <span class="keyword">while</span> i &lt; j:</span><br><span class="line">                <span class="keyword">while</span> i &lt; j <span class="keyword">and</span> arr[j] &gt;= arr[l]: j -= <span class="number">1</span></span><br><span class="line">                <span class="keyword">while</span> i &lt; j <span class="keyword">and</span> arr[i] &lt;= arr[l]: i += <span class="number">1</span></span><br><span class="line">                arr[i], arr[j] = arr[j], arr[i]</span><br><span class="line">            arr[l], arr[i] = arr[i], arr[l]</span><br><span class="line">            quick_sort(arr, l, i - <span class="number">1</span>)</span><br><span class="line">            quick_sort(arr, i + <span class="number">1</span>, r)</span><br><span class="line">        quick_sort(arr, <span class="number">0</span>, <span class="built_in">len</span>(arr) - <span class="number">1</span>)</span><br><span class="line">        <span class="keyword">return</span> arr[:k]</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Solution3</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">getLeastNumbers</span>(<span class="params">self, arr: <span class="type">List</span>[<span class="built_in">int</span>], k: <span class="built_in">int</span></span>) -&gt; <span class="type">List</span>[<span class="built_in">int</span>]:</span><br><span class="line">        <span class="keyword">if</span> k &gt;= <span class="built_in">len</span>(arr): <span class="keyword">return</span> arr</span><br><span class="line">        <span class="keyword">def</span> <span class="title function_">quick_sort</span>(<span class="params">l, r</span>):</span><br><span class="line">            i, j = l, r</span><br><span class="line">            <span class="keyword">while</span> i &lt; j:</span><br><span class="line">                <span class="keyword">while</span> i &lt; j <span class="keyword">and</span> arr[j] &gt;= arr[l]: j -= <span class="number">1</span></span><br><span class="line">                <span class="keyword">while</span> i &lt; j <span class="keyword">and</span> arr[i] &lt;= arr[l]: i += <span class="number">1</span></span><br><span class="line">                arr[i], arr[j] = arr[j], arr[i]</span><br><span class="line">            arr[l], arr[i] = arr[i], arr[l]</span><br><span class="line">            <span class="keyword">if</span> k &lt; i: <span class="keyword">return</span> quick_sort(l, i - <span class="number">1</span>) </span><br><span class="line">            <span class="keyword">if</span> k &gt; i: <span class="keyword">return</span> quick_sort(i + <span class="number">1</span>, r)</span><br><span class="line">            <span class="keyword">return</span> arr[:k]     </span><br><span class="line">        <span class="keyword">return</span> quick_sort(<span class="number">0</span>, <span class="built_in">len</span>(arr) - <span class="number">1</span>)</span><br></pre></td></tr></table></figure>
 <h3 id="测试">📏 测试</h3>
 <p>我们用如下代码测试：</p>
 <figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment">### import require package</span></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> random </span><br><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</span><br><span class="line"><span class="keyword">import</span> time</span><br><span class="line"><span class="keyword">import</span> seaborn <span class="keyword">as</span> sns</span><br><span class="line"><span class="keyword">from</span> typing <span class="keyword">import</span> <span class="type">List</span>, <span class="type">Dict</span>, <span class="type">Tuple</span>, <span class="type">Sequence</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">ProgramTime</span>(<span class="params">N,func</span>):</span><br><span class="line">    lst = [random.randrange(<span class="number">10</span>**<span class="number">7</span>) <span class="keyword">for</span> n <span class="keyword">in</span> <span class="built_in">range</span>(N)]</span><br><span class="line">    start = time.perf_counter()</span><br><span class="line">    func(lst,<span class="number">10</span>)</span><br><span class="line">    runtime = (time.perf_counter() - start)</span><br><span class="line">    <span class="keyword">return</span> runtime</span><br><span class="line">ProgramTimeVec = np.vectorize(ProgramTime)</span><br><span class="line"></span><br><span class="line"><span class="comment">### define theory function</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">f1</span>(<span class="params">n, k</span>):</span><br><span class="line">    <span class="keyword">return</span> k*n</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">f2</span>(<span class="params">n, k</span>):</span><br><span class="line">    <span class="keyword">return</span> k*n*np.log(n)</span><br><span class="line"></span><br><span class="line"><span class="comment">### plot test curve</span></span><br><span class="line">n = np.arange(<span class="number">1</span>, <span class="number">2000</span>)</span><br><span class="line">colors = sns.color_palette(<span class="string">"Set1"</span>)</span><br><span class="line"></span><br><span class="line">plt.plot(n, f1(n, <span class="number">1e-7</span>), c=colors[<span class="number">0</span>])</span><br><span class="line">plt.plot(n, f2(n, <span class="number">1e-7</span>), c=colors[<span class="number">1</span>])</span><br><span class="line">plt.plot(n, ProgramTimeVec(n,sol1.getLeastNumbers),c=colors[<span class="number">2</span>])</span><br><span class="line">plt.plot(n, ProgramTimeVec(n,sol2.getLeastNumbers),c=colors[<span class="number">3</span>])</span><br><span class="line">plt.plot(n, ProgramTimeVec(n,sol3.getLeastNumbers),c=colors[<span class="number">4</span>])</span><br><span class="line">plt.xlabel(<span class="string">'Size of input (n)'</span>, fontsize=<span class="number">16</span>)</span><br><span class="line">plt.ylabel(<span class="string">'Time'</span>, fontsize=<span class="number">16</span>)</span><br><span class="line"><span class="comment">#plt.legend(['$\mathcal{O}(n^2)$', '$\mathcal{O}(n \log n)$'], loc='best', fontsize=20)</span></span><br><span class="line">plt.legend([<span class="string">'$\mathcal{O}(n)$'</span>, <span class="string">'$\mathcal{O}(n \log n)$'</span>,<span class="string">'sol1'</span>, <span class="string">'sol2'</span>,<span class="string">'sol3'</span>], loc=<span class="string">'best'</span>, fontsize=<span class="number">20</span>)</span><br><span class="line">fig = plt.gcf()</span><br><span class="line">fig.set_size_inches(<span class="number">8</span>, <span class="number">6</span>)</span><br><span class="line">plt.savefig(<span class="string">"../fig/test.png"</span>,dpi=<span class="number">300</span>)</span><br></pre></td></tr></table></figure>
-<p>结果如下, 可以看出，使用解法三，也就是基于快速排序的数组划分，可以实现线性时间：</p>
+<p>结果如下,
+可以看出，使用解法三，也就是基于快速排序的数组划分，可以实现线性时间：</p>
 <figure>
-<img src="https://s3.bmp.ovh/imgs/2021/12/90470f3f3dcdc66c.png" alt="figure"><figcaption>figure</figcaption>
+<img src="https://s3.bmp.ovh/imgs/2021/12/90470f3f3dcdc66c.png" alt="figure">
+<figcaption aria-hidden="true">figure</figcaption>
 </figure>
 
             

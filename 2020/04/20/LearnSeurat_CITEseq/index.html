@@ -30,17 +30,7 @@
 
 <meta name="keywords" content="[object Object]">
 
-<meta name="description " content="关注从数据和模型中获取生物知识的博客">
-
-    <script type="text/x-mathjax-config">
-        MathJax.Hub.Config({
-            tex2jax: {
-                inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                processEscapes: true
-            }
-        });
-    </script>
-
+<meta name="description" content="关注从数据和模型中获取生物知识的博客">
 
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
@@ -58,11 +48,7 @@
 
     
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><style>mjx-container[jax="SVG"] {
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
 
@@ -249,7 +235,7 @@ mjx-container[display="true"] + br {
                     <a href="/categories/genomics" data-name="基因组学">基因组学</a>
                 </li>
             
-                <li class="">
+                <li class="active">
                     <a href="/categories/implementation" data-name="编程实践">编程实践</a>
                 </li>
             
@@ -295,15 +281,17 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title">LearnSeurat_CITE_seq</h2>
             <div class="post-meta">
-                本文共计12471个字 |
+                本文共计12641个字 |
                 您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
             </div>
         </div>
         <div class="post-content markdown-body">
             <h3 id="前言">前言</h3>
-<p>CITE-seq是Rahul Satija和Peter Smibert两个组合作开发的在单细胞精度，同时测量细胞表面蛋白表达和转录组的<a target="_blank" rel="noopener" href="https://www.nature.com/articles/nmeth.4380">技术</a>。该技术原理如下：</p>
+<p>CITE-seq是Rahul Satija和Peter
+Smibert两个组合作开发的在单细胞精度，同时测量细胞表面蛋白表达和转录组的<a target="_blank" rel="noopener" href="https://www.nature.com/articles/nmeth.4380">技术</a>。该技术原理如下：</p>
 <figure>
-<img src="https://imgkr.cn-bj.ufileos.com/b7e96d47-230d-4519-a758-c3aa23939b18.png" alt="CITE-seq原理图，用抗体来源标签，实现细胞表面蛋白定量"><figcaption>CITE-seq原理图，用抗体来源标签，实现细胞表面蛋白定量</figcaption>
+<img src="https://imgkr.cn-bj.ufileos.com/b7e96d47-230d-4519-a758-c3aa23939b18.png" alt="CITE-seq原理图，用抗体来源标签，实现细胞表面蛋白定量">
+<figcaption aria-hidden="true">CITE-seq原理图，用抗体来源标签，实现细胞表面蛋白定量</figcaption>
 </figure>
 <p>该项技术可以用于免疫相关的单细胞测序研究中。例如, 有<a target="_blank" rel="noopener" href="https://www.nature.com/articles/s41586-020-2134-y">研究表明</a>称：</p>
 <blockquote>
@@ -312,7 +300,8 @@ mjx-container[display="true"] + br {
 <p>这段中文报道来自<a target="_blank" rel="noopener" href="http://news.sciencenet.cn/htmlpaper/2020/3/20203301537131655622.shtm">小柯机器人</a></p>
 <p>Rahul Satija组开发的软件Seurat有一个<a target="_blank" rel="noopener" href="https://satijalab.org/seurat/v3.1/multimodal_vignette.html">教程</a>，可以分析CITE-seq数据。本文基于该教程对该类型数据的分析进行说明。</p>
 <h3 id="数据载入">数据载入</h3>
-<p>首先我们需要获取数据，该数据集取样为8617个脐带血单核细胞，包含了表达谱数据和11个抗体来源标签数据（antibody-derived tags ,ADT)。</p>
+<p>首先我们需要获取数据，该数据集取样为8617个脐带血单核细胞，包含了表达谱数据和11个抗体来源标签数据（antibody-derived
+tags ,ADT)。</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">library<span class="punctuation">(</span>Seurat<span class="punctuation">)</span></span><br><span class="line">library<span class="punctuation">(</span>SeuratData<span class="punctuation">)</span></span><br><span class="line">library<span class="punctuation">(</span>ggplot2<span class="punctuation">)</span></span><br><span class="line">library<span class="punctuation">(</span>patchwork<span class="punctuation">)</span></span><br><span class="line"><span class="comment">### AvailableData() check avaliable data: we choose cbmc</span></span><br><span class="line"><span class="comment">### InstallData('cbmc')</span></span><br><span class="line">library<span class="punctuation">(</span>cbmc.SeuratData<span class="punctuation">)</span></span><br><span class="line">data<span class="punctuation">(</span><span class="string">"cbmc"</span><span class="punctuation">)</span></span><br><span class="line"><span class="comment">### expression matrix</span></span><br><span class="line">cbmc<span class="punctuation">[[</span><span class="string">"RNA"</span><span class="punctuation">]</span><span class="punctuation">]</span><span class="operator">@</span>counts<span class="punctuation">[</span><span class="number">1</span><span class="operator">:</span><span class="number">10</span><span class="punctuation">,</span><span class="number">1</span><span class="operator">:</span><span class="number">10</span><span class="punctuation">]</span></span><br></pre></td></tr></table></figure>
 <pre><code>## 10 x 10 sparse Matrix of class "dgCMatrix"
 ##                             
@@ -366,7 +355,8 @@ mjx-container[display="true"] + br {
 ## This warning is displayed once per session.</code></pre>
 <p><img src="/figure/posts/LearnSeurat_CITEseq_files/figure-gfm/unnamed-chunk-5-1.png" style="display: block; margin: auto;"></p>
 <h3 id="蛋白表达数据处理">蛋白表达数据处理</h3>
-<p>Seurat3的assay实现多个组学或者模态的数据的存储和获取。 代码里的注释来自Seurat官网。</p>
+<p>Seurat3的assay实现多个组学或者模态的数据的存储和获取。
+代码里的注释来自Seurat官网。</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line"><span class="comment"># Now we can repeat the preprocessing (normalization and scaling) steps that we typically run</span></span><br><span class="line"><span class="comment"># with RNA, but modifying the 'assay' argument.  For CITE-seq data, we do not recommend typical</span></span><br><span class="line"><span class="comment"># LogNormalization. Instead, we use a centered log-ratio (CLR) normalization, computed</span></span><br><span class="line"><span class="comment"># independently for each feature.  This is a slightly improved procedure from the original</span></span><br><span class="line"><span class="comment"># publication, and we will release more advanced versions of CITE-seq normalizations soon.</span></span><br><span class="line">cbmc <span class="operator">&lt;-</span> NormalizeData<span class="punctuation">(</span>cbmc<span class="punctuation">,</span> assay <span class="operator">=</span> <span class="string">"ADT"</span><span class="punctuation">,</span> normalization.method <span class="operator">=</span> <span class="string">"CLR"</span><span class="punctuation">)</span></span><br><span class="line">cbmc <span class="operator">&lt;-</span> ScaleData<span class="punctuation">(</span>cbmc<span class="punctuation">,</span> assay <span class="operator">=</span> <span class="string">"ADT"</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p>在RNA表达谱的降维Embedding中同时展示展示蛋白表达水平和基因表达水平：</p>
 <p>散点图：横纵轴为降维的坐标：</p>
@@ -387,10 +377,17 @@ mjx-container[display="true"] + br {
 <p>选没有标准化的原始数据我们看看，坐标轴的间距太大，会有misleading</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line"><span class="comment"># # Let's look at the raw (non-normalized) ADT counts. You can see the values are quite high,</span></span><br><span class="line"><span class="comment"># particularly in comparison to RNA values. This is due to the significantly higher protein copy</span></span><br><span class="line"><span class="comment"># number in cells, which significantly reduces 'drop-out' in ADT data</span></span><br><span class="line">FeatureScatter<span class="punctuation">(</span>tcells<span class="punctuation">,</span> feature1 <span class="operator">=</span> <span class="string">"adt_CD4"</span><span class="punctuation">,</span> feature2 <span class="operator">=</span> <span class="string">"adt_CD8"</span><span class="punctuation">,</span> slot <span class="operator">=</span> <span class="string">"counts"</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p><img src="/figure/posts/LearnSeurat_CITEseq_files/figure-gfm/unnamed-chunk-12-1.png" style="display: block; margin: auto;"></p>
-<p>这里还是可以观察到dropouts现象的，据原作者说： &gt; If you look a bit more closely, you’ll see that our CD8 T cell cluster is enriched for CD8 T cells, but still contains many CD4+ CD8- T cells. This is because Naive CD4 and CD8 T cells are quite similar transcriptomically, and the RNA dropout levels for CD4 and CD8 are quite high. This demonstrates the challenge of defining subtle immune cell differences from scRNA-seq data alone.</p>
+<p>这里还是可以观察到dropouts现象的，据原作者说： &gt; If you look a bit
+more closely, you’ll see that our CD8 T cell cluster is enriched for CD8
+T cells, but still contains many CD4+ CD8- T cells. This is because
+Naive CD4 and CD8 T cells are quite similar transcriptomically, and the
+RNA dropout levels for CD4 and CD8 are quite high. This demonstrates the
+challenge of defining subtle immune cell differences from scRNA-seq data
+alone.</p>
 <p>画热图，Seurat3 加了 downsample的功能。</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line"><span class="comment"># Downsample the clusters to a maximum of 300 cells each (makes the heatmap easier to see for small clusters)</span></span><br><span class="line">cbmc.small <span class="operator">&lt;-</span> subset<span class="punctuation">(</span>cbmc<span class="punctuation">,</span> downsample <span class="operator">=</span> <span class="number">300</span><span class="punctuation">)</span></span><br><span class="line"><span class="comment"># Find protein markers for all clusters, and draw a heatmap</span></span><br><span class="line">adt.markers <span class="operator">&lt;-</span> rownames<span class="punctuation">(</span>cbmc.small<span class="punctuation">[[</span><span class="string">"ADT"</span><span class="punctuation">]</span><span class="punctuation">]</span><span class="operator">@</span>counts<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
-<p>我们可以看看Seurat热图的默认配色（三个冒号可以看更为底层的函数）, 个人觉得并不好看。</p>
+<p>我们可以看看Seurat热图的默认配色（三个冒号可以看更为底层的函数）,
+个人觉得并不好看。</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line"><span class="comment"># using code from RColorBrewer to demo the palette</span></span><br><span class="line">n <span class="operator">=</span> <span class="number">200</span></span><br><span class="line">par<span class="punctuation">(</span>mfrow<span class="operator">=</span><span class="built_in">c</span><span class="punctuation">(</span><span class="number">3</span><span class="punctuation">,</span><span class="number">1</span><span class="punctuation">)</span><span class="punctuation">)</span></span><br><span class="line">image<span class="punctuation">(</span></span><br><span class="line">  <span class="number">1</span><span class="operator">:</span>n<span class="punctuation">,</span> <span class="number">1</span><span class="punctuation">,</span> as.matrix<span class="punctuation">(</span><span class="number">1</span><span class="operator">:</span>n<span class="punctuation">)</span><span class="punctuation">,</span></span><br><span class="line">  col <span class="operator">=</span> Seurat<span class="operator">:::</span>PurpleAndYellow<span class="punctuation">(</span>k<span class="operator">=</span>n<span class="punctuation">)</span><span class="punctuation">,</span></span><br><span class="line">  xlab <span class="operator">=</span> <span class="string">"PurpleAndYellow n"</span><span class="punctuation">,</span> ylab <span class="operator">=</span> <span class="string">""</span><span class="punctuation">,</span> xaxt <span class="operator">=</span> <span class="string">"n"</span><span class="punctuation">,</span> yaxt <span class="operator">=</span> <span class="string">"n"</span><span class="punctuation">,</span> bty <span class="operator">=</span> <span class="string">"n"</span></span><br><span class="line"><span class="punctuation">)</span></span><br><span class="line">image<span class="punctuation">(</span></span><br><span class="line">  <span class="number">1</span><span class="operator">:</span>n<span class="punctuation">,</span> <span class="number">1</span><span class="punctuation">,</span> as.matrix<span class="punctuation">(</span><span class="number">1</span><span class="operator">:</span>n<span class="punctuation">)</span><span class="punctuation">,</span></span><br><span class="line">  col <span class="operator">=</span> colorRampPalette<span class="punctuation">(</span><span class="built_in">c</span><span class="punctuation">(</span><span class="string">"navy"</span><span class="punctuation">,</span> <span class="string">"white"</span><span class="punctuation">,</span> <span class="string">"firebrick3"</span><span class="punctuation">)</span><span class="punctuation">)</span><span class="punctuation">(</span>n<span class="punctuation">)</span><span class="punctuation">,</span></span><br><span class="line">  xlab <span class="operator">=</span> <span class="string">"NavyWhite3Firebrick3 n"</span><span class="punctuation">,</span> ylab <span class="operator">=</span> <span class="string">""</span><span class="punctuation">,</span> xaxt <span class="operator">=</span> <span class="string">"n"</span><span class="punctuation">,</span> yaxt <span class="operator">=</span> <span class="string">"n"</span><span class="punctuation">,</span> bty <span class="operator">=</span> <span class="string">"n"</span></span><br><span class="line"><span class="punctuation">)</span></span><br><span class="line">image<span class="punctuation">(</span></span><br><span class="line">  <span class="number">1</span><span class="operator">:</span>n<span class="punctuation">,</span> <span class="number">1</span><span class="punctuation">,</span> as.matrix<span class="punctuation">(</span><span class="number">1</span><span class="operator">:</span>n<span class="punctuation">)</span><span class="punctuation">,</span></span><br><span class="line">  col <span class="operator">=</span> colorRampPalette<span class="punctuation">(</span>RColorBrewer<span class="operator">::</span>brewer.pal<span class="punctuation">(</span><span class="number">11</span><span class="punctuation">,</span><span class="string">"RdBu"</span><span class="punctuation">)</span><span class="punctuation">)</span><span class="punctuation">(</span>n<span class="punctuation">)</span><span class="punctuation">,</span></span><br><span class="line">  xlab <span class="operator">=</span> <span class="string">"RdBu n"</span><span class="punctuation">,</span> ylab <span class="operator">=</span> <span class="string">""</span><span class="punctuation">,</span> xaxt <span class="operator">=</span> <span class="string">"n"</span><span class="punctuation">,</span> yaxt <span class="operator">=</span> <span class="string">"n"</span><span class="punctuation">,</span> bty <span class="operator">=</span> <span class="string">"n"</span></span><br><span class="line"><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p><img src="/figure/posts/LearnSeurat_CITEseq_files/figure-gfm/unnamed-chunk-14-1.png" style="display: block; margin: auto;"></p>
 <p>把默认配色换掉,见</p>
@@ -442,14 +439,22 @@ mjx-container[display="true"] + br {
 ##   8                0     0     0    1    0    0
 ##   9                0     0     0    0    1   43
 ##   10               2     0     0    0    0    0</code></pre>
-<p>下面这个embeding 还是根据ADT来的（不过只要marker连续，只有10个也没有关系？）</p>
+<p>下面这个embeding
+还是根据ADT来的（不过只要marker连续，只有10个也没有关系？）</p>
 <figure class="highlight r"><table><tr><td class="code"><pre><span class="line">new.cluster.ids <span class="operator">&lt;-</span> <span class="built_in">c</span><span class="punctuation">(</span><span class="string">"CD4 T"</span><span class="punctuation">,</span> <span class="string">"CD14+ Mono"</span><span class="punctuation">,</span> <span class="string">"NK"</span><span class="punctuation">,</span> <span class="string">"B"</span><span class="punctuation">,</span> <span class="string">"CD8 T"</span><span class="punctuation">,</span> <span class="string">"NK"</span><span class="punctuation">,</span> <span class="string">"CD34+"</span><span class="punctuation">,</span> <span class="string">"T/Mono doublets"</span><span class="punctuation">,</span> </span><br><span class="line">    <span class="string">"CD16+ Mono"</span><span class="punctuation">,</span> <span class="string">"pDCs"</span><span class="punctuation">,</span> <span class="string">"B"</span><span class="punctuation">)</span></span><br><span class="line"><span class="built_in">names</span><span class="punctuation">(</span>new.cluster.ids<span class="punctuation">)</span> <span class="operator">&lt;-</span> levels<span class="punctuation">(</span>cbmc<span class="punctuation">)</span></span><br><span class="line">cbmc <span class="operator">&lt;-</span> RenameIdents<span class="punctuation">(</span>cbmc<span class="punctuation">,</span> new.cluster.ids<span class="punctuation">)</span></span><br><span class="line"></span><br><span class="line">tsne_rnaClusters <span class="operator">&lt;-</span> DimPlot<span class="punctuation">(</span>cbmc<span class="punctuation">,</span> reduction <span class="operator">=</span> <span class="string">"tsne_adt"</span><span class="punctuation">,</span> group.by <span class="operator">=</span> <span class="string">"rnaClusterID"</span><span class="punctuation">)</span> <span class="operator">+</span> NoLegend<span class="punctuation">(</span><span class="punctuation">)</span></span><br><span class="line">tsne_rnaClusters <span class="operator">&lt;-</span> tsne_rnaClusters <span class="operator">+</span> ggtitle<span class="punctuation">(</span><span class="string">"Clustering based on scRNA-seq"</span><span class="punctuation">)</span> <span class="operator">+</span> theme<span class="punctuation">(</span>plot.title <span class="operator">=</span> element_text<span class="punctuation">(</span>hjust <span class="operator">=</span> <span class="number">0.5</span><span class="punctuation">)</span><span class="punctuation">)</span></span><br><span class="line">tsne_rnaClusters <span class="operator">&lt;-</span> LabelClusters<span class="punctuation">(</span>plot <span class="operator">=</span> tsne_rnaClusters<span class="punctuation">,</span> id <span class="operator">=</span> <span class="string">"rnaClusterID"</span><span class="punctuation">,</span> size <span class="operator">=</span> <span class="number">4</span><span class="punctuation">)</span></span><br><span class="line"></span><br><span class="line">tsne_adtClusters <span class="operator">&lt;-</span> DimPlot<span class="punctuation">(</span>cbmc<span class="punctuation">,</span> reduction <span class="operator">=</span> <span class="string">"tsne_adt"</span><span class="punctuation">,</span> pt.size <span class="operator">=</span> <span class="number">0.5</span><span class="punctuation">)</span> <span class="operator">+</span> NoLegend<span class="punctuation">(</span><span class="punctuation">)</span></span><br><span class="line">tsne_adtClusters <span class="operator">&lt;-</span> tsne_adtClusters <span class="operator">+</span> ggtitle<span class="punctuation">(</span><span class="string">"Clustering based on ADT signal"</span><span class="punctuation">)</span> <span class="operator">+</span> theme<span class="punctuation">(</span>plot.title <span class="operator">=</span> element_text<span class="punctuation">(</span>hjust <span class="operator">=</span> <span class="number">0.5</span><span class="punctuation">)</span><span class="punctuation">)</span></span><br><span class="line">tsne_adtClusters <span class="operator">&lt;-</span> LabelClusters<span class="punctuation">(</span>plot <span class="operator">=</span> tsne_adtClusters<span class="punctuation">,</span> id <span class="operator">=</span> <span class="string">"ident"</span><span class="punctuation">,</span> size <span class="operator">=</span> <span class="number">4</span><span class="punctuation">)</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># Note: for this comparison, both the RNA and protein clustering are visualized on a tSNE</span></span><br><span class="line"><span class="comment"># generated using the ADT distance matrix.</span></span><br><span class="line">wrap_plots<span class="punctuation">(</span><span class="built_in">list</span><span class="punctuation">(</span>tsne_rnaClusters<span class="punctuation">,</span> tsne_adtClusters<span class="punctuation">)</span><span class="punctuation">,</span> ncol <span class="operator">=</span> <span class="number">2</span><span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
-<p><img src="/figure/posts/LearnSeurat_CITEseq_files/figure-gfm/unnamed-chunk-20-1.png" style="display: block; margin: auto;"> 对于该结果，作者是这么解释的：</p>
+<p><img src="/figure/posts/LearnSeurat_CITEseq_files/figure-gfm/unnamed-chunk-20-1.png" style="display: block; margin: auto;">
+对于该结果，作者是这么解释的：</p>
 <blockquote>
-<p>The ADT-based clustering yields similar results, but with a few differences + Clustering is improved for CD4/CD8 T cell populations, based on the robust ADT data for + CD4, CD8, CD14, and CD45RA + However, some clusters for which the ADT data does not contain good distinguishing protein markers (i.e. Mk/Ery/DC) lose separation You can verify this using FindMarkers at the RNA level, as well</p>
+<p>The ADT-based clustering yields similar results, but with a few
+differences + Clustering is improved for CD4/CD8 T cell populations,
+based on the robust ADT data for + CD4, CD8, CD14, and CD45RA + However,
+some clusters for which the ADT data does not contain good
+distinguishing protein markers (i.e. Mk/Ery/DC) lose separation You can
+verify this using FindMarkers at the RNA level, as well</p>
 </blockquote>
 <h3 id="更多">更多</h3>
-<p>pbmc 10k的细胞也提供了CITE-seq的多模态数据，具体细节，请看Seurat官方<a target="_blank" rel="noopener" href="https://satijalab.org/seurat/v3.1/multimodal_vignette.html">教程</a>。</p>
+<p>pbmc
+10k的细胞也提供了CITE-seq的多模态数据，具体细节，请看Seurat官方<a target="_blank" rel="noopener" href="https://satijalab.org/seurat/v3.1/multimodal_vignette.html">教程</a>。</p>
 
             
                 
@@ -464,9 +469,9 @@ mjx-container[display="true"] + br {
         
         <div class="post-tags">标签：
             
-            <a href="/tags/R/">R</a>
-            
             <a href="/tags/scRNA-seq/">scRNA-seq</a>
+            
+            <a href="/tags/R/">R</a>
             
             <a href="/tags/sc-seq/">sc-seq</a>
             

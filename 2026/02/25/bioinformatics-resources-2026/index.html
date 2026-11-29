@@ -30,17 +30,7 @@
 
 <meta name="keywords" content="Biology, Data Science,AI,Informatics,Modeling;">
 
-<meta name="description " content="关注从数据和模型中获取生物知识的博客">
-
-    <script type="text/x-mathjax-config">
-        MathJax.Hub.Config({
-            tex2jax: {
-                inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                processEscapes: true
-            }
-        });
-    </script>
-
+<meta name="description" content="关注从数据和模型中获取生物知识的博客">
 
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
@@ -58,11 +48,7 @@
 
     
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><style>mjx-container[jax="SVG"] {
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
 
@@ -261,7 +247,7 @@ mjx-container[display="true"] + br {
                     <a href="/categories/math" data-name="数学学习">数学学习</a>
                 </li>
             
-                <li class="">
+                <li class="active">
                     <a href="/categories/others" data-name="其他">其他</a>
                 </li>
             
@@ -295,7 +281,7 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title">我花了三年时间，整理了这份生物信息学资源清单（2026最新版）</h2>
             <div class="post-meta">
-                本文共计5174个字 |
+                本文共计5622个字 |
                 您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
             </div>
         </div>
@@ -303,10 +289,12 @@ mjx-container[display="true"] + br {
             <h2 id="写在前面">写在前面</h2>
 <p>作为一名生物信息学 PhD，这三年来最常被师弟师妹们问到的问题就是：</p>
 <blockquote>
-<p>“学长，有什么好的生信学习资源推荐吗？” “AlphaFold 怎么用啊？” “哪个大模型适合写代码？” “R 和 Python 用什么 IDE 比较好？”</p>
+<p>“学长，有什么好的生信学习资源推荐吗？” “AlphaFold 怎么用啊？”
+“哪个大模型适合写代码？” “R 和 Python 用什么 IDE 比较好？”</p>
 </blockquote>
 <p>每次都要翻聊天记录找链接，实在太麻烦了。于是，我决定把这些年收藏的优质资源<strong>系统性地整理出来</strong>，做成一个完整的资源导航页面。</p>
-<p>今天就把这份清单分享给大家。<strong>全文 7000+ 字，建议先收藏再看！</strong></p>
+<p>今天就把这份清单分享给大家。<strong>全文 7000+
+字，建议先收藏再看！</strong></p>
 <span id="more"></span>
 <h2 id="为什么要做这个清单">为什么要做这个清单？</h2>
 <p>说实话，生物信息学的学习曲线真的很陡峭：</p>
@@ -317,60 +305,63 @@ mjx-container[display="true"] + br {
 </ul>
 <p>市面上的资源虽然很多，但<strong>良莠不齐</strong>。我见过太多人因为找不到合适的资源，在入门阶段就放弃了。</p>
 <p>所以这个清单的目标很明确：</p>
-<p>✅ <strong>只收录真正有价值的资源</strong> ✅ <strong>覆盖从入门到进阶的完整路径</strong> ✅ <strong>紧跟最新技术发展</strong>（尤其是 AI 工具）</p>
+<p>✅ <strong>只收录真正有价值的资源</strong> ✅
+<strong>覆盖从入门到进阶的完整路径</strong> ✅
+<strong>紧跟最新技术发展</strong>（尤其是 AI 工具）</p>
 <hr>
 <h2 id="清单概览">📋 清单概览</h2>
-<p>这份清单包含 <strong>13 个主题板块</strong>，<strong>190+ 个精选资源</strong>，涵盖：</p>
+<p>这份清单包含 <strong>13 个主题板块</strong>，<strong>190+
+个精选资源</strong>，涵盖：</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>板块</th>
 <th>资源数</th>
 <th>适合人群</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>🔬 基本资源</td>
 <td>15+</td>
 <td>所有人</td>
 </tr>
-<tr class="even">
+<tr>
 <td>📚 生物信息学资源</td>
 <td>20+</td>
 <td>入门&amp;进阶</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>🏛️ 研究机构与大型项目</td>
 <td>18+</td>
 <td>科研工作者</td>
 </tr>
-<tr class="even">
+<tr>
 <td>🛠️ 工具与教程</td>
 <td>12+</td>
 <td>实践者</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>🧬 AI 生物学工具</td>
 <td>25+</td>
 <td>前沿研究者</td>
 </tr>
-<tr class="even">
+<tr>
 <td>🤖 AI 大语言模型</td>
 <td>40+</td>
 <td>效率提升</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>📊 可视化工具</td>
 <td>5+</td>
 <td>数据分析</td>
 </tr>
-<tr class="even">
+<tr>
 <td>💻 数据分析工具</td>
 <td>25+</td>
 <td>日常开发</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>🎓 课程与视频</td>
 <td>5+</td>
 <td>系统学习</td>
@@ -381,101 +372,137 @@ mjx-container[display="true"] + br {
 <p>下面我挑几个<strong>最值得关注的板块</strong>详细说说。</p>
 <hr>
 <h2 id="重点板块一ai-生物学工具">🧬 重点板块一：AI 生物学工具</h2>
-<p>这是 2024-2026 年变化最大的领域！<strong>不夸张地说，AI 正在重新定义生物学研究。</strong></p>
-<h3 id="蛋白质结构预测---已经是基操了">1. 蛋白质结构预测 - 已经是基操了</h3>
+<p>这是 2024-2026 年变化最大的领域！<strong>不夸张地说，AI
+正在重新定义生物学研究。</strong></p>
+<h3 id="蛋白质结构预测---已经是基操了">1. 蛋白质结构预测 -
+已经是基操了</h3>
 <p>还记得 2020 年 AlphaFold 2 横空出世的震撼吗？现在：</p>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://alphafoldserver.com/">AlphaFold 3</a></strong> - 最新版本，精度更高，速度更快
+<li><strong><a target="_blank" rel="noopener" href="https://alphafoldserver.com/">AlphaFold
+3</a></strong> - 最新版本，精度更高，速度更快
 <ul>
 <li>数据库已经有 <strong>2 亿+</strong> 蛋白质结构</li>
 <li>基本上你想要的蛋白，都能找到预测结构</li>
 </ul></li>
-<li><strong><a target="_blank" rel="noopener" href="https://robetta.bakerlab.org/">RoseTTAFold</a></strong> - Baker Lab 出品，开源实现
+<li><strong><a target="_blank" rel="noopener" href="https://robetta.bakerlab.org/">RoseTTAFold</a></strong> - Baker
+Lab 出品，开源实现
 <ul>
 <li>在某些蛋白质家族上比 AlphaFold 还准</li>
 </ul></li>
-<li><strong><a target="_blank" rel="noopener" href="https://esmatlas.com/">ESMFold</a></strong> - Meta 出品，<strong>最快</strong>
+<li><strong><a target="_blank" rel="noopener" href="https://esmatlas.com/">ESMFold</a></strong> - Meta
+出品，<strong>最快</strong>
 <ul>
 <li>宏基因组蛋白结构图谱达到 <strong>6 亿+</strong></li>
 <li>适合大规模筛选</li>
 </ul></li>
 </ul>
-<p><strong>实用建议</strong>：现在做蛋白相关研究，第一步就是去 AlphaFold Database 查结构。实验验证之前先预测一下，能省好多时间和经费！</p>
+<p><strong>实用建议</strong>：现在做蛋白相关研究，第一步就是去 AlphaFold
+Database 查结构。实验验证之前先预测一下，能省好多时间和经费！</p>
 <h3 id="蛋白质设计---从预测到创造">2. 蛋白质设计 - 从预测到创造</h3>
-<p>更激进的是，AI 现在不只能预测结构，还能<strong>从头设计蛋白质</strong>：</p>
+<p>更激进的是，AI
+现在不只能预测结构，还能<strong>从头设计蛋白质</strong>：</p>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://github.com/dauparas/ProteinMPNN">ProteinMPNN</a></strong> - 给定结构，生成序列</li>
-<li><strong><a target="_blank" rel="noopener" href="https://github.com/RosettaCommons/RFdiffusion">RFdiffusion</a></strong> - 扩散模型设计蛋白</li>
-<li><strong><a target="_blank" rel="noopener" href="https://generatebiomedicines.com/chroma">Chroma</a></strong> - Generate Biomedicines 的商业化产品</li>
+<li><strong><a target="_blank" rel="noopener" href="https://github.com/dauparas/ProteinMPNN">ProteinMPNN</a></strong>
+- 给定结构，生成序列</li>
+<li><strong><a target="_blank" rel="noopener" href="https://github.com/RosettaCommons/RFdiffusion">RFdiffusion</a></strong>
+- 扩散模型设计蛋白</li>
+<li><strong><a target="_blank" rel="noopener" href="https://generatebiomedicines.com/chroma">Chroma</a></strong> -
+Generate Biomedicines 的商业化产品</li>
 </ul>
-<p>这个方向太火了，已经有好几个 Biotech 公司拿到巨额融资。<strong>未来的药物设计，可能不需要从自然界筛选，而是直接 AI 生成。</strong></p>
+<p>这个方向太火了，已经有好几个 Biotech
+公司拿到巨额融资。<strong>未来的药物设计，可能不需要从自然界筛选，而是直接
+AI 生成。</strong></p>
 <h3 id="分子对接---药物发现的加速器">3. 分子对接 - 药物发现的加速器</h3>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://github.com/gcorso/DiffDock">DiffDock</a></strong> - 扩散模型做分子对接
+<li><strong><a target="_blank" rel="noopener" href="https://github.com/gcorso/DiffDock">DiffDock</a></strong> -
+扩散模型做分子对接
 <ul>
 <li>比传统方法快 100 倍</li>
 <li>精度还更高</li>
 </ul></li>
 </ul>
-<p><strong>我的观察</strong>：传统的虚拟筛选管线正在被 AI 快速替代。如果你做药物发现，不学这些工具就真的落伍了。</p>
+<p><strong>我的观察</strong>：传统的虚拟筛选管线正在被 AI
+快速替代。如果你做药物发现，不学这些工具就真的落伍了。</p>
 <hr>
 <h2 id="重点板块二ai-大语言模型">🤖 重点板块二：AI 大语言模型</h2>
 <p>大模型不只是聊天工具，<strong>用对了能让科研效率翻倍！</strong></p>
 <h3 id="通用大模型---日常必备">1. 通用大模型 - 日常必备</h3>
 <p>这块变化太快，<strong>不要死记具体版本号</strong>。更实用的方式是按场景选模型：</p>
 <ul>
-<li><strong>ChatGPT</strong> - 综合能力稳定，适合头脑风暴、数据分析思路整理、图表草稿和通用问答</li>
+<li><strong>ChatGPT</strong> -
+综合能力稳定，适合头脑风暴、数据分析思路整理、图表草稿和通用问答</li>
 <li><strong>Claude</strong> - 长文本、写作润色、代码解释和重构依然很强
 <ul>
 <li>我现在处理论文初稿、审稿意见和大段方法部分，还是更常用 Claude</li>
 </ul></li>
-<li><strong>Gemini</strong> - 多模态能力突出，适合处理 PDF、截图、图表和网页信息</li>
+<li><strong>Gemini</strong> - 多模态能力突出，适合处理
+PDF、截图、图表和网页信息</li>
 </ul>
 <p><strong>国内常用：</strong></p>
 <ul>
-<li><strong>Kimi</strong> - 中文长文本体验很好，适合快速梳理论文和网页资料</li>
-<li><strong>DeepSeek</strong> - 推理和代码性价比很高，适合脚本、小工具和 debug</li>
-<li><strong>通义 / 豆包</strong> - 中文交互顺手，做轻量问答、改写和内容整理很方便</li>
+<li><strong>Kimi</strong> -
+中文长文本体验很好，适合快速梳理论文和网页资料</li>
+<li><strong>DeepSeek</strong> - 推理和代码性价比很高，适合脚本、小工具和
+debug</li>
+<li><strong>通义 / 豆包</strong> -
+中文交互顺手，做轻量问答、改写和内容整理很方便</li>
 </ul>
 <p><strong>实用技巧</strong>：</p>
 <ul>
-<li>写代码和 debug：优先 <strong>Claude</strong>、<strong>DeepSeek</strong>，再配合 <strong>Cursor</strong></li>
-<li>读长文献、看补充材料：优先 <strong>Kimi</strong> 或 <strong>Claude</strong></li>
-<li>处理图表、截图、网页和 PDF：优先 <strong>Gemini</strong> 或 <strong>ChatGPT</strong></li>
+<li>写代码和 debug：优先
+<strong>Claude</strong>、<strong>DeepSeek</strong>，再配合
+<strong>Cursor</strong></li>
+<li>读长文献、看补充材料：优先 <strong>Kimi</strong> 或
+<strong>Claude</strong></li>
+<li>处理图表、截图、网页和 PDF：优先 <strong>Gemini</strong> 或
+<strong>ChatGPT</strong></li>
 <li>最终写进论文或汇报前，<strong>一定回到原文献和原始数据做核对</strong></li>
 </ul>
-<h3 id="生物医学专用模型---专业问题找专家">2. 生物医学专用模型 - 专业问题找专家</h3>
+<h3 id="生物医学专用模型---专业问题找专家">2. 生物医学专用模型 -
+专业问题找专家</h3>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://deepmind.google/models/gemma/medgemma/">MedGemma</a></strong> - Google DeepMind 的开放医学模型系列，适合做医学文本和影像相关探索</li>
-<li><strong>Med-Gemini</strong> - 医学多模态方向很强，代表了近两年医疗大模型的发展趋势</li>
-<li><strong><a target="_blank" rel="noopener" href="https://github.com/ncbi/GeneGPT">GeneGPT</a></strong> - 把大模型和 NCBI 工具调用结合起来，查基因时很有启发性</li>
-<li><strong><a target="_blank" rel="noopener" href="https://github.com/microsoft/BioGPT">BioGPT</a></strong> - 现在更像经典基线模型，做复现或教学了解可以看看</li>
+<li><strong><a target="_blank" rel="noopener" href="https://deepmind.google/models/gemma/medgemma/">MedGemma</a></strong>
+- Google DeepMind 的开放医学模型系列，适合做医学文本和影像相关探索</li>
+<li><strong>Med-Gemini</strong> -
+医学多模态方向很强，代表了近两年医疗大模型的发展趋势</li>
+<li><strong><a target="_blank" rel="noopener" href="https://github.com/ncbi/GeneGPT">GeneGPT</a></strong> - 把大模型和
+NCBI 工具调用结合起来，查基因时很有启发性</li>
+<li><strong><a target="_blank" rel="noopener" href="https://github.com/microsoft/BioGPT">BioGPT</a></strong> -
+现在更像经典基线模型，做复现或教学了解可以看看</li>
 </ul>
-<p><strong>我的建议</strong>：生物医学专用模型很适合做第一轮探索，但在很多科研场景里，<strong>顶级通用模型 + 文献检索工具 + 你自己的专业判断</strong>，往往比单独依赖某个专用模型更稳。</p>
+<p><strong>我的建议</strong>：生物医学专用模型很适合做第一轮探索，但在很多科研场景里，<strong>顶级通用模型
++ 文献检索工具 +
+你自己的专业判断</strong>，往往比单独依赖某个专用模型更稳。</p>
 <h3 id="ai-辅助工具---效率加倍器">3. AI 辅助工具 - 效率加倍器</h3>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://cursor.sh/">Cursor</a></strong> - AI 代码编辑器
+<li><strong><a target="_blank" rel="noopener" href="https://cursor.sh/">Cursor</a></strong> - AI
+代码编辑器
 <ul>
 <li><strong>强烈推荐！</strong> 写代码效率至少提升 50%</li>
 <li>直接在编辑器里问 AI，不用来回切换</li>
 </ul></li>
-<li><strong><a target="_blank" rel="noopener" href="https://github.com/features/copilot">GitHub Copilot</a></strong> - AI 编程助手
+<li><strong><a target="_blank" rel="noopener" href="https://github.com/features/copilot">GitHub
+Copilot</a></strong> - AI 编程助手
 <ul>
 <li>代码补全非常智能</li>
 <li>学生可以免费用</li>
 </ul></li>
-<li><strong><a target="_blank" rel="noopener" href="https://github.com/openclaw/openclaw">OpenClaw</a></strong> - 开源 AI Agent 框架，适合折腾自动化工作流
+<li><strong><a target="_blank" rel="noopener" href="https://github.com/openclaw/openclaw">OpenClaw</a></strong> - 开源
+AI Agent 框架，适合折腾自动化工作流
 <ul>
 <li>更像“能调用工具的个人 AI 助手”，不只是聊天</li>
-<li>如果你想把文献整理、PDF 提取、消息通知、脚本执行串成一个半自动流程，它很值得关注</li>
+<li>如果你想把文献整理、PDF
+提取、消息通知、脚本执行串成一个半自动流程，它很值得关注</li>
 <li>但门槛比 Cursor/Copilot 高一些，更适合喜欢自己搭系统的同学</li>
 </ul></li>
-<li><strong><a target="_blank" rel="noopener" href="https://consensus.app/">Consensus</a></strong> - AI 文献搜索
+<li><strong><a target="_blank" rel="noopener" href="https://consensus.app/">Consensus</a></strong> - AI
+文献搜索
 <ul>
 <li>输入问题，直接给你文献总结</li>
 <li>比自己翻 PubMed 快太多</li>
 </ul></li>
-<li><strong><a target="_blank" rel="noopener" href="https://elicit.org/">Elicit</a></strong> - AI 研究助手
+<li><strong><a target="_blank" rel="noopener" href="https://elicit.org/">Elicit</a></strong> - AI
+研究助手
 <ul>
 <li>帮你做系统性文献综述</li>
 <li>自动提取论文关键信息</li>
@@ -487,39 +514,54 @@ mjx-container[display="true"] + br {
 <h2 id="重点板块三数据分析工具链">💻 重点板块三：数据分析工具链</h2>
 <p>工欲善其事，必先利其器。这个板块我花了很多心思整理。</p>
 <h3 id="ide-选择---找到最适合你的">1. IDE 选择 - 找到最适合你的</h3>
-<p><strong>R 用户：</strong> - <strong><a target="_blank" rel="noopener" href="https://posit.co/">RStudio</a></strong> - 老牌IDE，功能完善 - <strong><a target="_blank" rel="noopener" href="https://github.com/posit-dev/positron">Positron</a></strong> - Posit 新产品 - <strong>同时支持 Python 和 R</strong> - 界面现代化，推荐尝鲜</p>
-<p><strong>Python 用户：</strong> - <strong><a target="_blank" rel="noopener" href="https://code.visualstudio.com/">VS Code</a></strong> - 万能编辑器 - 轻量、插件丰富 - 我现在 80% 的代码都在 VS Code 写</p>
+<p><strong>R 用户：</strong> - <strong><a target="_blank" rel="noopener" href="https://posit.co/">RStudio</a></strong> - 老牌IDE，功能完善 -
+<strong><a target="_blank" rel="noopener" href="https://github.com/posit-dev/positron">Positron</a></strong> -
+Posit 新产品 - <strong>同时支持 Python 和 R</strong> -
+界面现代化，推荐尝鲜</p>
+<p><strong>Python 用户：</strong> - <strong><a target="_blank" rel="noopener" href="https://code.visualstudio.com/">VS Code</a></strong> - 万能编辑器
+- 轻量、插件丰富 - 我现在 80% 的代码都在 VS Code 写</p>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://www.jetbrains.com/pycharm/">PyCharm</a></strong> - 专业 Python IDE
+<li><strong><a target="_blank" rel="noopener" href="https://www.jetbrains.com/pycharm/">PyCharm</a></strong> - 专业
+Python IDE
 <ul>
 <li>功能强大，但比较重</li>
 </ul></li>
-<li><strong><a target="_blank" rel="noopener" href="https://jupyter.org/">Jupyter Lab</a></strong> - 交互式分析
+<li><strong><a target="_blank" rel="noopener" href="https://jupyter.org/">Jupyter Lab</a></strong> -
+交互式分析
 <ul>
 <li>数据探索必备</li>
 <li>出图特别方便</li>
 </ul></li>
 </ul>
-<h3 id="包管理工具---依赖管理不再头疼">2. 包管理工具 - 依赖管理不再头疼</h3>
-<p><strong>Python 环境：</strong> - <strong><a target="_blank" rel="noopener" href="https://github.com/astral-sh/uv">uv</a></strong> - <strong>新星工具！</strong> - 用 Rust 写的，比 pip 快 <strong>10-100 倍</strong> - 强烈推荐，真的快到飞起</p>
+<h3 id="包管理工具---依赖管理不再头疼">2. 包管理工具 -
+依赖管理不再头疼</h3>
+<p><strong>Python 环境：</strong> - <strong><a target="_blank" rel="noopener" href="https://github.com/astral-sh/uv">uv</a></strong> -
+<strong>新星工具！</strong> - 用 Rust 写的，比 pip 快 <strong>10-100
+倍</strong> - 强烈推荐，真的快到飞起</p>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://python-poetry.org/">Poetry</a></strong> - 现代化依赖管理
+<li><strong><a target="_blank" rel="noopener" href="https://python-poetry.org/">Poetry</a></strong> -
+现代化依赖管理
 <ul>
 <li>比 pip + requirements.txt 好用太多</li>
 </ul></li>
-<li><strong><a target="_blank" rel="noopener" href="https://docs.conda.io/">Conda</a></strong> - 跨语言包管理
+<li><strong><a target="_blank" rel="noopener" href="https://docs.conda.io/">Conda</a></strong> -
+跨语言包管理
 <ul>
 <li>生信领域的标配</li>
 </ul></li>
 </ul>
-<p><strong>R 环境：</strong> - <strong><a target="_blank" rel="noopener" href="https://github.com/r-lib/rig">rig</a></strong> - R 版本管理 - 多版本 R 切换很方便</p>
+<p><strong>R 环境：</strong> - <strong><a target="_blank" rel="noopener" href="https://github.com/r-lib/rig">rig</a></strong> - R 版本管理 -
+多版本 R 切换很方便</p>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://rstudio.github.io/renv/">renv</a></strong> - 项目环境管理
+<li><strong><a target="_blank" rel="noopener" href="https://rstudio.github.io/renv/">renv</a></strong>
+- 项目环境管理
 <ul>
 <li>保证项目的可复现性</li>
 </ul></li>
 </ul>
-<p><strong>避坑经验</strong>：很多人遇到的 “我电脑上能跑，你电脑上不能跑” 问题，90% 是因为环境管理不当。<strong>学会用这些工具，能省无数时间！</strong></p>
+<p><strong>避坑经验</strong>：很多人遇到的
+“我电脑上能跑，你电脑上不能跑” 问题，90%
+是因为环境管理不当。<strong>学会用这些工具，能省无数时间！</strong></p>
 <hr>
 <h2 id="重点板块四学习路径推荐">📚 重点板块四：学习路径推荐</h2>
 <p>资源虽好，但<strong>如何系统学习</strong>才是关键。根据我的经验：</p>
@@ -527,17 +569,21 @@ mjx-container[display="true"] + br {
 <ol type="1">
 <li><strong>编程基础</strong>
 <ul>
-<li>Python：<a target="_blank" rel="noopener" href="http://rosalind.info/">Rosalind</a> - 生信编程练习，边玩边学</li>
+<li>Python：<a target="_blank" rel="noopener" href="http://rosalind.info/">Rosalind</a> -
+生信编程练习，边玩边学</li>
 <li>R：直接上手 Bioconductor，边用边学</li>
 </ul></li>
 <li><strong>生信基础</strong>
 <ul>
-<li><a target="_blank" rel="noopener" href="http://www.biotrainee.com/">生信技能树</a> - 中文教程丰富</li>
-<li><a target="_blank" rel="noopener" href="https://carpentries.org/">The Carpentries</a> - 系统化培训</li>
+<li><a target="_blank" rel="noopener" href="http://www.biotrainee.com/">生信技能树</a> -
+中文教程丰富</li>
+<li><a target="_blank" rel="noopener" href="https://carpentries.org/">The Carpentries</a> -
+系统化培训</li>
 </ul></li>
 <li><strong>实战项目</strong>
 <ul>
-<li>跟着 <a target="_blank" rel="noopener" href="https://github.com/griffithlab/rnaseq_tutorial">NGS Analysis Tutorial</a> 做一遍</li>
+<li>跟着 <a target="_blank" rel="noopener" href="https://github.com/griffithlab/rnaseq_tutorial">NGS
+Analysis Tutorial</a> 做一遍</li>
 <li>去 <a target="_blank" rel="noopener" href="https://www.kaggle.com/">Kaggle</a> 找生信竞赛练手</li>
 </ul></li>
 </ol>
@@ -545,7 +591,8 @@ mjx-container[display="true"] + br {
 <ol type="1">
 <li><strong>深入特定方向</strong>
 <ul>
-<li>单细胞：从 <a target="_blank" rel="noopener" href="https://satijalab.org/seurat/">Seurat</a> 入手</li>
+<li>单细胞：从 <a target="_blank" rel="noopener" href="https://satijalab.org/seurat/">Seurat</a>
+入手</li>
 <li>蛋白质：学 AlphaFold 和分子对接</li>
 </ul></li>
 <li><strong>关注前沿动态</strong>
@@ -572,41 +619,50 @@ mjx-container[display="true"] + br {
 <li>在社区里活跃</li>
 </ul></li>
 </ol>
-<p><strong>核心建议</strong>：<strong>不要囤积资源！</strong> 选 2-3 个最适合你的，深入学习，比收藏 100 个资源更有用。</p>
+<p><strong>核心建议</strong>：<strong>不要囤积资源！</strong> 选 2-3
+个最适合你的，深入学习，比收藏 100 个资源更有用。</p>
 <hr>
 <h2 id="值得关注的研究机构">🏛️ 值得关注的研究机构</h2>
 <p>如果你想了解最前沿的研究，关注这些机构准没错：</p>
 <h3 id="国际顶尖机构">国际顶尖机构</h3>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://www.sanger.ac.uk/">Wellcome Sanger Institute</a></strong> - 基因组学研究先驱
+<li><strong><a target="_blank" rel="noopener" href="https://www.sanger.ac.uk/">Wellcome Sanger
+Institute</a></strong> - 基因组学研究先驱
 <ul>
 <li>人类基因组计划的主力军</li>
 </ul></li>
-<li><strong><a target="_blank" rel="noopener" href="https://www.broadinstitute.org/">Broad Institute</a></strong> - 哈佛-MIT 联合研究所
+<li><strong><a target="_blank" rel="noopener" href="https://www.broadinstitute.org/">Broad
+Institute</a></strong> - 哈佛-MIT 联合研究所
 <ul>
 <li>单细胞测序技术的引领者</li>
 </ul></li>
-<li><strong><a target="_blank" rel="noopener" href="https://arcinstitute.org/">Arc Institute</a></strong> - 新兴研究机构
+<li><strong><a target="_blank" rel="noopener" href="https://arcinstitute.org/">Arc
+Institute</a></strong> - 新兴研究机构
 <ul>
 <li>Patrick Hsu 创立，专注前沿生物技术</li>
 </ul></li>
 </ul>
 <h3 id="大型科研计划">大型科研计划</h3>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://www.humancellatlas.org/">Human Cell Atlas</a></strong> - 人类细胞图谱计划
+<li><strong><a target="_blank" rel="noopener" href="https://www.humancellatlas.org/">Human Cell
+Atlas</a></strong> - 人类细胞图谱计划
 <ul>
 <li>想了解单细胞领域，这是必看的</li>
 </ul></li>
-<li><strong><a target="_blank" rel="noopener" href="https://chanzuckerberg.com/">Chan Zuckerberg Initiative</a></strong> - CZI
+<li><strong><a target="_blank" rel="noopener" href="https://chanzuckerberg.com/">Chan Zuckerberg
+Initiative</a></strong> - CZI
 <ul>
-<li><a target="_blank" rel="noopener" href="https://cellxgene.cziscience.com/">CELLxGENE</a> 单细胞数据门户超好用</li>
+<li><a target="_blank" rel="noopener" href="https://cellxgene.cziscience.com/">CELLxGENE</a>
+单细胞数据门户超好用</li>
 </ul></li>
 </ul>
-<p><strong>实用建议</strong>：这些机构经常有公开的讲座和培训，可以关注他们的 YouTube 频道。</p>
+<p><strong>实用建议</strong>：这些机构经常有公开的讲座和培训，可以关注他们的
+YouTube 频道。</p>
 <hr>
 <h2 id="我的使用心得">💡 我的使用心得</h2>
 <h3 id="建立自己的工具箱">1. 建立自己的工具箱</h3>
-<p>不要什么都想学，根据你的研究方向，<strong>精选 10-15 个常用工具深度掌握</strong>。</p>
+<p>不要什么都想学，根据你的研究方向，<strong>精选 10-15
+个常用工具深度掌握</strong>。</p>
 <p>我自己的常用工具箱：</p>
 <ul>
 <li>IDE: VS Code + Jupyter Lab</li>
@@ -624,7 +680,8 @@ mjx-container[display="true"] + br {
 <li>画图/解释图表 → 用 BioRender、Gemini 或 ChatGPT</li>
 <li>润色文章 → 用 Claude</li>
 </ul>
-<p>但记住：<strong>AI 是助手，不是替代品。</strong> 批判性思维永远不能丢。</p>
+<p>但记住：<strong>AI 是助手，不是替代品。</strong>
+批判性思维永远不能丢。</p>
 <h3 id="持续学习的节奏">3. 持续学习的节奏</h3>
 <p><strong>不要试图一次性学完所有东西！</strong> 建议：</p>
 <ul>
@@ -636,19 +693,29 @@ mjx-container[display="true"] + br {
 <hr>
 <h2 id="常见问题">📍 常见问题</h2>
 <h3 id="q1-这么多资源从哪里开始">Q1: 这么多资源，从哪里开始？</h3>
-<p><strong>A</strong>: 根据你的目标选择： - 想快速上手 → 先看 <strong>工具与教程</strong> 板块 - 想系统学习 → 先看 <strong>课程与视频</strong> 板块 - 想了解前沿 → 先看 <strong>AI 生物学工具</strong> 板块</p>
-<h3 id="q2-免费资源够用吗要不要付费">Q2: 免费资源够用吗？要不要付费？</h3>
-<p><strong>A</strong>: <strong>90% 的情况下免费资源就够了。</strong> 付费工具我只推荐： - GitHub Copilot（学生免费） - ChatGPT Plus（如果你高频使用）</p>
+<p><strong>A</strong>: 根据你的目标选择： - 想快速上手 → 先看
+<strong>工具与教程</strong> 板块 - 想系统学习 → 先看
+<strong>课程与视频</strong> 板块 - 想了解前沿 → 先看 <strong>AI
+生物学工具</strong> 板块</p>
+<h3 id="q2-免费资源够用吗要不要付费">Q2:
+免费资源够用吗？要不要付费？</h3>
+<p><strong>A</strong>: <strong>90% 的情况下免费资源就够了。</strong>
+付费工具我只推荐： - GitHub Copilot（学生免费） - ChatGPT
+Plus（如果你高频使用）</p>
 <p>其他的等你真正有需求了再考虑。</p>
 <h3 id="q3-英文不好怎么办">Q3: 英文不好怎么办？</h3>
-<p><strong>A</strong>: 1. <strong>优先用国内资源</strong>：生信技能树、生信菜鸟团的中文教程很全面 2. <strong>借助翻译工具</strong>：DeepL 的翻译质量很高 3. <strong>边用边学</strong>：实践中积累专业词汇，比死记硬背快</p>
+<p><strong>A</strong>: 1.
+<strong>优先用国内资源</strong>：生信技能树、生信菜鸟团的中文教程很全面
+2. <strong>借助翻译工具</strong>：DeepL 的翻译质量很高 3.
+<strong>边用边学</strong>：实践中积累专业词汇，比死记硬背快</p>
 <h3 id="q4-资源会持续更新吗">Q4: 资源会持续更新吗？</h3>
 <p><strong>A</strong>: 会的！我会保持每月更新，添加新的优质资源。</p>
 <p>完整清单在这里 👉 <a href="/links/"><strong>资源导航页面</strong></a></p>
 <hr>
 <h2 id="写在最后">写在最后</h2>
 <p>这份清单耗费了我大量心血，但如果能帮到一个人少走弯路，就值了。</p>
-<p><strong>生物信息学的学习之路很长，但不孤单。</strong> 我们都是在这条路上摸索前进的。</p>
+<p><strong>生物信息学的学习之路很长，但不孤单。</strong>
+我们都是在这条路上摸索前进的。</p>
 <p>几句肺腑之言：</p>
 <ol type="1">
 <li><strong>不要被资源的数量吓到</strong> - 选择适合你的，深入学习</li>
@@ -658,13 +725,15 @@ mjx-container[display="true"] + br {
 </ol>
 <hr>
 <h2 id="致谢">🙏 致谢</h2>
-<p>这份清单的诞生离不开： - 生信社区的前辈们无私分享 - 师兄师姐们的经验传授 - 开源社区的贡献者们</p>
+<p>这份清单的诞生离不开： - 生信社区的前辈们无私分享 -
+师兄师姐们的经验传授 - 开源社区的贡献者们</p>
 <p><strong>如果你觉得有帮助，欢迎分享给更多人！</strong></p>
 <p>有任何建议或补充，欢迎在评论区留言，或者直接访问 <a href="/links/">资源导航页面</a> 查看完整内容。</p>
 <hr>
 <p><strong>相关阅读：</strong> - <a href="/links/">计算生物学成长路线图</a> （附路线图）</p>
 <hr>
-<p><em>本文约 7000 字，阅读时间约 15 分钟</em> <em>最后更新：2026-03-25</em> <em>转载请注明出处</em></p>
+<p><em>本文约 7000 字，阅读时间约 15 分钟</em>
+<em>最后更新：2026-03-25</em> <em>转载请注明出处</em></p>
 
             
                 
