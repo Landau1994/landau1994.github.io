@@ -154,6 +154,9 @@ photos:
 - [RNAfold](http://rna.tbi.univie.ac.at/cgi-bin/RNAWebSuite/RNAfold.cgi) - RNA 二级结构预测
 - [RhoFold](https://github.com/ml4bio/RhoFold) - 基于 AI 的 RNA 3D 结构预测
 
+### 生物医学 Agent
+- [Biomni Lab](https://biomni.phylo.bio/) - 通用生物医学 AI Agent，自动规划并执行研究与分析任务
+
 ---
 
 ## 🤖 AI 大语言模型
