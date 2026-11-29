@@ -7,7 +7,7 @@ webmaster:
   name: landau1994
   avatar: /images/favicon.png
   home: https://landau1994.github.io
-  desc: A PhD student in bioinformatics
+  desc: An apprentice in bioinformatics
 
 # CSP Mode, true means #Content-Security-Policy = upgrade-insecure-requests# in meat tag
 csp_enable: false
