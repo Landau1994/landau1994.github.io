@@ -193,6 +193,7 @@ photos:
 
 - [Virtual Cell Challenge](https://virtualcellchallenge.org/) - Arc Institute 虚拟细胞挑战赛：预测未见细胞系中的基因敲低响应
 - [Virtual Embryo Challenge](https://virtualembryo.ai/challenge) - NeurIPS 2026 虚拟胚胎挑战赛：建模小鼠胚胎发育的时空过程与遗传扰动
+- [DrugDiscoveryBench](https://labs.scale.com/leaderboard/drugdiscoverybench) - Scale Labs 药物发现 Agent 基准：82 个早期药物研发专家任务
 
 ---
 
@@ -261,6 +262,7 @@ photos:
 - [Simply Statistics](https://simplystatistics.org/) - 统计学博客
 - [Bits of DNA](https://liorpachter.wordpress.com/) - Lior Pachter
 - [Heng Li's Blog](https://lh3.github.io/) - 李恒的博客
+- [Xinming Tu](https://xinmingtu.cn/) - AI 研究者博客：智能体评测、蛋白质序列与模型行为分析
 
 ### 微信公众号
 - biobabble - 生物信息学科普
