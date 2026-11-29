@@ -197,6 +197,14 @@ photos:
 
 ---
 
+## 🧩 Agent Skills
+
+- [grill-me](https://github.com/RobMitt/grill-me-skill) - 逼问式设计评审技能：逐个决策点追问直到达成共识
+- [Google DeepMind Science Skills](https://github.com/google-deepmind/science-skills) - 科研工作流技能集，接入 AlphaGenome、AFDB、UniProt 等 30+ 数据库与工具
+- [CNS 论文汉化](https://github.com/Landau1994/cns-paper-translation) - Cell/Nature/Science 风格的中文学术翻译技能，附可编辑 XeLaTeX 模板
+
+---
+
 ## 🤖 AI 大语言模型
 
 ### 国际主流模型
