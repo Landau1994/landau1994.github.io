@@ -46,9 +46,6 @@ photos:
 ## 📚 生物信息学资源
 
 ### 中文社区
-- [实用生物信息技术](http://abc.cbi.pku.edu.cn/) - 北大CBI实用教程
-- [CBI forum](http://202.205.131.32/forum/) - 北大生信论坛
-- [生信技能树](http://www.biotrainee.com/) - 生信学习社区
 - [百因](https://www.bioinfo.info/) - 生信问答与课程平台（原「生信坑」）
 - [生信菜鸟团](http://www.bio-info-trainee.com/) - 生信入门教程
 
@@ -63,8 +60,13 @@ photos:
 - [UniProt](https://www.uniprot.org/) - 蛋白质序列与功能数据库
 - [KEGG](https://www.genome.jp/kegg/) - 基因与基因组百科全书
 - [STRING](https://string-db.org/) - 蛋白质相互作用网络
-- [Gene Ontology](http://geneontology.org/) - 基因本体论
+- [Gene Ontology](https://geneontology.org/) - 基因本体论
 - [ExPASy](https://www.expasy.org/) - 蛋白质组学资源
+- [GEO](https://www.ncbi.nlm.nih.gov/geo/) - 基因表达数据仓库
+- [gnomAD](https://gnomad.broadinstitute.org/) - 人群变异频率数据库
+- [ClinVar](https://www.ncbi.nlm.nih.gov/clinvar/) - 变异临床意义注释
+- [GDC](https://portal.gdc.cancer.gov/) - TCGA 肿瘤基因组数据门户
+- [Open Targets](https://platform.opentargets.org/) - 靶点-疾病证据平台
 
 ---
 
@@ -91,6 +93,9 @@ photos:
 - [Single Cell Portal](https://singlecell.broadinstitute.org/) - Broad研究所单细胞门户
 - [10x Genomics Resources](https://www.10xgenomics.com/resources) - 10x 单细胞技术资源
 - [scRNA-seq Database](https://bioinfo.uth.edu/scrnaseqdb/) - 单细胞数据库集合
+- [scverse](https://scverse.org/) - 单细胞 Python 分析生态
+- [Single-cell best practices](https://www.sc-best-practices.org/) - 单细胞分析最佳实践
+- [CELLxGENE Census](https://chanzuckerberg.github.io/cellxgene-census/) - 单细胞数据查询 API
 
 ---
 
@@ -98,12 +103,12 @@ photos:
 
 ### 在线工具
 - [BLAST](https://blast.ncbi.nlm.nih.gov/) - 序列比对工具
-- [Clustal Omega](https://www.ebi.ac.uk/Tools/msa/clustalo/) - 多序列比对
+- [Clustal Omega](https://www.ebi.ac.uk/jdispatcher/msa/clustalo) - 多序列比对
 - [SnapGene Viewer](https://www.snapgene.com/snapgene-viewer/) - 质粒查看工具
 - [DeepL](https://www.deepl.com/) - AI 翻译工具
 
 ### 编程学习
-- [Rosalind](http://rosalind.info/) - 生物信息学编程练习
+- [Rosalind](https://rosalind.info/) - 生物信息学编程练习
 - [Kaggle](https://www.kaggle.com/) - 数据科学竞赛平台
 - [DataCamp](https://www.datacamp.com/) - 数据科学在线课程
 - [Coursera](https://www.coursera.org/) - 在线课程平台
@@ -113,6 +118,7 @@ photos:
 - [NGS Analysis](https://github.com/griffithlab/rnaseq_tutorial) - NGS 数据分析教程
 - [Awesome Bioinformatics](https://github.com/danielecook/Awesome-Bioinformatics) - 生信资源集合
 - [scRNA-tools](https://www.scrna-tools.org/) - 单细胞分析工具数据库
+- [nf-core](https://nf-co.re/) - 社区维护的 Nextflow 分析流程
 
 ---
 
@@ -122,8 +128,7 @@ photos:
 - [AlphaFold 3](https://alphafoldserver.com/) - DeepMind 蛋白质结构预测（最新版本）
   - [AlphaFold Database](https://alphafold.ebi.ac.uk/) - 2亿+蛋白质结构数据库
   - [AlphaFold GitHub](https://github.com/deepmind/alphafold) - AlphaFold 开源代码
-- [RoseTTAFold](https://robetta.bakerlab.org/) - Baker Lab 蛋白质结构预测
-  - [RoseTTAFold GitHub](https://github.com/RosettaCommons/RoseTTAFold) - 开源实现
+- [RoseTTAFold](https://github.com/RosettaCommons/RoseTTAFold) - Baker Lab 蛋白质结构预测（开源实现）
 - [ESMFold](https://esmatlas.com/) - Meta 快速蛋白质结构预测
   - [ESM Metagenomic Atlas](https://esmatlas.com/about) - 6亿+宏基因组蛋白结构
 
@@ -133,9 +138,12 @@ photos:
 - [Chroma](https://generatebiomedicines.com/chroma) - Generate Biomedicines 蛋白质生成模型
 
 ### 基因组与序列分析
-- [AlphaGenome](https://www.deepmind.com/) - DeepMind 基因组分析（开发中）
+- [AlphaGenome](https://deepmind.google/science/alphagenome/) - DeepMind 序列到功能模型，预测调控活性与变异效应
 - [Enformer](https://github.com/deepmind/deepmind-research/tree/master/enformer) - 基因表达预测
-- [DNA Foundation Models](https://www.nucleate.xyz/) - DNA 大模型合集
+- [Bio Foundation Models](https://github.com/apeterswu/Awesome-Bio-Foundation-Models) - DNA/RNA/蛋白基础模型合集
+- [Evo](https://github.com/evo-design/evo) - 基因组尺度序列到功能基础模型
+- [Borzoi](https://github.com/calico/borzoi) - 基于 RNA-seq 的调控活性预测
+- [AlphaMissense](https://alphamissense.hegelab.org/) - 错义变异致病性预测
 
 ### 分子对接与药物发现
 - [DiffDock](https://github.com/gcorso/DiffDock) - 扩散模型分子对接
@@ -143,7 +151,6 @@ photos:
 - [Uni-Mol](https://github.com/dptech-corp/Uni-Mol) - 分子性质预测统一模型
 
 ### RNA 结构预测
-- [AlphaFold-RNA](https://alphafold.com/) - RNA 结构预测（集成于 AlphaFold 3）
 - [RNAfold](http://rna.tbi.univie.ac.at/cgi-bin/RNAWebSuite/RNAfold.cgi) - RNA 二级结构预测
 - [RhoFold](https://github.com/ml4bio/RhoFold) - 基于 AI 的 RNA 3D 结构预测
 
@@ -152,20 +159,20 @@ photos:
 ## 🤖 AI 大语言模型
 
 ### 国际主流模型
-- [OpenAI ChatGPT](https://chat.openai.com/) - GPT-5.3，最强大的通用大模型
+- [OpenAI ChatGPT](https://chatgpt.com/) - OpenAI 旗舰通用大模型
   - [OpenAI API](https://platform.openai.com/) - OpenAI 开发者平台
   - [OpenAI Playground](https://platform.openai.com/playground) - API 测试环境
-- [Anthropic Claude](https://claude.ai/) - Claude 4，擅长长文本和推理
+- [Anthropic Claude](https://claude.ai/) - 擅长长文本与推理的通用模型
   - [Claude API](https://console.anthropic.com/) - Anthropic 开发者平台
 - [Google Gemini](https://gemini.google.com/) - Google 最新多模态大模型
-  - [Gemini API](https://ai.google.dev/) - Google AI 开发平台
-- [Meta Llama](https://llama.meta.com/) - Meta 开源大模型家族
+  - [Gemini API](https://ai.google.dev/gemini-api) - Gemini 开发者接口
+- [Meta Llama](https://dev.meta.ai/) - Meta 模型 API（Llama 系列）
 - [Mistral AI](https://mistral.ai/) - 欧洲开源大模型领军者
 - [Perplexity](https://www.perplexity.ai/) - AI 搜索引擎
 
 ### 国内主流模型
-- [文心一言](https://yiyan.baidu.com/) - 百度大模型
-- [通义千问](https://tongyi.aliyun.com/) - 阿里云大模型
+- [文心](https://wenxin.baidu.com/) - 百度文心助手（原文心一言）
+- [千问](https://qianwen.aliyun.com/) - 阿里千问（原通义千问）
 - [豆包](https://www.doubao.com/) - 字节跳动大模型
 - [智谱清言](https://chatglm.cn/) - 清华智谱 ChatGLM
 - [Kimi](https://kimi.moonshot.cn/) - 月之暗面，擅长长文本
@@ -178,22 +185,22 @@ photos:
   - [Hugging Face Models](https://huggingface.co/models) - 模型库
   - [Hugging Face Spaces](https://huggingface.co/spaces) - 在线演示
 - [ModelScope](https://modelscope.cn/) - 魔搭社区，国内模型平台
-- [GitHub Models](https://github.com/marketplace/models) - GitHub 模型市场
+- [GitHub Models](https://github.com/marketplace?type=models) - GitHub 模型市场
 - [Ollama](https://ollama.com/) - 本地运行大模型工具
 
 ### 生物医学专用模型
 - [BioGPT](https://github.com/microsoft/BioGPT) - 微软生物医学文本生成模型
 - [Med-PaLM](https://sites.research.google/med-palm/) - Google 医疗专用大模型
 - [GeneGPT](https://github.com/ncbi/GeneGPT) - NCBI 基因信息问答模型
-- [BioMed-LLM](https://github.com/OpenBioLink/biomedlm) - 生物医学开源大模型
-- [Scientific Large Language Models](https://github.com/HKUNLP/Binder) - 科研专用模型集合
+- [BioMedLM](https://github.com/stanford-crfm/BioMedLM) - 生物医学开源大模型
+- [Awesome Scientific LLMs](https://github.com/yuzhimanhua/Awesome-Scientific-Language-Models) - 科学大模型综述与资源合集
 
 ### AI 辅助工具
 - [Cursor](https://cursor.sh/) - AI 代码编辑器
 - [GitHub Copilot](https://github.com/features/copilot) - AI 编程助手
-- [Codeium](https://codeium.com/) - 免费 AI 代码补全
+- [Devin Desktop](https://devin.ai/desktop) - AI 编程代理（原 Codeium / Windsurf）
 - [Consensus](https://consensus.app/) - AI 文献搜索与总结
-- [Elicit](https://elicit.org/) - AI 研究助手
+- [Elicit](https://elicit.com/) - AI 研究助手
 - [SciSpace](https://scispace.com/) - AI 论文阅读与理解
 
 ---
@@ -201,7 +208,7 @@ photos:
 ## 📝 博客与公众号
 
 ### 技术博客
-- [Living in an Ivory Basement](https://ivory.idyll.org/blog/) - Titus Brown
+- [Living in an Ivory Basement](http://ivory.idyll.org/blog/) - Titus Brown
 - [Simply Statistics](https://simplystatistics.org/) - 统计学博客
 - [Bits of DNA](https://liorpachter.wordpress.com/) - Lior Pachter
 - [Heng Li's Blog](https://lh3.github.io/) - 李恒的博客
@@ -219,12 +226,12 @@ photos:
 
 ### 公开课
 - [MIT OpenCourseWare](https://ocw.mit.edu/) - MIT 开放课程
-- [生物信息学导论](https://www.icourse163.org/) - 中国大学MOOC
+- [中国大学 MOOC](https://www.icourse163.org/) - 国内高校公开课平台
 - [Introduction to Genomic Data Science](https://www.coursera.org/specializations/genomic-data-science) - Coursera
 
 ### 视频教程
 - [YouTube - StatQuest](https://www.youtube.com/c/joshstarmer) - 统计学与机器学习
-- [Bilibili - 生信人](https://space.bilibili.com/338686099) - 中文生信教程
+- [Bilibili - 生信技能树](https://space.bilibili.com/338686099) - 中文生信教程
 
 ---
 
@@ -233,7 +240,7 @@ photos:
 - [ggplot2](https://ggplot2.tidyverse.org/) - R 语言绘图包
 - [Matplotlib](https://matplotlib.org/) - Python 绘图库
 - [Cytoscape](https://cytoscape.org/) - 网络可视化
-- [IGV](https://software.broadinstitute.org/software/igv/) - 基因组浏览器
+- [IGV](https://igv.org/) - 基因组浏览器
 - [BioRender](https://biorender.com/) - 科研插画工具
 
 ---
@@ -244,7 +251,6 @@ photos:
 - [Zotero](https://www.zotero.org/) - 文献管理软件
 - [Mendeley](https://www.mendeley.com/) - 文献管理与社交
 - [Overleaf](https://www.overleaf.com/) - 在线 LaTeX 编辑器
-- [Sci-Hub](https://sci-hub.se/) - 文献下载（使用需谨慎）
 
 ### 数据分析
 
