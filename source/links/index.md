@@ -159,6 +159,13 @@ photos:
 
 ---
 
+## 🏆 计算挑战与基准
+
+- [Virtual Cell Challenge](https://virtualcellchallenge.org/) - Arc Institute 虚拟细胞挑战赛：预测未见细胞系中的基因敲低响应
+- [Virtual Embryo Challenge](https://virtualembryo.ai/challenge) - NeurIPS 2026 虚拟胚胎挑战赛：建模小鼠胚胎发育的时空过程与遗传扰动
+
+---
+
 ## 🤖 AI 大语言模型
 
 ### 国际主流模型
