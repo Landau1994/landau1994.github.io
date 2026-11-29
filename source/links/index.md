@@ -49,7 +49,7 @@ photos:
 - [实用生物信息技术](http://abc.cbi.pku.edu.cn/) - 北大CBI实用教程
 - [CBI forum](http://202.205.131.32/forum/) - 北大生信论坛
 - [生信技能树](http://www.biotrainee.com/) - 生信学习社区
-- [生信坑](https://www.bioinfo.info/) - 生信技术分享
+- [百因](https://www.bioinfo.info/) - 生信问答与课程平台（原「生信坑」）
 - [生信菜鸟团](http://www.bio-info-trainee.com/) - 生信入门教程
 
 ### 国际资源
