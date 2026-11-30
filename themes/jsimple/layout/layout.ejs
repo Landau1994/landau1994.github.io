@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html class="no-js" lang="zh-CN">
+<html class="no-js" lang="<%= page.lang === 'en' ? 'en' : 'zh-CN' %>">
 <head>
     <%- partial('_partial/head') %>
     <%- partial('_widget/ads/adSense-auto', null, {cache: !config.relative_link}) %>

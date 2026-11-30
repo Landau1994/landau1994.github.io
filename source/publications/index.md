@@ -6,6 +6,7 @@ authorLink: 'https://github.com/Landau1994'
 authorAbout: 'https://github.com/Landau1994'
 authorDesc: An apprentice in bioinformatics
 comments: false
+alt: /publications-en/
 date: 2026-11-30 21:00:00
 keywords:
   - publications

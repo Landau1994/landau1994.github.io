@@ -53,6 +53,14 @@ left_nav_menus:
   title: 论文
   faName: fa-file-text-o
 
+# English labels used on English pages (key = category slug in site category_map)
+menu_en:
+  genomics: Genomics
+  implementation: AI Engineering
+  reference: Reference
+  math: Math
+  others: Others
+
 
 # cover info config
 cover_title: Coding for Life Science

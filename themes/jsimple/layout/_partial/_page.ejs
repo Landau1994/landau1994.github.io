@@ -1,6 +1,12 @@
 <div class="page-title">
     <ul>
+        <% if (page.lang === 'en') { %>
+        <li><a href="/home-en/">Home</a></li>
+        <li><a href="/about-en/">About</a></li>
+        <li><a href="/publications-en/">Publications</a></li>
+        <% } else { %>
         <li><a href="/"><%= __('recent_posts') %></a></li>
+        <% } %>
         <%- partial('_widget/search-bar') %>
     </ul>
 </div>

@@ -1,0 +1,55 @@
+---
+layout: layout
+---
+<%
+var cats = [];
+var order = ['genomics', 'implementation', 'reference', 'math', 'others'];
+order.forEach(function (slug) {
+    var c = site.categories.findOne({ name: slug });
+    if (c) {
+        cats.push({
+            slug: slug,
+            name: (theme.menu_en && theme.menu_en[slug]) ? theme.menu_en[slug] : slug,
+            url: '/categories/' + slug + '/',
+            length: c.length
+        });
+    }
+});
+%>
+<div class="page-title">
+    <ul>
+        <li><a href="/home-en/">Home</a></li>
+        <li><a href="/about-en/">About</a></li>
+        <li><a href="/publications-en/">Publications</a></li>
+        <%- partial('_widget/search-bar') %>
+    </ul>
+</div>
+<div class="main-inner">
+    <article class="post">
+        <div class="post-header">
+            <h3 class="post-title">Coding for Life Sciences</h3>
+        </div>
+        <div class="post-content markdown-body">
+            <p>Notes on computational biology — single-cell and spatial omics, gene regulation, and the statistics and machine learning behind them — plus an AI engineering track (large models, agent workflows, evaluation). Articles are written in Chinese; this English section covers the essentials in English.</p>
+            <h4>Pages</h4>
+            <ul>
+                <li><a href="/about-en/">About this site</a></li>
+                <li><a href="/publications-en/">Publications</a></li>
+                <li><a href="https://landau1994.github.io/">中文站（Chinese site）</a></li>
+            </ul>
+            <h4>Recent posts</h4>
+            <ul>
+                <% site.posts.sort('-date').limit(5).each(function (post) { %>
+                <li><a href="<%- url_for(post.path) %>"><%= post.title %></a> <em><%= date(post.date, 'YYYY-MM-DD') %></em></li>
+                <% }) %>
+            </ul>
+            <p>Post titles and contents are in Chinese; the list above is in reverse chronological order. For the full archive, see <a href="/archives/">Archives</a>.</p>
+            <h4>Categories</h4>
+            <ul>
+                <% cats.forEach(function (c) { %>
+                <li><a href="<%- c.url %>"><%= c.name %></a> (<%= c.length %>)</li>
+                <% }) %>
+            </ul>
+        </div>
+    </article>
+</div>

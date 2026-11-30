@@ -44,8 +44,14 @@ if (is_archive()) {
 } else if (is_tag()) {
     siteTitle = __('tags') + ' - ' + page.tag;
 }
+var titleText = siteTitle;
+if (siteTitle && page.lang !== 'en') {
+    var titleKey = siteTitle.toLowerCase();
+    var translatedTitle = __(titleKey);
+    titleText = (translatedTitle && translatedTitle !== titleKey) ? translatedTitle : siteTitle;
+}
 %>
-<title><% if (siteTitle){ %><%= __(siteTitle.toLowerCase()) %> - <% } %><%= config.title %><% if (is_home()){ %> - <%= config.subtitle %><% } %></title>
+<title><% if (siteTitle){ %><%= titleText %> - <% } %><%= config.title %><% if (is_home()){ %> - <%= config.subtitle %><% } %></title>
 <%
 var keywords;
 if (page.keywords) {
@@ -64,6 +70,17 @@ if (page.description) {
 }
 %>
 <meta name="description" content="<%= description %>">
+
+<% if (page.lang === 'en') { %>
+<link rel="alternate" hreflang="zh-CN" href="<%= config.url + (page.alt || '/') %>">
+<link rel="alternate" hreflang="x-default" href="<%= config.url + (page.alt || '/') %>">
+<% } else { %>
+<% var enAlt = is_home() ? '/home-en/' : (page.alt || null); %>
+<% if (enAlt) { %>
+<link rel="alternate" hreflang="en" href="<%= config.url + enAlt %>">
+<link rel="alternate" hreflang="x-default" href="<%= config.url + '/' + (page.path || '') %>">
+<% } %>
+<% } %>
 
 <% if (config.mermaid && config.mermaid.enable){ %>
   <script src="<%= config.mermaid.cdn %>"></script>

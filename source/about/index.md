@@ -6,11 +6,14 @@ authorLink: 'https://github.com/Landau1994'
 authorAbout: 'https://github.com/Landau1994'
 authorDesc: An apprentice in bioinformatics
 comments: false
+alt: /about-en/
 date: 2020-04-08 21:50:00
 keywords:
 description:
 photos:
 ---
+
+> English version: [About](/about-en/)
 
 #### 为何建站
 

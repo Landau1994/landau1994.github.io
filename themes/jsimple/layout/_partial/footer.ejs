@@ -1,11 +1,25 @@
+<%
+var isEn = (page.lang === 'en');
+var langHref = page.alt || (isEn ? '/' : '/home-en/');
+%>
 <footer class="footer">
     <div class="footer-inner" style="text-align: '<%= is_post() ? 'center' : 'left' %>'">
         <p>
+            <% if (isEn) { %>
+            <a href="/about-en/" title="About">About</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/publications-en/" title="Publications">Publications</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/archives/" title="Archives">Archives</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/tags/" title="Tags">Tags</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/sitemap.xml" title="SiteMap">SiteMap</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="<%= langHref %>" title="中文">中文</a>
+            <% } else { %>
             <a href="/about"  title="<%= __('about') %>"><%= __('about') %></a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
             <!-- 自定义链接 -->
             <a href="/help" title="<%= __('help') %>" ><%= __('help') %></a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
             <a href="/links" title="<%= __('links') %>"><%= __('links') %></a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
-            <a href="/sitemap.xml" title="<%= __('map') %>"><%= __('map') %></a>
+            <a href="/sitemap.xml" title="<%= __('map') %>"><%= __('map') %></a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="<%= langHref %>" title="English">English</a>
+            <% } %>
         </p>
         <p>
             <%= __('buildTip') %>&nbsp<a href="/timeline" id="siteBuildingTime"></a>&nbsp<%= __('day') %>，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="licence"><%= __('licenses') %></a><br/>
