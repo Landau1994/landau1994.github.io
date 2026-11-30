@@ -104,3 +104,4 @@ photos:
 - *Cardiovascular Research* 2023 — [基于整合单细胞分析的小鼠与人类动脉粥样硬化血管单核吞噬细胞分类](/2026/11/30/mononuclear-phagocytes-2023/)
 - *Nature Reviews Cardiology* 2024 — [动脉粥样硬化中的胞葬作用](/2026/11/30/efferocytosis-2024/)（本篇）
 - *Immunity* 2025 — [动脉粥样硬化中的炎症：启示与治疗意义](/2026/11/30/atherosclerosis-inflammation-2025/)
+- *Circulation Research* 2026 — [主动脉瘤与夹层中的细胞异质性：分子机制与治疗机遇](/2026/11/30/aortic-aneurysm-heterogeneity-2026/)
