@@ -13,7 +13,23 @@
 </div>
 <div class="main-inner">
     <% if (theme.sticky_top.enable) { %>
-        <% page.posts.limit(theme.home_article_shown).each(function(post){ %>
+        <%
+            // 置顶：仅在首页第一页把 top > 0 的文章提到最前，分类/标签页不受影响
+            var pinnedPosts = [];
+            if (is_home()) {
+                pinnedPosts = site.posts.filter(function (p) { return p.top > 0; }).toArray();
+                pinnedPosts.sort(function (a, b) { return (b.top - a.top) || (b.date - a.date); });
+            }
+            var pinnedPaths = {};
+            pinnedPosts.forEach(function (p) { pinnedPaths[p.path] = true; });
+        %>
+        <% if (is_home() && page.current === 1) { %>
+            <% pinnedPosts.forEach(function (post) { %>
+                <%- partial('_widget/category-items', {post: post}) %>
+            <% }) %>
+        <% } %>
+        <% page.posts.each(function (post) { %>
+            <% if (pinnedPaths[post.path]) return; %>
             <%- partial('_widget/category-items', {post: post}) %>
         <% }) %>
     <% } else { %>
