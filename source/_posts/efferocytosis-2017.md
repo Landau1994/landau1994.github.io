@@ -1,5 +1,5 @@
 ---
-title: 胞葬作用与动脉粥样硬化（一）：从“吃我/别吃我”到坏死核心
+title: 胞葬作用在动脉粥样硬化中的作用（Circulation, 2017）
 author: 夏目沉吟
 avatar: /images/faceicon.png
 authorLink: 'https://github.com/Landau1994'
@@ -32,11 +32,11 @@ photos:
 
 健康组织里，凋亡细胞在几分钟内就被识别、吞噬，几乎留不下痕迹。到了斑块里，这个效率会掉一个数量级：Martinet 等人的定量工作显示，斑块内的胞葬能力比正常组织低约 **20 倍**，吞噬了多个细胞残骸的巨噬细胞也明显更少。而斑块形成早期，细胞凋亡本身并没有夸张到失控。所以核心问题不是"死得太多"，而是"清得太慢"。
 
-这是"巨噬细胞与免疫"系列三篇导读的第一篇，主源是 Kojima、Weissman 与 Leeper 发表在 *Circulation* 2017 的综述：
+这是"巨噬细胞与免疫"系列的一篇导读，主源是 Kojima、Weissman 与 Leeper 发表在 *Circulation* 2017 的综述：
 
 > Kojima Y, Weissman IL, Leeper NJ. *The Role of Efferocytosis in Atherosclerosis.* **Circulation**. 2017;135:476–489. doi:10.1161/CIRCULATIONAHA.116.025684
 
-这个系列一共四篇：第二篇是 2023 年 *Cardiovascular Research* 的单核吞噬细胞单细胞分类工作，第三篇是同一实验室 2024 年在 *Nature Reviews Cardiology* 的系统更新，第四篇转到 *Immunity* 2025 的炎症主线。
+这个系列一共四篇，其余三篇分别是 2023 年 *Cardiovascular Research* 的单核吞噬细胞单细胞分类工作、同一实验室 2024 年在 *Nature Reviews Cardiology* 的系统更新，以及 *Immunity* 2025 的炎症主线。
 
 ## 一、胞葬作用的分子语法
 
@@ -102,7 +102,7 @@ efferocytosis 这个词来自希腊语，"把死者抬进坟墓"。它属于程�
 
 综述反复提到的空白都落在"状态"上：哪些吞噬细胞亚群在什么时空里完成了清除、尸体的配体组合如何变化、可溶性受体的脱落如何改变局部浓度。这些问题本质上需要单细胞与空间层面的测量，而不仅是蛋白印迹。
 
-这也解释了为什么近年的工作越来越多地把巨噬细胞状态（而非 M1/M2 二分）当作变量：**能不能吃掉一个细胞，取决于谁在吃、吃的是什么、以及那一刻的局部环境**。下一篇文章会看到，2024 年的更新正是沿这个方向把"死亡形式"和"疾病场景"都纳入了框架。
+这也解释了为什么近年的工作越来越多地把巨噬细胞状态（而非 M1/M2 二分）当作变量：**能不能吃掉一个细胞，取决于谁在吃、吃的是什么、以及那一刻的局部环境**。系列里那篇 2024 年的更新，正是沿这个方向把"死亡形式"和"疾病场景"都纳入了框架。
 
 ## 参考文献
 
@@ -111,7 +111,7 @@ efferocytosis 这个词来自希腊语，"把死者抬进坟墓"。它属于程�
 
 ## 本系列
 
-- （一）[从“吃我/别吃我”到坏死核心](/2026/11/30/efferocytosis-2017/)（本篇）
-- （二）[单核吞噬细胞的单细胞分类](/2026/11/30/mononuclear-phagocytes-2023/)
-- （三）[2024 年的系统更新](/2026/11/30/efferocytosis-2024/)
-- （四）[从危险因素到抗炎治疗](/2026/11/30/atherosclerosis-inflammation-2025/)
+- *Circulation* 2017 — [胞葬作用在动脉粥样硬化中的作用](/2026/11/30/efferocytosis-2017/)（本篇）
+- *Cardiovascular Research* 2023 — [基于整合单细胞分析的小鼠与人类动脉粥样硬化血管单核吞噬细胞分类](/2026/11/30/mononuclear-phagocytes-2023/)
+- *Nature Reviews Cardiology* 2024 — [动脉粥样硬化中的胞葬作用](/2026/11/30/efferocytosis-2024/)
+- *Immunity* 2025 — [动脉粥样硬化中的炎症：启示与治疗意义](/2026/11/30/atherosclerosis-inflammation-2025/)

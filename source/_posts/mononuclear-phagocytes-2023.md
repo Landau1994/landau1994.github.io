@@ -1,5 +1,5 @@
 ---
-title: 单核吞噬细胞的单细胞分类（二）：小鼠与人类动脉粥样硬化的对照
+title: 基于整合单细胞分析的小鼠与人类动脉粥样硬化血管单核吞噬细胞分类（Cardiovascular Research, 2023）
 author: 夏目沉吟
 avatar: /images/faceicon.png
 authorLink: 'https://github.com/Landau1994'
@@ -27,7 +27,7 @@ photos:
 
 ## 为什么夹在中间读这一篇
 
-前一篇（2017 *Circulation*）讲的是胞葬作用的机制框架，讲"为什么死细胞清不掉"；这一篇换了个方向——**在单细胞数据里，动脉粥样硬化的巨噬细胞到底有哪几群，它们叫什么名字，小鼠和人类对不对得上**。
+较早那篇（2017 *Circulation*）讲的是胞葬作用的机制框架，讲"为什么死细胞清不掉"；这一篇换了个方向——**在单细胞数据里，动脉粥样硬化的巨噬细胞到底有哪几群，它们叫什么名字，小鼠和人类对不对得上**。
 
 > Zernecke A, Erhard F, Weinberger T, Schulz C, Ley K, Saliba AE, Cochain C. *Integrated single-cell analysis-based classification of vascular mononuclear phagocytes in mouse and human atherosclerosis.* **Cardiovascular Research**. 2023;119:1676–1689. doi:10.1093/cvr/cvac161
 
@@ -84,7 +84,7 @@ photos:
 3. **绑定到空间**：作者反复强调"这些群在病变里到底在哪个位置"仍待空间转录组回答——这也提示纯计算的分类需要空间或谱系示踪来收口。
 4. **警惕技术偏差**：消化、测序方式（sc vs sn）、细胞回收率，都会改变"细胞组成"这类结论。
 
-下一篇导读回到胞葬作用——2024 年 *Nature Reviews Cardiology* 的系统更新，把细胞死亡的形式与心梗、糖尿病这些场景补进框架。
+接下来是 2024 年 *Nature Reviews Cardiology* 的系统更新，把细胞死亡的形式与心梗、糖尿病这些场景补进框架。
 
 ## 参考文献
 
@@ -93,7 +93,7 @@ photos:
 
 ## 本系列
 
-- （一）[从“吃我/别吃我”到坏死核心](/2026/11/30/efferocytosis-2017/)
-- （二）[单核吞噬细胞的单细胞分类](/2026/11/30/mononuclear-phagocytes-2023/)（本篇）
-- （三）[2024 年的系统更新](/2026/11/30/efferocytosis-2024/)
-- （四）[从危险因素到抗炎治疗](/2026/11/30/atherosclerosis-inflammation-2025/)
+- *Circulation* 2017 — [胞葬作用在动脉粥样硬化中的作用](/2026/11/30/efferocytosis-2017/)
+- *Cardiovascular Research* 2023 — [基于整合单细胞分析的小鼠与人类动脉粥样硬化血管单核吞噬细胞分类](/2026/11/30/mononuclear-phagocytes-2023/)（本篇）
+- *Nature Reviews Cardiology* 2024 — [动脉粥样硬化中的胞葬作用](/2026/11/30/efferocytosis-2024/)
+- *Immunity* 2025 — [动脉粥样硬化中的炎症：启示与治疗意义](/2026/11/30/atherosclerosis-inflammation-2025/)

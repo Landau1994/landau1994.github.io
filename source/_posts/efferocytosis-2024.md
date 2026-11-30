@@ -1,5 +1,5 @@
 ---
-title: 胞葬作用与动脉粥样硬化（三）：2024 年的系统更新
+title: 动脉粥样硬化中的胞葬作用（Nature Reviews Cardiology, 2024）
 author: 夏目沉吟
 avatar: /images/faceicon.png
 authorLink: 'https://github.com/Landau1994'
@@ -28,7 +28,7 @@ photos:
 
 ## 七年之后，为什么要再读一篇
 
-本系列第一篇介绍的是 2017 年 *Circulation* 的框架，第二篇转向单细胞分类；这一篇回到胞葬作用本身。七年过去，同一个实验室（Leeper 组）在 *Nature Reviews Cardiology* 上写了系统更新：
+本系列里，2017 年 *Circulation* 那篇讲的是机制框架，2023 年 *Cardiovascular Research* 那篇转向单细胞分类；这一篇回到胞葬作用本身。七年过去，同一个实验室（Leeper 组）在 *Nature Reviews Cardiology* 上写了系统更新：
 
 > Adkar SS, Leeper NJ. *Efferocytosis in atherosclerosis.* **Nat Rev Cardiol**. 2024;21:762–779. doi:10.1038/s41569-024-01037-7
 
@@ -91,7 +91,7 @@ photos:
 2. **场景变宽了**：从"斑块"扩展到"心梗、糖尿病等心血管代谢疾病"。
 3. **干预变具体了**：从"抗 CD47/抗 TNF 的组合设想"走向"他汀、纳米、细胞治疗、表观编辑"的多线工具箱。
 
-不变的是核心判断：**清除死细胞不是清理垃圾，而是决定斑块命运的一步**。第四篇转到 *Immunity* 2025 的炎症主线，看 Libby 与 Soehnlein 如何把"危险因素—骨髓—髓系细胞—斑块"这条链讲完整。
+不变的是核心判断：**清除死细胞不是清理垃圾，而是决定斑块命运的一步**。最后一篇转到 *Immunity* 2025 的炎症主线，看 Libby 与 Soehnlein 如何把"危险因素—骨髓—髓系细胞—斑块"这条链讲完整。
 
 ## 参考文献
 
@@ -100,7 +100,7 @@ photos:
 
 ## 本系列
 
-- （一）[从“吃我/别吃我”到坏死核心](/2026/11/30/efferocytosis-2017/)
-- （二）[单核吞噬细胞的单细胞分类](/2026/11/30/mononuclear-phagocytes-2023/)
-- （三）[2024 年的系统更新](/2026/11/30/efferocytosis-2024/)（本篇）
-- （四）[从危险因素到抗炎治疗](/2026/11/30/atherosclerosis-inflammation-2025/)
+- *Circulation* 2017 — [胞葬作用在动脉粥样硬化中的作用](/2026/11/30/efferocytosis-2017/)
+- *Cardiovascular Research* 2023 — [基于整合单细胞分析的小鼠与人类动脉粥样硬化血管单核吞噬细胞分类](/2026/11/30/mononuclear-phagocytes-2023/)
+- *Nature Reviews Cardiology* 2024 — [动脉粥样硬化中的胞葬作用](/2026/11/30/efferocytosis-2024/)（本篇）
+- *Immunity* 2025 — [动脉粥样硬化中的炎症：启示与治疗意义](/2026/11/30/atherosclerosis-inflammation-2025/)
