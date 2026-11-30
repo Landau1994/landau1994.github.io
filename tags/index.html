@@ -226,7 +226,33 @@ mjx-container[display="true"] + br {
     </div>
 </div>
 
-            <div class="page-title">
+            <style>
+.tags-panel {
+    position: relative;
+    background: #fff url('/images/tags-bg.png') center / cover no-repeat;
+    padding: 10px 0;
+}
+.tags-panel::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+}
+.tags-panel > .post-content {
+    position: relative;
+    z-index: 1;
+}
+.tags-panel .tag-group {
+    margin: 0 0 14px;
+}
+.tags-panel .tag-group h4 {
+    margin: 18px 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+}
+</style>
+<div class="page-title">
     <ul>
         <li><a href="/" data-name="首页" title="Back Home">首页</a></li>
         <li><a href="/archives" data-name="归档" title="归档">归档</a></li>
@@ -249,106 +275,134 @@ mjx-container[display="true"] + br {
         </div>
         
 
-        <div class="post-content markdown-body" itemprop="articleBody">
-            <ul class="tag-list">
+        
+        <div class="tags-panel">
+            <div class="post-content markdown-body" itemprop="articleBody">
+                <p>标签按使用次数排序，分为「领域与主题」「方法与技术」「主题与系列」三组，每项括号内是该标签下的文章数；<code>note</code> 是默认标签，单独列在最后。</p>
                 
-                <li><a href="/tags/AI/">AI(5)</a></li>
+                <div class="tag-group">
+                    <h4>领域与主题（18 个标签）</h4>
+                    <ul class="tag-list">
+                        
+                        <li><a href="/tags/immunology/">immunology(7)</a></li>
+                        
+                        <li><a href="/tags/macrophage/">macrophage(5)</a></li>
+                        
+                        <li><a href="/tags/atherosclerosis/">atherosclerosis(4)</a></li>
+                        
+                        <li><a href="/tags/art/">art(3)</a></li>
+                        
+                        <li><a href="/tags/biology/">biology(3)</a></li>
+                        
+                        <li><a href="/tags/efferocytosis/">efferocytosis(2)</a></li>
+                        
+                        <li><a href="/tags/genetics/">genetics(2)</a></li>
+                        
+                        <li><a href="/tags/genomics/">genomics(2)</a></li>
+                        
+                        <li><a href="/tags/number-theory/">number-theory(2)</a></li>
+                        
+                        <li><a href="/tags/algebra/">algebra(1)</a></li>
+                        
+                        <li><a href="/tags/cad/">cad(1)</a></li>
+                        
+                        <li><a href="/tags/cell-biology/">cell biology(1)</a></li>
+                        
+                        <li><a href="/tags/formalization/">formalization(1)</a></li>
+                        
+                        <li><a href="/tags/galois-theory/">galois-theory(1)</a></li>
+                        
+                        <li><a href="/tags/inflammation/">inflammation(1)</a></li>
+                        
+                        <li><a href="/tags/l-functions/">l-functions(1)</a></li>
+                        
+                        <li><a href="/tags/riemann-hypothesis/">riemann-hypothesis(1)</a></li>
+                        
+                        <li><a href="/tags/vascular-biology/">vascular-biology(1)</a></li>
+                        
+                    </ul>
+                </div>
                 
-                <li><a href="/tags/AIVC/">AIVC(2)</a></li>
+                <div class="tag-group">
+                    <h4>方法与技术（22 个标签）</h4>
+                    <ul class="tag-list">
+                        
+                        <li><a href="/tags/R/">R(7)</a></li>
+                        
+                        <li><a href="/tags/scRNA-seq/">scRNA-seq(6)</a></li>
+                        
+                        <li><a href="/tags/sc-seq/">sc-seq(4)</a></li>
+                        
+                        <li><a href="/tags/stochastic-Process/">stochastic Process(4)</a></li>
+                        
+                        <li><a href="/tags/Graph/">Graph(3)</a></li>
+                        
+                        <li><a href="/tags/Network/">Network(3)</a></li>
+                        
+                        <li><a href="/tags/ATAC-seq/">ATAC-seq(2)</a></li>
+                        
+                        <li><a href="/tags/HiC/">HiC(2)</a></li>
+                        
+                        <li><a href="/tags/Probability/">Probability(2)</a></li>
+                        
+                        <li><a href="/tags/single-cell/">single-cell(2)</a></li>
+                        
+                        <li><a href="/tags/ChIP-seq/">ChIP-seq(1)</a></li>
+                        
+                        <li><a href="/tags/ENCODE/">ENCODE(1)</a></li>
+                        
+                        <li><a href="/tags/Python/">Python(1)</a></li>
+                        
+                        <li><a href="/tags/ai-agent/">ai-agent(1)</a></li>
+                        
+                        <li><a href="/tags/caqtl/">caqtl(1)</a></li>
+                        
+                        <li><a href="/tags/casp17/">casp17(1)</a></li>
+                        
+                        <li><a href="/tags/deep-learning/">deep-learning(1)</a></li>
+                        
+                        <li><a href="/tags/llm/">llm(1)</a></li>
+                        
+                        <li><a href="/tags/machine-learning/">machine learning(1)</a></li>
+                        
+                        <li><a href="/tags/multi-omics/">multi-omics(1)</a></li>
+                        
+                        <li><a href="/tags/perturb-seq/">perturb-seq(1)</a></li>
+                        
+                        <li><a href="/tags/protein-structure/">protein-structure(1)</a></li>
+                        
+                    </ul>
+                </div>
                 
-                <li><a href="/tags/AI%E5%B7%A5%E5%85%B7/">AI工具(1)</a></li>
+                <div class="tag-group">
+                    <h4>主题与系列（6 个标签）</h4>
+                    <ul class="tag-list">
+                        
+                        <li><a href="/tags/AI/">AI(5)</a></li>
+                        
+                        <li><a href="/tags/AIVC/">AIVC(2)</a></li>
+                        
+                        <li><a href="/tags/AI%E5%B7%A5%E5%85%B7/">AI工具(1)</a></li>
+                        
+                        <li><a href="/tags/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E5%BE%84/">学习路径(1)</a></li>
+                        
+                        <li><a href="/tags/%E7%94%9F%E7%89%A9%E4%BF%A1%E6%81%AF%E5%AD%A6/">生物信息学(1)</a></li>
+                        
+                        <li><a href="/tags/%E8%B5%84%E6%BA%90%E5%AF%BC%E8%88%AA/">资源导航(1)</a></li>
+                        
+                    </ul>
+                </div>
                 
-                <li><a href="/tags/ATAC-seq/">ATAC-seq(2)</a></li>
                 
-                <li><a href="/tags/ChIP-seq/">ChIP-seq(1)</a></li>
+                <div class="tag-group">
+                    <h4>默认标签</h4>
+                    <ul class="tag-list">
+                        <li><a href="/tags/note/">note(36)</a></li>
+                    </ul>
+                </div>
                 
-                <li><a href="/tags/ENCODE/">ENCODE(1)</a></li>
-                
-                <li><a href="/tags/Graph/">Graph(3)</a></li>
-                
-                <li><a href="/tags/HiC/">HiC(2)</a></li>
-                
-                <li><a href="/tags/Network/">Network(3)</a></li>
-                
-                <li><a href="/tags/Probability/">Probability(2)</a></li>
-                
-                <li><a href="/tags/Python/">Python(1)</a></li>
-                
-                <li><a href="/tags/R/">R(7)</a></li>
-                
-                <li><a href="/tags/ai-agent/">ai-agent(1)</a></li>
-                
-                <li><a href="/tags/algebra/">algebra(1)</a></li>
-                
-                <li><a href="/tags/art/">art(3)</a></li>
-                
-                <li><a href="/tags/atherosclerosis/">atherosclerosis(4)</a></li>
-                
-                <li><a href="/tags/biology/">biology(3)</a></li>
-                
-                <li><a href="/tags/cad/">cad(1)</a></li>
-                
-                <li><a href="/tags/caqtl/">caqtl(1)</a></li>
-                
-                <li><a href="/tags/casp17/">casp17(1)</a></li>
-                
-                <li><a href="/tags/cell-biology/">cell biology(1)</a></li>
-                
-                <li><a href="/tags/deep-learning/">deep-learning(1)</a></li>
-                
-                <li><a href="/tags/efferocytosis/">efferocytosis(2)</a></li>
-                
-                <li><a href="/tags/formalization/">formalization(1)</a></li>
-                
-                <li><a href="/tags/galois-theory/">galois-theory(1)</a></li>
-                
-                <li><a href="/tags/genetics/">genetics(2)</a></li>
-                
-                <li><a href="/tags/genomics/">genomics(2)</a></li>
-                
-                <li><a href="/tags/immunology/">immunology(7)</a></li>
-                
-                <li><a href="/tags/inflammation/">inflammation(1)</a></li>
-                
-                <li><a href="/tags/l-functions/">l-functions(1)</a></li>
-                
-                <li><a href="/tags/llm/">llm(1)</a></li>
-                
-                <li><a href="/tags/machine-learning/">machine learning(1)</a></li>
-                
-                <li><a href="/tags/macrophage/">macrophage(5)</a></li>
-                
-                <li><a href="/tags/multi-omics/">multi-omics(1)</a></li>
-                
-                <li><a href="/tags/note/">note(36)</a></li>
-                
-                <li><a href="/tags/number-theory/">number-theory(2)</a></li>
-                
-                <li><a href="/tags/perturb-seq/">perturb-seq(1)</a></li>
-                
-                <li><a href="/tags/protein-structure/">protein-structure(1)</a></li>
-                
-                <li><a href="/tags/riemann-hypothesis/">riemann-hypothesis(1)</a></li>
-                
-                <li><a href="/tags/sc-seq/">sc-seq(4)</a></li>
-                
-                <li><a href="/tags/scRNA-seq/">scRNA-seq(6)</a></li>
-                
-                <li><a href="/tags/single-cell/">single-cell(2)</a></li>
-                
-                <li><a href="/tags/stochastic-Process/">stochastic Process(4)</a></li>
-                
-                <li><a href="/tags/vascular-biology/">vascular-biology(1)</a></li>
-                
-                <li><a href="/tags/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E5%BE%84/">学习路径(1)</a></li>
-                
-                <li><a href="/tags/%E7%94%9F%E7%89%A9%E4%BF%A1%E6%81%AF%E5%AD%A6/">生物信息学(1)</a></li>
-                
-                <li><a href="/tags/%E8%B5%84%E6%BA%90%E5%AF%BC%E8%88%AA/">资源导航(1)</a></li>
-                
-            </ul>
+            </div>
         </div>
-        <p style="width: 100%; text-align: center"><img src="/images/tags-bg.png" alt="tags-bg"></p>
     </article>
 </div>
 
