@@ -1,0 +1,740 @@
+<!DOCTYPE HTML>
+<html class="no-js" lang="zh-CN">
+<head>
+    <!--[if lte IE 9]>
+<meta http-equiv="refresh" content="0;url=https://landau1994.github.io/warn.html">
+<![endif]-->
+<meta charset="utf-8">
+<meta http-equiv="X-DNS-Prefetch-Control" content="on">
+<link rel="dns-prefetch" href="https://landau1994.github.io">
+<link rel="dns-prefetch" href="//www.google-analytics.com">
+<link rel="prefetch" href="https://landau1994.github.io">
+<link rel="prefetch" href="//www.google-analytics.com">
+
+
+<link rel="prerender" href="https://landau1994.github.io">
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
+<meta http-equiv="mobile-agent" content="format=html5; url=https://landau1994.github.io">
+<meta name="author" content="Longteng Wang">
+
+<link rel="stylesheet" href="/css/JSimple.css">
+
+
+<link rel="shortcut icon" href="/images/favicon.png">
+
+
+<title>single-cell variant-to-enhancer-to-gene map for coronary artery disease - Coding for Life Sciences</title>
+
+<meta name="keywords" content="single-cell multiome,coronary artery disease,caQTL,enhancer-gene linkage,Hi-C,Perturb-seq,AMOTL2">
+
+<meta name="description" content="Nature 2026 论文笔记：整合人冠状动脉单核多组学、单细胞 caQTL、组织 Hi-C 与阵列式 Perturb-seq，构建非编码 CAD 风险变异的“变异-增强子-基因”图谱。">
+
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      flowchart: {
+        useMaxWidth: false
+      }
+    });
+  </script>
+
+    
+
+    
+
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
+<body>
+<div id="nav">
+    <nav class="nav-menu">
+        <a class="site-name current" href="/" title="CLS">CLS</a>
+        <a class="site-index current" href="/"><i class="fa fa-home"></i><span>首页</span></a>
+        <a href="/archives" title="归档"><i class="fa fa-archives"></i><span>归档</span></a>
+        <a href="/tags" title="标签"><i class="fa fa-tags"></i><span>标签</span></a>
+        <!-- custom single page of menus -->
+        
+        
+        <a href="/help" title="帮助">
+            <i class="fa fa-question-circle"></i>
+            <span>帮助</span>
+        </a>
+        
+    </nav>
+</div>
+
+<div class="nav-user">
+    <a class="btn-search" href="#"><i class="fa fa-search"></i></a>
+    <a class="btn-read-mode" href="#"><i class="fa fa-sun-o"></i></a>
+    <a class="btn-sns-qr" href="javascript:"><i class="fa fa-telegram"></i></a>
+</div>
+
+<div id="wrapper" class="clearfix">
+    <div id="body">
+        <div class="main" id="main">
+            <div id="cover">
+    <div class="cover-img"></div>
+    <div class="cover-info">
+        
+        <h1 class="cover-siteName">Coding for Life Science</h1>
+        <h3 class="cover-siteTitle">Coding for Life Science</h3>
+        <p class="cover-siteDesc">关注从数据和模型中获取生物知识的博客</p>
+        <div class="cover-sns">
+            
+    &nbsp;&nbsp;<div class="btn btn-telegram">
+        <a href="" target="_blank" title="telegram" ref="friend">
+            <i class="fa fa-telegram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-instagram">
+        <a href="" target="_blank" title="instagram" ref="friend">
+            <i class="fa fa-instagram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-twitter">
+        <a href="https://twitter.com/Landau1994" target="_blank" title="twitter" ref="friend">
+            <i class="fa fa-twitter"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-github">
+        <a href="https://github.com/Landau1994" target="_blank" title="github" ref="friend">
+            <i class="fa fa-github"></i>
+        </a>
+    </div>
+
+
+        </div>
+    </div>
+</div>
+
+            <div class="page-title">
+    <ul>
+        <li><a href="/">最近</a></li>
+        
+            
+                <li class="active">
+                    <a href="/categories/genomics" data-name="基因组学">基因组学</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/implementation" data-name="编程实践">编程实践</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/reference" data-name="文献阅读">文献阅读</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/math" data-name="数学学习">数学学习</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/others" data-name="其他">其他</a>
+                </li>
+            
+        
+        <li class="page-search">
+    <form id="search" class="search-form">
+        <input type="text"
+               readonly="readonly"
+               id="local-search-input-tip"
+               placeholder="读物检索~" />
+        <button type="button" disabled="disabled" class="search-form-submit"><i class="fa fa-search"></i></button>
+    </form>
+</li>
+
+    </ul>
+</div>
+<div class="main-inner">
+    <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+        <div class="post-header">
+            <div class="post-author clearfix">
+                <a class="avatar fleft" href="https://github.com/Landau1994"
+                   target="_blank">
+                    <img width="48" src="/images/faceicon.png" alt="avatar"/>
+                </a>
+                <p><span class="label">作者</span>
+                    <a href="https://github.com/Landau1994"
+                       target="_blank">夏目沉吟</a>
+                    <span title="最后编辑于&nbsp;2026-11-30">2026-11-30</span>
+                </p>
+                <p>An apprentice in bioinformatics</p>
+            </div>
+            <h2 class="post-title">Single-cell variant-to-enhancer-to-gene map for coronary artery disease</h2>
+            <div class="post-meta">
+                本文共计8926个字 |
+                您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
+            </div>
+        </div>
+        <div class="post-content markdown-body">
+            <blockquote>
+<p><strong>2026 · Nature</strong> ｜ 原文：<a target="_blank" rel="noopener" href="https://www.nature.com/articles/s41586-026-11275-z">Single-cell
+variant-to-enhancer-to-gene map for coronary artery disease</a> ｜ DOI:
+10.1038/s41586-026-11275-z ｜ 代码：<a target="_blank" rel="noopener" href="https://github.com/jamrute/CAD-scV2E2G">jamrute/CAD-scV2E2G</a></p>
+</blockquote>
+<blockquote>
+<p><strong>TL;DR（一句话总结）</strong>
+本研究对人冠状动脉组织开展了单核多组学（snRNA-seq +
+snATAC-seq）、全基因组 Hi-C 以及体外阵列式 Perturb-seq
+分析，构建了全基因组的单细胞“变异-增强子-基因”（scV2E2G）图谱，揭示了
+CAD 非编码 GWAS 风险变异如何通过细胞状态依赖的染色质调控与 3D
+基因组重塑（如调控 <em>AMOTL2</em>
+与细胞外基质重塑程序）驱动平滑肌细胞（SMC）的致病表型转换。</p>
+</blockquote>
+<h2 id="研究背景与待解问题">1. 研究背景与待解问题</h2>
+<ul>
+<li><strong>Research
+Question</strong>：如何把数百个位于非编码区的冠状动脉疾病（CAD）GWAS
+风险变异，精准映射到具体的致病细胞类型、动态细胞状态、顺式调控元件（增强子）以及远端靶基因程序？</li>
+<li><strong>The Gap</strong>：
+<ol type="1">
+<li>尽管降脂治疗已相当成功，CAD
+患者仍存在巨大的、独立于血脂的残余风险，亟需直接靶向血管壁机制的药物。</li>
+<li>以往的 scRNA-seq 无法直接解析非编码基因组；而单独的 snATAC-seq
+缺少同一细胞核内的互补转录组信息，难以高置信度地把增强子连到靶基因（E2G）。</li>
+<li>传统基于伪批量（pseudobulk）的 caQTL 分析会掩盖细胞状态动态变化（如
+SMC 向纤维肌细胞 FMC
+表型转换）过程中的等位基因效应；人类冠状动脉组织此前也缺乏研究远端基因调控的三维染色质构象（Hi-C）图谱。</li>
+</ol></li>
+<li><strong>Hypothesis</strong>：在真实的人类冠状动脉组织中整合单核多组学（同一细胞核同时捕获
+RNA 与 ATAC）、单细胞动态 caQTL 建模以及 3D 基因组（Hi-C /
+Hi-ChIP），能够系统解码非编码 CAD
+风险变异在特定血管细胞状态下的顺式与远端三维调控网络，并通过高通量
+CRISPRi Perturb-seq 揭示其共同收敛的核心致病基因程序。</li>
+</ul>
+<h2 id="方法">2. 方法</h2>
+<h3 id="dry-lab-in-silico">💻 Dry Lab (In Silico)</h3>
+<ul>
+<li><strong>Algorithm/Model</strong>：
+<ul>
+<li>基础处理与聚类：CellRanger ARC (v6.1)、ArchR (v1.0.3)、Seurat
+(v5.5.1/v4)、SCTransform、Harmony、MACS2。</li>
+<li>增强子-基因连接预测：监督式单细胞分类器
+scE2G（scE2GMulti-ome）。</li>
+<li>遗传学与 QTL
+建模：LDSC（分层连锁不平衡评分回归）；RASQUAL（v1.1，联合建模等位基因不平衡与总读段计数的伪批量
+caQTL）；<strong>泊松混合效应模型（Poisson Mixed-Effects,
+PME）</strong>（基于 lme4 建模单细胞水平的连续细胞状态 FMC
+评分与基因型的交互作用 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.439ex;" xmlns="http://www.w3.org/2000/svg" width="7.636ex" height="2.034ex" role="img" focusable="false" viewBox="0 -705 3374.9 899"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D6FD" d="M29 -194Q23 -188 23 -186Q23 -183 102 134T186 465Q208 533 243 584T309 658Q365 705 429 705H431Q493 705 533 667T573 570Q573 465 469 396L482 383Q533 332 533 252Q533 139 448 65T257 -10Q227 -10 203 -2T165 17T143 40T131 59T126 65L62 -188Q60 -194 42 -194H29ZM353 431Q392 431 427 419L432 422Q436 426 439 429T449 439T461 453T472 471T484 495T493 524T501 560Q503 569 503 593Q503 611 502 616Q487 667 426 667Q384 667 347 643T286 582T247 514T224 455Q219 439 186 308T152 168Q151 163 151 147Q151 99 173 68Q204 26 260 26Q302 26 349 51T425 137Q441 171 449 214T457 279Q457 337 422 372Q380 358 347 358H337Q258 358 258 389Q258 396 261 403Q275 431 353 431Z"></path></g><g data-mml-node="TeXAtom" transform="translate(599,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mtext"><path data-c="46" d="M128 619Q121 626 117 628T101 631T58 634H25V680H582V676Q584 670 596 560T610 444V440H570V444Q563 493 561 501Q555 538 543 563T516 601T477 622T431 631T374 633H334H286Q252 633 244 631T233 621Q232 619 232 490V363H284Q287 363 303 363T327 364T349 367T372 373T389 385Q407 403 410 459V480H450V200H410V221Q407 276 389 296Q381 303 371 307T348 313T327 316T303 317T284 317H232V189L233 61Q240 54 245 52T270 48T333 46H360V0H348Q324 3 182 3Q51 3 36 0H25V46H58Q100 47 109 49T128 61V619Z"></path><path data-c="4D" d="M132 622Q125 629 121 631T105 634T62 637H29V683H135Q221 683 232 682T249 675Q250 674 354 398L458 124L562 398Q666 674 668 675Q671 681 683 682T781 683H887V637H854Q814 636 803 634T785 622V61Q791 51 802 49T854 46H887V0H876Q855 3 736 3Q605 3 596 0H585V46H618Q660 47 669 49T688 61V347Q688 424 688 461T688 546T688 613L687 632Q454 14 450 7Q446 1 430 1T410 7Q409 9 292 316L176 624V606Q175 588 175 543T175 463T175 356L176 86Q187 50 261 46H278V0H269Q254 3 154 3Q52 3 37 0H29V46H46Q78 48 98 56T122 69T132 86V622Z" transform="translate(653,0)"></path><path data-c="43" d="M56 342Q56 428 89 500T174 615T283 681T391 705Q394 705 400 705T408 704Q499 704 569 636L582 624L612 663Q639 700 643 704Q644 704 647 704T653 705H657Q660 705 666 699V419L660 413H626Q620 419 619 430Q610 512 571 572T476 651Q457 658 426 658Q322 658 252 588Q173 509 173 342Q173 221 211 151Q232 111 263 84T328 45T384 29T428 24Q517 24 571 93T626 244Q626 251 632 257H660L666 251V236Q661 133 590 56T403 -21Q262 -21 159 83T56 342Z" transform="translate(1570,0)"></path></g><g data-mml-node="mo" transform="translate(2292,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g><g data-mml-node="mtext" transform="translate(3070,0)"><path data-c="47" d="M56 342Q56 428 89 500T174 615T283 681T391 705Q394 705 400 705T408 704Q499 704 569 636L582 624L612 663Q639 700 643 704Q644 704 647 704T653 705H657Q660 705 666 699V419L660 413H626Q620 419 619 430Q610 512 571 572T476 651Q457 658 426 658Q401 658 376 654T316 633T254 592T205 519T177 411Q173 369 173 335Q173 259 192 201T238 111T302 58T370 31T431 24Q478 24 513 45T559 100Q562 110 562 160V212Q561 213 557 216T551 220T542 223T526 225T502 226T463 227H437V273H449L609 270Q715 270 727 273H735V227H721Q674 227 668 215Q666 211 666 108V6Q660 0 657 0Q653 0 639 10Q617 25 600 42L587 54Q571 27 524 3T406 -22Q317 -22 238 22T108 151T56 342Z"></path></g></g></g></g></g></svg></mjx-container></span>）。</li>
+<li>转录因子足迹与结合预测：卷积神经网络模型 seq2PRINT、多尺度足迹工具
+PRINT、chromVAR。</li>
+<li>Perturb-seq
+分析：Mixscape（去除逃逸细胞并提取局部扰动特征）、DESeq2、fgsea、共识非负矩阵分解（cNMF）、decoupleR（DoRothEA）、稳健秩聚合（RRA,
+RobustRankAggreg）。</li>
+<li>3D 基因组与染色质网络：nf-core Hi-C 流程；AQuA Tools（固有归一化
+inherent normalization，并用于构建跨样本染色质互作网络
+“Mosaics”）；Hi-C-Pro（单倍型分相 allele-specific
+loops）；Hi-CuP；FitHiChIP。</li>
+</ul></li>
+<li><strong>Datasets</strong>：
+<ul>
+<li>本研究自产：44 例人冠状动脉单核 Multi-ome（126,804 个细胞核）+ 15
+例人冠状动脉组织全基因组 Hi-C。</li>
+<li>整合与参考数据：整合 Turner et al. (2022) 冠状动脉
+snATAC-seq，构建包含 88 个样本、245,562 个细胞核的跨血统 caQTL
+荟萃图谱（Meta-map）；GTEx v8 动脉组织 bulk eQTL；1000 Genomes
+Project；Aragam et al. (2022) CAD GWAS 汇总统计量。</li>
+</ul></li>
+<li><strong>Key Parameters</strong>：
+<ul>
+<li>scE2G 调控互作阈值：score &gt; 0.171（对应 K562 细胞 CRISPRi 验证集
+70% 召回率），搜索窗口为 TSS 周围 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="6.79ex" height="1.62ex" role="img" focusable="false" viewBox="0 -694 3001 716"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><path data-c="B1" d="M56 320T56 333T70 353H369V502Q369 651 371 655Q376 666 388 666Q402 666 405 654T409 596V500V353H707Q722 345 722 333Q722 320 707 313H409V40H707Q722 32 722 20T707 0H70Q56 7 56 20T70 40H369V313H70Q56 320 56 333Z"></path></g><g data-mml-node="mn" transform="translate(778,0)"><path data-c="35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z"></path></g><g data-mml-node="mtext" transform="translate(1278,0)"><path data-c="A0" d=""></path><path data-c="4D" d="M132 622Q125 629 121 631T105 634T62 637H29V683H135Q221 683 232 682T249 675Q250 674 354 398L458 124L562 398Q666 674 668 675Q671 681 683 682T781 683H887V637H854Q814 636 803 634T785 622V61Q791 51 802 49T854 46H887V0H876Q855 3 736 3Q605 3 596 0H585V46H618Q660 47 669 49T688 61V347Q688 424 688 461T688 546T688 613L687 632Q454 14 450 7Q446 1 430 1T410 7Q409 9 292 316L176 624V606Q175 588 175 543T175 463T175 356L176 86Q187 50 261 46H278V0H269Q254 3 154 3Q52 3 37 0H29V46H46Q78 48 98 56T122 69T132 86V622Z" transform="translate(250,0)"></path><path data-c="62" d="M307 -11Q234 -11 168 55L158 37Q156 34 153 28T147 17T143 10L138 1L118 0H98V298Q98 599 97 603Q94 622 83 628T38 637H20V660Q20 683 22 683L32 684Q42 685 61 686T98 688Q115 689 135 690T165 693T176 694H179V543Q179 391 180 391L183 394Q186 397 192 401T207 411T228 421T254 431T286 439T323 442Q401 442 461 379T522 216Q522 115 458 52T307 -11ZM182 98Q182 97 187 90T196 79T206 67T218 55T233 44T250 35T271 29T295 26Q330 26 363 46T412 113Q424 148 424 212Q424 287 412 323Q385 405 300 405Q270 405 239 390T188 347L182 339V98Z" transform="translate(1167,0)"></path></g></g></g></svg></mjx-container></span>。</li>
+<li>RASQUAL 伪批量 caQTL：顺式窗口 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="7.041ex" height="1.62ex" role="img" focusable="false" viewBox="0 -694 3112 716"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><path data-c="B1" d="M56 320T56 333T70 353H369V502Q369 651 371 655Q376 666 388 666Q402 666 405 654T409 596V500V353H707Q722 345 722 333Q722 320 707 313H409V40H707Q722 32 722 20T707 0H70Q56 7 56 20T70 40H369V313H70Q56 320 56 333Z"></path></g><g data-mml-node="mn" transform="translate(778,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path></g><g data-mml-node="mtext" transform="translate(1778,0)"><path data-c="A0" d=""></path><path data-c="6B" d="M36 46H50Q89 46 97 60V68Q97 77 97 91T97 124T98 167T98 217T98 272T98 329Q98 366 98 407T98 482T98 542T97 586T97 603Q94 622 83 628T38 637H20V660Q20 683 22 683L32 684Q42 685 61 686T98 688Q115 689 135 690T165 693T176 694H179V463L180 233L240 287Q300 341 304 347Q310 356 310 364Q310 383 289 385H284V431H293Q308 428 412 428Q475 428 484 431H489V385H476Q407 380 360 341Q286 278 286 274Q286 273 349 181T420 79Q434 60 451 53T500 46H511V0H505Q496 3 418 3Q322 3 307 0H299V46H306Q330 48 330 65Q330 72 326 79Q323 84 276 153T228 222L176 176V120V84Q176 65 178 59T189 49Q210 46 238 46H254V0H246Q231 3 137 3T28 0H20V46H36Z" transform="translate(250,0)"></path><path data-c="62" d="M307 -11Q234 -11 168 55L158 37Q156 34 153 28T147 17T143 10L138 1L118 0H98V298Q98 599 97 603Q94 622 83 628T38 637H20V660Q20 683 22 683L32 684Q42 685 61 686T98 688Q115 689 135 690T165 693T176 694H179V543Q179 391 180 391L183 394Q186 397 192 401T207 411T228 421T254 431T286 439T323 442Q401 442 461 379T522 216Q522 115 458 52T307 -11ZM182 98Q182 97 187 90T196 79T206 67T218 55T233 44T250 35T271 29T295 26Q330 26 363 46T412 113Q424 148 424 212Q424 287 412 323Q385 405 300 405Q270 405 239 390T188 347L182 339V98Z" transform="translate(778,0)"></path></g></g></g></svg></mjx-container></span>，样本内特定细胞类型至少 20 个细胞，峰平均至少 5 条
+reads；两步法多重检验校正（局部 BH 校正 + 4
+次基因型置换经验零分布校准，全基因组 FDR &lt; 5% 或 10%）。</li>
+<li>cNMF：测试 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="10.607ex" height="1.756ex" role="img" focusable="false" viewBox="0 -694 4688.1 776"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"></path></g><g data-mml-node="mo" transform="translate(798.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(1854.6,0)"><path data-c="35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z"></path></g><g data-mml-node="mo" transform="translate(2632.3,0)"><path data-c="223C" d="M55 166Q55 241 101 304T222 367Q260 367 296 349T362 304T421 252T484 208T554 189Q616 189 655 236T694 338Q694 350 698 358T708 367Q722 367 722 334Q722 260 677 197T562 134H554Q517 134 481 152T414 196T355 248T292 293T223 311Q179 311 145 286Q109 257 96 218T80 156T69 133Q55 133 55 166Z"></path></g><g data-mml-node="mn" transform="translate(3688.1,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path></g></g></g></svg></mjx-container></span>，迭代 100
+次，局部密度阈值 0.01，最优选 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="5.327ex" height="1.756ex" role="img" focusable="false" viewBox="0 -694 2354.6 776"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"></path></g><g data-mml-node="mo" transform="translate(798.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(1854.6,0)"><path data-c="38" d="M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z"></path></g></g></g></svg></mjx-container></span>（保留 6
+个生物学意义明确的程序）。</li>
+<li>Hi-C 与 Hi-ChIP 分辨率：5-kb bin size。</li>
+</ul></li>
+<li><strong>Code Availability</strong>：<a target="_blank" rel="noopener" href="https://github.com/jamrute/CAD-scV2E2G">GitHub:
+jamrute/CAD-scV2E2G</a></li>
+</ul>
+<h3 id="wet-lab-in-vitrovivo">🧪 Wet Lab (In Vitro/Vivo)</h3>
+<ul>
+<li><strong>Samples</strong>：
+<ul>
+<li>人类临床组织：从心脏移植受体（慢性心力衰竭，缺血性或非缺血性心肌病）及非衰竭供体心脏中分离的左前降支（LAD）近端冠状动脉组织（Multi-ome
+<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="6.637ex" height="1.717ex" role="img" focusable="false" viewBox="0 -677 2933.6 759"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="mo" transform="translate(877.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(1933.6,0)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z" transform="translate(500,0)"></path></g></g></g></svg></mjx-container></span>，外周血白细胞基因分型 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="6.637ex" height="1.692ex" role="img" focusable="false" viewBox="0 -666 2933.6 748"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="mo" transform="translate(877.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(1933.6,0)"><path data-c="33" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z"></path><path data-c="39" d="M352 287Q304 211 232 211Q154 211 104 270T44 396Q42 412 42 436V444Q42 537 111 606Q171 666 243 666Q245 666 249 666T257 665H261Q273 665 286 663T323 651T370 619T413 560Q456 472 456 334Q456 194 396 97Q361 41 312 10T208 -22Q147 -22 108 7T68 93T121 149Q143 149 158 135T173 96Q173 78 164 65T148 49T135 44L131 43Q131 41 138 37T164 27T206 22H212Q272 22 313 86Q352 142 352 280V287ZM244 248Q292 248 321 297T351 430Q351 508 343 542Q341 552 337 562T323 588T293 615T246 625Q208 625 181 598Q160 576 154 546T147 441Q147 358 152 329T172 282Q197 248 244 248Z" transform="translate(500,0)"></path></g></g></g></svg></mjx-container></span>，组织 Hi-C <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="6.637ex" height="1.692ex" role="img" focusable="false" viewBox="0 -666 2933.6 748"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="mo" transform="translate(877.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(1933.6,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z" transform="translate(500,0)"></path></g></g></g></svg></mjx-container></span>）。</li>
+<li>原代细胞：原代人冠状动脉平滑肌细胞（<strong>HCASMCs</strong>，野生型及表达
+dCas9-Zim3 或 dCas9-KRAB
+的工程细胞）与原代人冠状动脉内皮细胞（<strong>HCAECs</strong>）。</li>
+</ul></li>
+<li><strong>Key Assays</strong>：
+<ul>
+<li>单核多组学：7-AAD 流式分选细胞核后，用 10x Genomics Chromium Single
+Cell Multi-ome ATAC + Gene Expression 测序。</li>
+<li>基因分型：Illumina GSA-24-V3 SNP 芯片（结合 TOPMED 面板，minimac4
+插补、Eagle 分相）。</li>
+<li>染色质构象与表观组实验：Arima 组织原位 Hi-C；HCASMC 与 HCAEC 中的
+H3K27ac ChIP-seq 及 Hi-ChIP；不同基因型 HCASMC 细胞系的单倍型解析 CTCF
+ChIP-seq，以及 ChIP-qPCR / TaqMan 等位基因特异性定量。</li>
+<li>阵列式 Perturb-seq：在受激 HCASMCs 中（3 天完全培养基 → 3 天血清饥饿
+→ 3 天血清恢复，模拟表型转换），以靶向 8 个 CAD GWAS 位点 TSS
+或候选增强子的慢病毒 sgRNA 池做阵列式转导，结合 Incucyte
+活细胞成像监测增殖，并用 Parse Biosciences Evercode WT v3
+单细胞转录组测序（质控后 76,179 个细胞）。</li>
+</ul></li>
+<li><strong>Validation</strong>：
+<ul>
+<li><strong>EMSA 与超迁移（Supershift）</strong>：验证 rs658956
+等位基因直接破坏 HCASMC 核提取物中
+AP-1（c-Jun/c-Fos）转录因子的结合。</li>
+<li><strong>单基因靶向 CRISPRi + RT-qPCR</strong>：在 HCASMCs
+中抑制候选增强子，验证其对
+<em>MYO9B</em>（rs7246865）、<em>LOXL1</em>（rs11636934）、<em>NAV1</em>（rs650720）、<em>PALLD</em>（rs7696431）以及远端基因
+<em>AMOTL2</em>（rs9876658，对比 HCASMC 与 HCAEC）表达的调控。</li>
+<li><strong>表型与功能表征</strong>：在 <em>AMOTL2</em> 敲低（KD）的
+HCASMCs 中进行免疫荧光（ACTA2、CNN1）、bulk RNA-seq，并用 HoloMonitor M4
+全息活细胞成像监测 72 小时增殖动态。</li>
+</ul></li>
+</ul>
+<h2 id="主要结果">3. 主要结果</h2>
+<h3 id="核心发现">核心发现</h3>
+<ol type="1">
+<li><strong>单细胞 caQTL
+与动态状态依赖性调控</strong>：在四大类主要血管细胞中鉴定出
+<strong>11,269 个 caQTL</strong>；在 SMC 中利用单细胞 PME 模型发现
+<strong>712 个随 SMC 向 FMC 表型转换而动态变化的 caQTL</strong>（其中 8
+个为 CAD 风险变异）。例如 CAD 风险变异 rs658956（T
+等位基因）通过破坏核心
+AP-1（JUN/FOS）结合基序降低增强子可及性，并特异性抑制长链非编码 RNA
+<em>FGGY-DT</em> 的表达，而这种抑制效应在 SMC 向 FMC
+去分化过程中被显著放大。</li>
+<li><strong>等位基因特异性的三维染色质环化</strong>：组织 Hi-C 鉴定出
+5,130 个染色质互作网络（Mosaics），含 CAD
+变异的网络结构复杂度显著更高（平均 25 个环 vs 14 个环，<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="15.668ex" height="2.156ex" role="img" focusable="false" viewBox="0 -871.1 6925.2 953.1"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D443" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path></g><g data-mml-node="mo" transform="translate(1028.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(2084.6,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z" transform="translate(500,0)"></path><path data-c="37" d="M55 458Q56 460 72 567L88 674Q88 676 108 676H128V672Q128 662 143 655T195 646T364 644H485V605L417 512Q408 500 387 472T360 435T339 403T319 367T305 330T292 284T284 230T278 162T275 80Q275 66 275 52T274 28V19Q270 2 255 -10T221 -22Q210 -22 200 -19T179 0T168 40Q168 198 265 368Q285 400 349 489L395 552H302Q128 552 119 546Q113 543 108 522T98 479L95 458V455H55V458Z" transform="translate(778,0)"></path></g><g data-mml-node="mo" transform="translate(3584.8,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g><g data-mml-node="msup" transform="translate(4585,0)"><g data-mml-node="mn"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path></g><g data-mml-node="TeXAtom" transform="translate(1033,393.1) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mo"><path data-c="2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path></g><g data-mml-node="mn" transform="translate(778,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="37" d="M55 458Q56 460 72 567L88 674Q88 676 108 676H128V672Q128 662 143 655T195 646T364 644H485V605L417 512Q408 500 387 472T360 435T339 403T319 367T305 330T292 284T284 230T278 162T275 80Q275 66 275 52T274 28V19Q270 2 255 -10T221 -22Q210 -22 200 -19T179 0T168 40Q168 198 265 368Q285 400 349 489L395 552H302Q128 552 119 546Q113 543 108 522T98 479L95 458V455H55V458Z" transform="translate(500,0)"></path></g></g></g></g></g></svg></mjx-container></span>）。在
+<em>ADAMTS7</em> 位点，rs4887091（T&gt;C）产生了一个新的 CTCF
+结合位点，以等位基因剂量依赖的方式增强 CTCF 结合及 800-kb
+边界染色质环（boundary loop）的强度。</li>
+<li><strong>远端致病基因 <em>AMOTL2</em> 的发现与功能验证</strong>：通过
+Hi-C 与 Hi-ChIP 将 CAD 变异 rs9876658 远端连接到非最近邻基因
+<em>AMOTL2</em>。该增强子仅在 SMC（而非内皮细胞）中具有 H3K27ac
+活性与染色质环连接；敲低 <em>AMOTL2</em> 会使 SMC
+丧失收缩标志物（ACTA2、CNN1）并显著加速增殖。</li>
+<li><strong>CAD 增强子扰动的收敛基因程序</strong>：阵列式 Perturb-seq
+证明，抑制增强子在转录和增殖表型上都能重现（phenocopy）靶基因 TSS
+敲低的效果；跨不同 CAD
+位点的扰动最终收敛于<strong>细胞外基质（ECM）重塑</strong>（下调
+<em>COL3A1</em>、<em>COL4A1</em>、<em>COL5A1</em>、<em>COL6A1–A3</em>、<em>TIMP2</em>）与炎症通路。</li>
+</ol>
+<h3 id="关键数据指标">关键数据指标</h3>
+<ul>
+<li>冠状动脉 Multi-ome 图谱：<strong>44 例患者、126,804
+个高质控细胞核、11 种细胞类型、143,743
+个细胞类型特异性开放染色质峰</strong>。</li>
+<li>整合后的 caQTL Meta-map：<strong>88 例样本、245,562
+个细胞核</strong>。</li>
+<li>scV2E2G 图谱：将 1,360 个含 CAD GWAS 变异的 ATAC 峰映射到 SMC 中的
+<strong>883 个增强子和 325 个靶基因</strong>（其中 56 个基因同时获得
+sc-caQTL 支持）。</li>
+<li>seq2PRINT 预测：峰内的 caQTL 变异比非 caQTL SNP
+具有极显著更高的转录因子结合概率（<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="15.668ex" height="2.158ex" role="img" focusable="false" viewBox="0 -871.8 6925.2 953.8"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D443" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path></g><g data-mml-node="mo" transform="translate(1028.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(2084.6,0)"><path data-c="38" d="M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z"></path><path data-c="2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z" transform="translate(500,0)"></path><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" transform="translate(778,0)"></path></g><g data-mml-node="mo" transform="translate(3584.8,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g><g data-mml-node="msup" transform="translate(4585,0)"><g data-mml-node="mn"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path></g><g data-mml-node="TeXAtom" transform="translate(1033,393.1) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mo"><path data-c="2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path></g><g data-mml-node="mn" transform="translate(778,0)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path></g></g></g></g></g></svg></mjx-container></span>）。</li>
+</ul>
+<h3 id="关键图表">关键图表</h3>
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Figure</th>
+<th style="text-align: left;">Description &amp; Takeaway</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Fig 1</strong></td>
+<td style="text-align: left;"><strong>人冠状动脉单核多组学图谱构建</strong>：展示
+44 例冠状动脉 Multi-ome 与 15 例 Hi-C 的研究设计；126,804 个细胞核的
+UMAP 聚类（11 种细胞类型）；用 scE2G
+预测各主要细胞类型的增强子-基因连接数（各约 5 万条）；LDSC 证实 CAD
+与血压（SBP/DBP）遗传力显著富集于 SMC
+与内皮细胞的特异性染色质开放区。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fig 2</strong></td>
+<td style="text-align: left;"><strong>单细胞与细胞状态动态 caQTL
+发现</strong>：在 88 例整合队列中用 RASQUAL 鉴定出 11,269 个 caQTL；以
+rs658956 为例，结合 GTEx eQTL、seq2PRINT 足迹预测与 EMSA
+实验，证明其替代等位基因（T）破坏 AP-1 基序并抑制 SMC 中
+<em>FGGY-DT</em> 的表达；进一步用单细胞 PME 模型证明 rs658956
+的负向调控效应随 SMC 向 FMC 去分化评分升高而显著增强。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fig 3</strong></td>
+<td style="text-align: left;"><strong>CAD scV2E2G 图谱与阵列式
+Perturb-seq 验证</strong>：展示从含 CAD 变异的 ATAC
+峰到细胞特异性增强子、scE2G 靶基因及 caQTL 重叠的逐层筛选漏斗（在 SMC
+中锁定 325 个基因）；CRISPRi 验证 rs7246865 增强子调控
+<em>MYO9B</em>；对 8 个 CAD 位点（TSS vs 增强子）做阵列式 Perturb-seq
+与活细胞增殖成像，通过 cNMF 与 RRA 揭示不同位点扰动共同收敛于胶原/ECM
+重塑、EMT 与 TNF-<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.448ex" height="1.025ex" role="img" focusable="false" viewBox="0 -442 640 453"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D6FC" d="M34 156Q34 270 120 356T309 442Q379 442 421 402T478 304Q484 275 485 237V208Q534 282 560 374Q564 388 566 390T582 393Q603 393 603 385Q603 376 594 346T558 261T497 161L486 147L487 123Q489 67 495 47T514 26Q528 28 540 37T557 60Q559 67 562 68T577 70Q597 70 597 62Q597 56 591 43Q579 19 556 5T512 -10H505Q438 -10 414 62L411 69L400 61Q390 53 370 41T325 18T267 -2T203 -11Q124 -11 79 39T34 156ZM208 26Q257 26 306 47T379 90L403 112Q401 255 396 290Q382 405 304 405Q235 405 183 332Q156 292 139 224T121 120Q121 71 146 49T208 26Z"></path></g></g></g></svg></mjx-container></span>/NF-<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.303ex" height="1.025ex" role="img" focusable="false" viewBox="0 -442 576 453"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D705" d="M83 -11Q70 -11 62 -4T51 8T49 17Q49 30 96 217T147 414Q160 442 193 442Q205 441 213 435T223 422T225 412Q225 401 208 337L192 270Q193 269 208 277T235 292Q252 304 306 349T396 412T467 431Q489 431 500 420T512 391Q512 366 494 347T449 327Q430 327 418 338T405 368Q405 370 407 380L397 375Q368 360 315 315L253 266L240 257H245Q262 257 300 251T366 230Q422 203 422 150Q422 140 417 114T411 67Q411 26 437 26Q484 26 513 137Q516 149 519 151T535 153Q554 153 554 144Q554 121 527 64T457 -7Q447 -10 431 -10Q386 -10 360 17T333 90Q333 108 336 122T339 146Q339 170 320 186T271 209T222 218T185 221H180L155 122Q129 22 126 16Q113 -11 83 -11Z"></path></g></g></g></svg></mjx-container></span>B 炎症基因程序。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fig 4</strong></td>
+<td style="text-align: left;"><strong>CAD 变异的三维染色质网络与
+rs4887091 环化调控</strong>：介绍组织 Hi-C 的固有归一化（inherent
+normalization）与 “Mosaics” 染色质网络构建；发现在 mosaic-1664（含
+<em>ADAMTS7</em>）中，SMC 增强子内的 rs4887091（T&gt;C）产生新的 CTCF
+结合基序；单倍型解析 Hi-C 与 CTCF ChIP-seq/qPCR 证实 C
+等位基因以剂量依赖方式增强 CTCF 结合并显著提高 800-kb
+边界环的接触强度。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fig 5</strong></td>
+<td style="text-align: left;"><strong>远端映射锁定 rs9876658 特异性调控
+SMC 中的 <em>AMOTL2</em></strong>：利用全部 15 例 Hi-C
+样本中保守的染色质环，将 CAD 变异连接到 11 个远端基因（6
+个为非最近邻基因，包括 <em>AMOTL2</em>）；结合 H3K27ac Hi-ChIP 与
+CRISPRi 证明含 rs9876658 的增强子仅在 HCASMC（而非 HCAEC）中与
+<em>AMOTL2</em> 启动子成环并调控其表达；在 HCASMC 中敲低 <em>AMOTL2</em>
+会下调收缩基因（<em>ACTA2</em>、<em>CNN1</em>、<em>TAGLN</em>、<em>LMOD1</em>）、上调细胞周期通路并显著促进
+SMC 增殖。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="临床意义">临床意义</h3>
+<p>该工作揭示了血管壁（尤其是平滑肌细胞表型转换、ECM 重塑以及 Hippo/YAP
+通路支架蛋白
+<em>AMOTL2</em>）在动脉粥样硬化中的独立遗传驱动机制，为开发非降脂类的血管壁靶向抗
+CAD
+疗法，提供了一批经过人类遗传学与原代细胞功能验证的高优先级靶点库。</p>
+<h2 id="批判性分析">4. 批判性分析</h2>
+<blockquote>
+<p><strong>创新点</strong></p>
+<ol type="1">
+<li><strong>概念层面</strong>：提出了完整的单细胞疾病遗传学解码范式——“scV2E2G
++ 动态 QTL + 3D Mosaics + 阵列式
+Perturb-seq”。它不只在静态细胞类型水平映射变异，还把平滑肌细胞连续的表型转换轨迹（Contractile
+SMC →
+FMC）引入单细胞泊松混合效应模型（PME），首次在人类心血管组织中揭示了<strong>细胞状态依赖的动态遗传调控效应（dynamic
+caQTL）</strong>；同时揭示了非编码 GWAS 变异通过创造 CTCF
+位点、按等位基因剂量重塑 3D 拓扑结构边界环（TAD boundary
+loop）的致病新机制。</li>
+<li><strong>技术层面</strong>：
+<ul>
+<li>首次在 44 例人冠状动脉中应用同一细胞核的双模态
+Multi-ome，并结合新型监督模型 scE2G，克服了以往单模态 snATAC-seq
+仅靠距离或跨数据集相关性推断靶基因的局限。</li>
+<li>采用<strong>阵列式（arrayed）而非混合池（pooled）的
+Perturb-seq</strong>，并结合活细胞成像表型监测，避免了混合共培养体系中细胞间旁分泌信号（paracrine
+signaling）对非细胞自主性转录特征（尤其是 ECM 与炎症因子）的干扰。</li>
+</ul></li>
+</ol>
+</blockquote>
+<blockquote>
+<p><strong>局限与质疑</strong></p>
+<ul>
+<li><strong>核 RNA
+分辨率与转录后调控缺失</strong>：单核测序（snRNA-seq）相比全细胞测序捕获的胞质转录本较少，对精细细胞亚群的分辨率受限（作者不得不借助外部全细胞
+CITE-seq/scRNA-seq 做参考映射）；也完全无法评估可变剪接（splicing
+QTL）或 RNA 稳定性等转录后调控机制。</li>
+<li><strong>样本量与跨血统群体分层限制</strong>：尽管整合了 88
+例样本，对稀有细胞类型（如神经元、淋巴内皮、B
+细胞）和低频变异而言，caQTL
+统计检验效能依然不足；多血统队列中残余的群体分层（population
+stratification）也可能引入假阳性。</li>
+<li><strong>Bulk Hi-C 的细胞分辨率瓶颈与因果闭环缺失</strong>：15
+例冠状动脉 Hi-C 是在大块组织（bulk
+tissue）上完成的，无法在全基因组范围内直接区分细胞类型特异性的染色质环（仅在局部用体外培养细胞的
+Hi-ChIP 做了补充）。此外在 <em>ADAMTS7</em> 位点，虽然证明了 rs4887091
+改变 CTCF 结合与环强度，但尚未通过单碱基编辑（base
+editing）直接证明“环强度改变”本身就是导致 <em>ADAMTS7</em>
+表达变化的直接因果机制。</li>
+<li><strong>缺乏体内（in
+vivo）基因编辑动物模型验证</strong>：所有功能验证（包括 <em>AMOTL2</em>
+与增强子 Perturb-seq）均在体外二维培养的原代 HCASMC/HCAEC
+中完成，尚缺动脉粥样硬化小鼠模型中的体内表型验证。</li>
+</ul>
+</blockquote>
+<h2 id="原文摘录">5. 原文摘录</h2>
+<ul>
+<li>“Although population-scale GWAS offer great opportunity for target
+discovery, most identified variants lie within non-coding regions of the
+genome, making it difficult to dissect the causal cell types and
+molecular pathways.”</li>
+<li>“Capturing paired gene expression and chromatin accessibility from
+the same nucleus allows for more robust peak-gene linkage and represents
+an important milestone for regulatory biology of the human
+vasculature.”</li>
+<li>“Traditional pseudobulk QTL discovery lacks the ability to
+discriminate between molecular traits that are influenced by disease
+state. Here we used single-cell genomics to define cell-state dynamics
+in one of the most fluid cell types in the atherosclerotic plaque.”</li>
+<li>“Critically, the arrayed format preserves non-cell-autonomous
+transcriptional effects that can be obscured in pooled screens where
+shared culture conditions confound intrinsic regulatory responses
+through paracrine signalling…”</li>
+<li>“Collectively, we provide a disease agnostic framework to apply
+human genetic findings to nominate pathologic cell states and genes
+driving disease, constructing a comprehensive GWAS variant-to-gene map
+with genetic- and tissue-level convergence for future mechanistic and
+therapeutic studies.”</li>
+</ul>
+<h2 id="相关文献">6. 相关文献</h2>
+<ul>
+<li><strong>Related Papers</strong>：
+<ul>
+<li>Aragam et al., 2022, <em>Nature Genetics</em>（百万级人群 CAD
+GWAS，本文核心遗传变异来源）</li>
+<li>Turner et al., 2022, <em>Nature Genetics</em>（人冠状动脉 snATAC-seq
+图谱，本文整合构建 88 例 caQTL Meta-map 的另一半数据源）</li>
+<li>Nathan et al., 2022, <em>Nature</em>（提出单细胞动态 eQTL
+泊松混合效应模型 PME 的奠基工作，本文动态 caQTL 模型的直接参考）</li>
+<li>Sheth et al., 2026, <em>Nature
+Genetics</em>（本文所用单细胞增强子-基因预测模型 scE2G
+的方法学论文）</li>
+<li>Schnitzler et al., 2024, <em>Nature</em>（内皮细胞中 CAD
+变异到基因到程序 V2G2P 的研究，与本文在平滑肌细胞中的发现互补）</li>
+<li>Wirka et al., 2019, <em>Nature Medicine</em>（定义动脉粥样硬化中 SMC
+向 FMC 表型转换及标记基因的经典文献）</li>
+</ul></li>
+<li><strong>Cited By</strong>：N/A</li>
+</ul>
+
+            
+                
+
+            
+        </div>
+        <div class="post-tool">
+            <a class="btn-thumbs-up" href="javascript:void(0);" data-cid="52" title="95">
+                <i class="fa fa-thumbs-up" aria-hidden="true"></i> 打赏
+            </a>
+        </div>
+        
+        <div class="post-tags">标签：
+            
+            <a href="/tags/note/">note</a>
+            
+            <a href="/tags/sc-seq/">sc-seq</a>
+            
+            <a href="/tags/genomics/">genomics</a>
+            
+            <a href="/tags/genetics/">genetics</a>
+            
+            <a href="/tags/ATAC-seq/">ATAC-seq</a>
+            
+            <a href="/tags/HiC/">HiC</a>
+            
+            <a href="/tags/caqtl/">caqtl</a>
+            
+            <a href="/tags/perturb-seq/">perturb-seq</a>
+            
+            <a href="/tags/multi-omics/">multi-omics</a>
+            
+            <a href="/tags/cad/">cad</a>
+            
+        </div>
+        
+    </article>
+    
+        <p style="text-align: center">本文代表个人观点，内容仅供参考。若有不恰当之处，望不吝赐教！</p>
+    
+    
+    
+
+</div>
+
+
+        </div><!-- end #main-->
+    </div><!-- end #body -->
+    <footer class="footer">
+    <div class="footer-inner" style="text-align: 'center'">
+        <p>
+            <a href="/about"  title="关于">关于</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <!-- 自定义链接 -->
+            <a href="/help" title="帮助" >帮助</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/links" title="友链">友链</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/sitemap.xml" title="地图">地图</a>
+        </p>
+        <p>
+            本站已建立&nbsp<a href="/timeline" id="siteBuildingTime"></a>&nbsp天，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="licence">采用知识共享署名-相同方式共享 4.0 国际许可协议创作</a><br/>
+            ©2017-<span id="cpYear"></span> 基于&nbsp<a href="http://hexo.io" target="_blank" rel="nofollow">Hexo</a>
+            ，主题采用&nbsp&nbsp<a href="https://github.com/tangkunyin/hexo-theme-jsimple" target="_blank" rel="bookmark">JSimple</a>
+            ，作者&nbsp<a href="https://landau1994.github.io" target="_blank" rel="friend">landau1994</a>
+            ，Hosted by <a href="https://pages.github.com/" target="_blank" rel="nofollow">GitHub Pages</a>
+            <br/>
+            <span id="busuanzi_container_site_pv" style="display: none;">
+                本站总访问量 <span id="busuanzi_value_site_pv"><i class="fa fa-spinner fa-spin"></i></span> 次
+            </span>
+            &nbsp; | &nbsp;
+            <span id="busuanzi_container_site_uv" style="display: none;">
+                本站访客数 <span id="busuanzi_value_site_uv"><i class="fa fa-spinner fa-spin"></i></span> 人
+            </span>
+        </p>
+    </div>
+</footer>
+
+<script src="/js/SimpleCore.js"></script>
+<script src="/js/busuanzi.simple.js"></script>
+
+
+</div>
+<!-- search pop -->
+<div class="popup search-popup local-search-popup">
+    <div class="local-search-header clearfix">
+        <span class="search-icon">
+            <i class="fa fa-search"></i>
+        </span>
+        <span class="popup-btn-close">
+            <i class="fa fa-times-circle"></i>
+        </span>
+        <div class="local-search-input-wrapper">
+            <input id="local-search-input"
+                   spellcheck="false"
+                   type="text"
+                   autocomplete="off"
+                   placeholder="请输入查询关键词"/>
+        </div>
+    </div>
+    <div id="local-search-result"></div>
+</div>
+<div class="fixed-btn">
+    <a class="btn-gotop" href="javascript:"> <i class="fa fa-angle-up"></i></a>
+</div>
+<script>
+    $(function () {
+        var jsi_config = {
+            buildingTime: '08/01/2018',
+            current: $('.post-tags').length > 0 ? 'post' : 'archive',
+            snsQRCode: '/images/sns-qrcode.png',
+            donateImg: '/images/donate-qr.png',
+            localSearch: { dbPath: '' },
+            readMode: 'day'
+        };
+        
+            jsi_config.localSearch = {
+                dbPath: '/search.json',
+                trigger: 'auto',
+                topN: '1',
+                unescape: 'false'
+            }
+        
+        SimpleCore.init(jsi_config);
+        
+    });
+</script>
+</body>
+</html>
