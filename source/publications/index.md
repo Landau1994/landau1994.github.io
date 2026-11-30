@@ -18,7 +18,7 @@ photos:
 
 ## 概览
 
-- **论文**：22 篇（第一作者 1 篇，合作 21 篇）
+- **论文**：22 篇（第一作者 1 篇，共同一作 1 篇，合作 20 篇）
 - **引用**：总计 1,494；自 2021 年起 1,350；h-index 11；i10 12
 - **方向**：基因组学、单细胞基因组学、基因调控、衰老、胚胎发育
 
@@ -27,7 +27,11 @@ photos:
 
 - [TimeTalk uses single-cell RNA-seq datasets to decipher cell-cell communication during early embryo development](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_sPu0NgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=_sPu0NgAAAAJ:tz746QTLzJkC)。**L Wang**, Y Zheng, Y Sun, S Mao, H Li, X Bo, C Li, H Chen。Communications Biology 6 (1), 901 , 2023。引用 9。
 
-## 合作论文（21 篇）
+## 共同一作（1 篇）
+
+- [Single-cell proteome atlas of aging mouse microglia reveals subpopulation-specific phagoproteome](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_sPu0NgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=_sPu0NgAAAAJ:rLGzs9wiiwIC)。H Zhang, Z Liu, B Chen, G Zhang, **L Wang**, C Wei, X Zhang, Y Luo, ...。Neuron , 2026。引用 3。（共同一作，作者列表中位次靠后；按原文署名标注为准）
+
+## 合作论文（20 篇）
 
 
 ### 2026
@@ -35,7 +39,6 @@ photos:
 - [Dissecting the Radioresponse Heterogeneity of Lung Adenocarcinoma Cells From the Perspective of Transcriptional and Regulatory Landscape](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_sPu0NgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=_sPu0NgAAAAJ:WWeOtg8bX_EC)。H Tao, Y Li, L Ge, L Chen, Y Zheng, F Ma, C Ge, H Fu, Y Sun, **L Wang**, ...。MedComm 7 (11), e71071 , 2026。
 - [PYRIN m 6 A modification drives cardiomyocyte PANoptosis in sepsis-induced cardiomyopathy](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_sPu0NgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=_sPu0NgAAAAJ:aEW5N-EHWIMC)。H Sun, X Peng, M Ye, B Zhang, L Jiang, H Zhu, L Zhang, S Han, G Feng, ...。Acta Pharmacologica Sinica, 1-14 , 2026。
 - [Targeting PHKA2 by Thymol alleviates sepsis induced cardiomyocyte pyroptosis via FOXA1/KLF4-mediated macrophage polarization](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_sPu0NgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=_sPu0NgAAAAJ:9shLKfS_uJEC)。H Zhu, S Han, C Xue, Z Hou, X Peng, H Sun, B Zhang, L Zhang, X Qiao, ...。Phytomedicine, 158480 , 2026。引用 1。
-- [Single-cell proteome atlas of aging mouse microglia reveals subpopulation-specific phagoproteome](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_sPu0NgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=_sPu0NgAAAAJ:rLGzs9wiiwIC)。H Zhang, Z Liu, B Chen, G Zhang, **L Wang**, C Wei, X Zhang, Y Luo, ...。Neuron , 2026。引用 3。
 - [H 2 S Click Delivery: Responsive Release for Multidimensional Therapy of Thoracic Aortic Dissection](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_sPu0NgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=_sPu0NgAAAAJ:H7nrzBkawXsC)。Y Luo, D Wang, G Tan, Y Li, L Jiang, L Bai, L Guo, H Zhu, H Sun, X Qiao, ...。Advanced Healthcare Materials 15 (9), e03768 , 2026。引用 1。
 - [An integrated multi-omics and network analysis of neutrophil differentiation from initial-to late-stage](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_sPu0NgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=_sPu0NgAAAAJ:rOcdG6UcVlcC)。Q Chen, T Yang, Y Hou, K Wang, T Li, **L Wang**, C Dou, P Cheng, M Shi, ...。Genome biology 27 (1), 63 , 2026。
 
