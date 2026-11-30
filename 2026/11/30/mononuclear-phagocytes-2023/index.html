@@ -1,0 +1,507 @@
+<!DOCTYPE HTML>
+<html class="no-js" lang="zh-CN">
+<head>
+    <!--[if lte IE 9]>
+<meta http-equiv="refresh" content="0;url=https://landau1994.github.io/warn.html">
+<![endif]-->
+<meta charset="utf-8">
+<meta http-equiv="X-DNS-Prefetch-Control" content="on">
+<link rel="dns-prefetch" href="https://landau1994.github.io">
+<link rel="dns-prefetch" href="//www.google-analytics.com">
+<link rel="prefetch" href="https://landau1994.github.io">
+<link rel="prefetch" href="//www.google-analytics.com">
+
+
+<link rel="prerender" href="https://landau1994.github.io">
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
+<meta http-equiv="mobile-agent" content="format=html5; url=https://landau1994.github.io">
+<meta name="author" content="Longteng Wang">
+
+<link rel="stylesheet" href="/css/JSimple.css">
+
+
+<link rel="shortcut icon" href="/images/favicon.png">
+
+
+<title>单核吞噬细胞的单细胞分类（二）：小鼠与人类动脉粥样硬化的对照 - Coding for Life Sciences</title>
+
+<meta name="keywords" content="scRNA-seq,Trem2 macrophage,mononuclear phagocytes,cross-species,atherosclerosis">
+
+<meta name="description" content="Cardiovascular Research 2023 论文导读：整合 12 套小鼠与 2 项人类 scRNA-seq 数据，给动脉粥样硬化血管的单核吞噬细胞重新命名，并检验小鼠与人类病变中的巨噬细胞/DC 状态是否保守。">
+
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      flowchart: {
+        useMaxWidth: false
+      }
+    });
+  </script>
+
+    
+
+    
+
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
+<body>
+<div id="nav">
+    <nav class="nav-menu">
+        <a class="site-name current" href="/" title="CLS">CLS</a>
+        <a class="site-index current" href="/"><i class="fa fa-home"></i><span>首页</span></a>
+        <a href="/archives" title="归档"><i class="fa fa-archives"></i><span>归档</span></a>
+        <a href="/tags" title="标签"><i class="fa fa-tags"></i><span>标签</span></a>
+        <!-- custom single page of menus -->
+        
+        
+        <a href="/help" title="帮助">
+            <i class="fa fa-question-circle"></i>
+            <span>帮助</span>
+        </a>
+        
+    </nav>
+</div>
+
+<div class="nav-user">
+    <a class="btn-search" href="#"><i class="fa fa-search"></i></a>
+    <a class="btn-read-mode" href="#"><i class="fa fa-sun-o"></i></a>
+    <a class="btn-sns-qr" href="javascript:"><i class="fa fa-telegram"></i></a>
+</div>
+
+<div id="wrapper" class="clearfix">
+    <div id="body">
+        <div class="main" id="main">
+            <div id="cover">
+    <div class="cover-img"></div>
+    <div class="cover-info">
+        
+        <h1 class="cover-siteName">Coding for Life Science</h1>
+        <h3 class="cover-siteTitle">Coding for Life Science</h3>
+        <p class="cover-siteDesc">关注从数据和模型中获取生物知识的博客</p>
+        <div class="cover-sns">
+            
+    &nbsp;&nbsp;<div class="btn btn-telegram">
+        <a href="" target="_blank" title="telegram" ref="friend">
+            <i class="fa fa-telegram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-instagram">
+        <a href="" target="_blank" title="instagram" ref="friend">
+            <i class="fa fa-instagram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-twitter">
+        <a href="https://twitter.com/Landau1994" target="_blank" title="twitter" ref="friend">
+            <i class="fa fa-twitter"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-github">
+        <a href="https://github.com/Landau1994" target="_blank" title="github" ref="friend">
+            <i class="fa fa-github"></i>
+        </a>
+    </div>
+
+
+        </div>
+    </div>
+</div>
+
+            <div class="page-title">
+    <ul>
+        <li><a href="/">最近</a></li>
+        
+            
+                <li class="">
+                    <a href="/categories/genomics" data-name="基因组学">基因组学</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/implementation" data-name="AI工程">AI工程</a>
+                </li>
+            
+                <li class="active">
+                    <a href="/categories/reference" data-name="文献阅读">文献阅读</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/math" data-name="数学学习">数学学习</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/others" data-name="其他">其他</a>
+                </li>
+            
+        
+        <li class="page-search">
+    <form id="search" class="search-form">
+        <input type="text"
+               readonly="readonly"
+               id="local-search-input-tip"
+               placeholder="读物检索~" />
+        <button type="button" disabled="disabled" class="search-form-submit"><i class="fa fa-search"></i></button>
+    </form>
+</li>
+
+    </ul>
+</div>
+<div class="main-inner">
+    <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+        <div class="post-header">
+            <div class="post-author clearfix">
+                <a class="avatar fleft" href="https://github.com/Landau1994"
+                   target="_blank">
+                    <img width="48" src="/images/faceicon.png" alt="avatar"/>
+                </a>
+                <p><span class="label">作者</span>
+                    <a href="https://github.com/Landau1994"
+                       target="_blank">夏目沉吟</a>
+                    <span title="最后编辑于&nbsp;2026-11-30">2026-11-30</span>
+                </p>
+                <p>An apprentice in bioinformatics</p>
+            </div>
+            <h2 class="post-title">单核吞噬细胞的单细胞分类（二）：小鼠与人类动脉粥样硬化的对照</h2>
+            <div class="post-meta">
+                本文共计3068个字 |
+                您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
+            </div>
+        </div>
+        <div class="post-content markdown-body">
+            <h2 id="为什么夹在中间读这一篇">为什么夹在中间读这一篇</h2>
+<p>前一篇（2017
+<em>Circulation</em>）讲的是胞葬作用的机制框架，讲”为什么死细胞清不掉”；这一篇换了个方向——<strong>在单细胞数据里，动脉粥样硬化的巨噬细胞到底有哪几群，它们叫什么名字，小鼠和人类对不对得上</strong>。</p>
+<blockquote>
+<p>Zernecke A, Erhard F, Weinberger T, Schulz C, Ley K, Saliba AE,
+Cochain C. <em>Integrated single-cell analysis-based classification of
+vascular mononuclear phagocytes in mouse and human atherosclerosis.</em>
+<strong>Cardiovascular Research</strong>. 2023;119:1676–1689.
+doi:10.1093/cvr/cvac161</p>
+</blockquote>
+<p>这是一篇”整合 +
+命名”的工作，方法本身比结论更值得看——尤其对做单细胞的人来说。</p>
+<h2 id="一问题同一群细胞叫法一团乱麻">一、问题：同一群细胞，叫法一团乱麻</h2>
+<p>动脉粥样硬化里的单核吞噬细胞（mononuclear
+phagocytes）包括单核细胞、巨噬细胞和树突状细胞（DC）。十年来 scRNA-seq
+积累了大量数据，但命名一直没统一：有人叫”炎症性巨噬细胞”，有人叫”泡沫细胞”或”Trem2^hi
+巨噬细胞”，DC 与巨噬细胞的边界也经常糊在一起。</p>
+<p>这篇论文的目标很具体：</p>
+<ol type="1">
+<li>用大规模整合把小鼠动脉中的单核吞噬细胞<strong>重新分类并命名</strong>；</li>
+<li>在人类病变中<strong>找回</strong>这些状态，看看哪些是保守的。</li>
+</ol>
+<h2 id="二方法两张网一层层收">二、方法：两张网，一层层收</h2>
+<ul>
+<li><strong>小鼠</strong>：整合 12 套 scRNA-seq
+数据集，都是健康或动脉粥样硬化小鼠主动脉里分出的免疫细胞。</li>
+<li><strong>人类</strong>：两项研究共 11 名患者——4 个冠状动脉样本、7
+份颈动脉内膜剥脱标本。</li>
+<li><strong>策略</strong>：先在小鼠数据内部建立分群与命名，再把人类细胞投影上去；同时做<strong>直接跨物种整合</strong>作为第二层证据。</li>
+</ul>
+<p>“先并列、再整合”这两层设计是全文的方法骨架：并列比较回答”人类有没有类似的状态”，直接整合回答”这些状态在联合嵌入里是否重叠”。</p>
+<h2 id="三主要发现">三、主要发现</h2>
+<p><strong>1. 三大巨噬细胞群内部还有亚群。</strong>
+作者把小鼠巨噬细胞放在此前描述的 Lyve1（主动脉驻留）、Il1b（炎症性）和
+Trem2^hi（泡沫样）三个群内部分析，识别出不同转录特征的亚群。其中
+Trem2^hi 里分出三个簇：此前报道的 MAC-AIR，以及本文新命名的
+<strong>Trem2^hi-Slamf9</strong> 与
+<strong>Trem2^hi-Gpnmb</strong>。</p>
+<p><strong>2. 驻留 vs 泡沫，有了可区分的特征。</strong>
+驻留/驻留样巨噬细胞用一组经典基因定义（<em>Timd4</em>、<em>Lyve1</em>、<em>Folr2</em>、<em>Sepp1</em>、<em>F13a1</em>、<em>Pf4</em>、<em>Cd163</em>），与
+Trem2^hi 泡沫巨噬细胞能分开。表达模式提示 MAC-AIR
+带的是”内膜生态位”特征（由浸润的单核细胞获得），而病变相关泡沫巨噬细胞在此之上又叠加了疾病特异的表达。</p>
+<p><strong>3. DC 也分了类。</strong> 检出 <em>Xcr1</em>^+ 的 1 型经典
+DC（cDC1）、<em>Cd209a</em>^+ 的 cDC2，以及具有 mreg-DC
+特征（<em>Ccr7</em>、<em>Fscn1</em>）的成熟 DC 群。</p>
+<p><strong>4. 人类有对应物。</strong> 人类巨噬细胞与 DC
+的表达模式与小鼠相似；最关键的证据是泡沫样/Trem2^hi
+特征的核心转录本——<strong>TREM2、SPP1、GPNMB、CD9</strong>——映射到人类病变中的一个特定巨噬细胞群。作者还在颈动脉内膜剥脱标本的斑块里检出了
+LYVE1^+ 巨噬细胞，支持”驻留样群体也存在于人类内膜病变”的判断。</p>
+<p><strong>5. 保守性有两层证据。</strong>
+人鼠数据并列比较与直接整合都提示：小鼠和人类的巨噬细胞、DC
+存在转录相似的状态。这正是本文题目里”cross-species”的分量所在——它给了小鼠模型一个可迁移性的凭据。</p>
+<h2 id="四和胞葬作用的连接">四、和胞葬作用的连接</h2>
+<p>讨论里有一句值得划出来：<strong>参与脂质稳态的转录枢纽（如 LXR
+通路）也会在胞葬应答中被激活</strong>，作者因此提出，具有高胞葬活性的巨噬细胞也可能获得泡沫样/Trem2^hi
+的表达特征。这把前一篇的主题（清除死细胞）与这一篇的主题（泡沫巨噬细胞的状态）接上了：<strong>“吃掉死细胞”和”处理脂质”在转录程序上有重叠</strong>。</p>
+<p>另一个有意思的横向对照：Trem2^hi 泡沫样巨噬细胞与神经退行性疾病的
+DAM、脂肪组织的 LAM、肝纤维化的 SAM
+共享一组富集脂质代谢通路的基因。也就是说，这可能是<strong>组织损伤与脂质负荷共同诱导的一种通用状态</strong>，动脉粥样硬化只是它的一个场景。</p>
+<h2 id="五局限作者自己列得很清楚">五、局限：作者自己列得很清楚</h2>
+<ul>
+<li>人类样本只有 11 例、两个血管床，单核吞噬细胞数从 2 到 1,058
+个不等——统计效能有限；</li>
+<li>组织酶消化会丢失部分细胞（泡沫细胞尤其难回收），还会诱导即刻早期基因；</li>
+<li>单核 RNA-seq（snRNA-seq）对 APOE、SPP1
+等关键基因检出较差，做人类样本时要小心；</li>
+<li>跨物种的”细粒度差异”仍是未解决的计算问题：并列与整合能证明”相似”，但难以严格比较”人类与小鼠的
+TREM2^+ 泡沫巨噬细胞到底差在哪”。</li>
+</ul>
+<p>作者提出的折中方案很务实：<strong>同时做单细胞与单核
+RNA-seq，再整合</strong>，目前看是构建健康与病变组织图谱的”金标准”。</p>
+<h2 id="六对做计算的人这篇能学什么">六、对做计算的人，这篇能学什么</h2>
+<ol type="1">
+<li><strong>命名是一等公民。</strong>
+同一群细胞在不同论文里有不同叫法，整合的第一步往往是重建一套可复用的
+marker 集合——这篇文章的价值一半在数据，一半在”给出了可复用的标签”。</li>
+<li><strong>两层验证</strong>：并列映射 +
+联合嵌入，比单做一次整合更稳。</li>
+<li><strong>绑定到空间</strong>：作者反复强调”这些群在病变里到底在哪个位置”仍待空间转录组回答——这也提示纯计算的分类需要空间或谱系示踪来收口。</li>
+<li><strong>警惕技术偏差</strong>：消化、测序方式（sc vs
+sn）、细胞回收率，都会改变”细胞组成”这类结论。</li>
+</ol>
+<p>下一篇导读回到胞葬作用——2024 年 <em>Nature Reviews Cardiology</em>
+的系统更新，把细胞死亡的形式与心梗、糖尿病这些场景补进框架。</p>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>Zernecke A, Erhard F, Weinberger T, Schulz C, Ley K, Saliba AE,
+Cochain C. Integrated single-cell analysis-based classification of
+vascular mononuclear phagocytes in mouse and human atherosclerosis.
+<em>Cardiovasc Res</em>. 2023;119:1676–1689.
+doi:10.1093/cvr/cvac161</li>
+<li>Kojima Y, Weissman IL, Leeper NJ. The Role of Efferocytosis in
+Atherosclerosis. <em>Circulation</em>. 2017;135:476–489.
+doi:10.1161/CIRCULATIONAHA.116.025684</li>
+</ul>
+<h2 id="本系列">本系列</h2>
+<ul>
+<li>（一）<a href="/2026/11/30/efferocytosis-2017/">从“吃我/别吃我”到坏死核心</a></li>
+<li>（二）<a href="/2026/11/30/mononuclear-phagocytes-2023/">单核吞噬细胞的单细胞分类</a>（本篇）</li>
+<li>（三）<a href="/2026/11/30/efferocytosis-2024/">2024
+年的系统更新</a></li>
+<li>（四）<a href="/2026/11/30/atherosclerosis-inflammation-2025/">从危险因素到抗炎治疗</a></li>
+</ul>
+
+            
+                
+
+            
+        </div>
+        <div class="post-tool">
+            <a class="btn-thumbs-up" href="javascript:void(0);" data-cid="52" title="95">
+                <i class="fa fa-thumbs-up" aria-hidden="true"></i> 打赏
+            </a>
+        </div>
+        
+        <div class="post-tags">标签：
+            
+            <a href="/tags/note/">note</a>
+            
+            <a href="/tags/immunology/">immunology</a>
+            
+            <a href="/tags/macrophage/">macrophage</a>
+            
+            <a href="/tags/atherosclerosis/">atherosclerosis</a>
+            
+            <a href="/tags/single-cell/">single-cell</a>
+            
+        </div>
+        
+    </article>
+    
+        <p style="text-align: center">本文代表个人观点，内容仅供参考。若有不恰当之处，望不吝赐教！</p>
+    
+    
+    
+
+</div>
+
+
+        </div><!-- end #main-->
+    </div><!-- end #body -->
+    <footer class="footer">
+    <div class="footer-inner" style="text-align: 'center'">
+        <p>
+            <a href="/about"  title="关于">关于</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <!-- 自定义链接 -->
+            <a href="/help" title="帮助" >帮助</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/links" title="友链">友链</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/sitemap.xml" title="地图">地图</a>
+        </p>
+        <p>
+            本站已建立&nbsp<a href="/timeline" id="siteBuildingTime"></a>&nbsp天，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="licence">采用知识共享署名-相同方式共享 4.0 国际许可协议创作</a><br/>
+            ©2017-<span id="cpYear"></span> 基于&nbsp<a href="http://hexo.io" target="_blank" rel="nofollow">Hexo</a>
+            ，主题采用&nbsp&nbsp<a href="https://github.com/tangkunyin/hexo-theme-jsimple" target="_blank" rel="bookmark">JSimple</a>
+            ，作者&nbsp<a href="https://landau1994.github.io" target="_blank" rel="friend">landau1994</a>
+            ，Hosted by <a href="https://pages.github.com/" target="_blank" rel="nofollow">GitHub Pages</a>
+            <br/>
+            <span id="busuanzi_container_site_pv" style="display: none;">
+                本站总访问量 <span id="busuanzi_value_site_pv"><i class="fa fa-spinner fa-spin"></i></span> 次
+            </span>
+            &nbsp; | &nbsp;
+            <span id="busuanzi_container_site_uv" style="display: none;">
+                本站访客数 <span id="busuanzi_value_site_uv"><i class="fa fa-spinner fa-spin"></i></span> 人
+            </span>
+        </p>
+    </div>
+</footer>
+
+<script src="/js/SimpleCore.js"></script>
+<script src="/js/busuanzi.simple.js"></script>
+
+
+</div>
+<!-- search pop -->
+<div class="popup search-popup local-search-popup">
+    <div class="local-search-header clearfix">
+        <span class="search-icon">
+            <i class="fa fa-search"></i>
+        </span>
+        <span class="popup-btn-close">
+            <i class="fa fa-times-circle"></i>
+        </span>
+        <div class="local-search-input-wrapper">
+            <input id="local-search-input"
+                   spellcheck="false"
+                   type="text"
+                   autocomplete="off"
+                   placeholder="请输入查询关键词"/>
+        </div>
+    </div>
+    <div id="local-search-result"></div>
+</div>
+<div class="fixed-btn">
+    <a class="btn-gotop" href="javascript:"> <i class="fa fa-angle-up"></i></a>
+</div>
+<script>
+    $(function () {
+        var jsi_config = {
+            buildingTime: '08/01/2018',
+            current: $('.post-tags').length > 0 ? 'post' : 'archive',
+            snsQRCode: '/images/sns-qrcode.png',
+            donateImg: '/images/donate-qr.png',
+            localSearch: { dbPath: '' },
+            readMode: 'day'
+        };
+        
+            jsi_config.localSearch = {
+                dbPath: '/search.json',
+                trigger: 'auto',
+                topN: '1',
+                unescape: 'false'
+            }
+        
+        SimpleCore.init(jsi_config);
+        
+    });
+</script>
+</body>
+</html>
