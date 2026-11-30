@@ -1,3 +1,29 @@
+<style>
+.tags-panel {
+    position: relative;
+    background: #fff url('/images/tags-bg.png') center / cover no-repeat;
+    padding: 10px 0;
+}
+.tags-panel::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+}
+.tags-panel > .post-content {
+    position: relative;
+    z-index: 1;
+}
+.tags-panel .tag-group {
+    margin: 0 0 14px;
+}
+.tags-panel .tag-group h4 {
+    margin: 18px 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+}
+</style>
 <div class="page-title">
     <ul>
         <li><a href="/" data-name="<%= __('home') %>" title="Back Home"><%= __('home') %></a></li>
@@ -11,13 +37,53 @@
             <h3 class="post-title"><%= __('tag_total_count', site.tags.length) %></h3>
         </div>
         <%- partial('_widget/ads/adSense') %>
-        <div class="post-content markdown-body" itemprop="articleBody">
-            <ul class="tag-list">
-                <% site.tags.sort('name').map(function(tag){  %>
-                <li><a href="<%- url_for(tag.path) %>"><%= tag.name %>(<%= tag.length %>)</a></li>
+        <%
+            var allTags = site.tags.toArray();
+            var tagMap = {};
+            allTags.forEach(function (tag) { tagMap[tag.name] = tag; });
+
+            function sortTags(list) {
+                return list.slice().sort(function (a, b) {
+                    return (b.length - a.length) || (a.name < b.name ? -1 : (a.name > b.name ? 1 : 0));
+                });
+            }
+
+            var groupsCfg = theme.tag_groups || {};
+            var usedNames = {};
+            var sections = [];
+            Object.keys(groupsCfg).forEach(function (title) {
+                var list = (groupsCfg[title] || []).map(function (name) { return tagMap[name]; }).filter(Boolean);
+                list = sortTags(list);
+                list.forEach(function (tag) { usedNames[tag.name] = true; });
+                if (list.length) sections.push({ title: title, tags: list });
+            });
+            var rest = sortTags(allTags.filter(function (tag) {
+                return !usedNames[tag.name] && tag.name !== 'note';
+            }));
+            if (rest.length) sections.push({ title: '其他', tags: rest });
+        %>
+        <div class="tags-panel">
+            <div class="post-content markdown-body" itemprop="articleBody">
+                <p>标签按使用次数排序，分为「领域与主题」「方法与技术」「主题与系列」三组，每项括号内是该标签下的文章数；<code>note</code> 是默认标签，单独列在最后。</p>
+                <% sections.forEach(function (section) { %>
+                <div class="tag-group">
+                    <h4><%= section.title %>（<%= section.tags.length %> 个标签）</h4>
+                    <ul class="tag-list">
+                        <% section.tags.forEach(function (tag) { %>
+                        <li><a href="<%- url_for(tag.path) %>"><%= tag.name %>(<%= tag.length %>)</a></li>
+                        <% }) %>
+                    </ul>
+                </div>
                 <% }) %>
-            </ul>
+                <% if (tagMap['note']) { %>
+                <div class="tag-group">
+                    <h4>默认标签</h4>
+                    <ul class="tag-list">
+                        <li><a href="<%- url_for(tagMap['note'].path) %>">note(<%= tagMap['note'].length %>)</a></li>
+                    </ul>
+                </div>
+                <% } %>
+            </div>
         </div>
-        <p style="width: 100%; text-align: center"><img src="/images/tags-bg.png" alt="tags-bg"></p>
     </article>
 </div>

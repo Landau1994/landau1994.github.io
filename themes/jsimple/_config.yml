@@ -120,3 +120,56 @@ server_url:
 
 ## Baidu ziyuan auto-commit. see https://ziyuan.baidu.com/
 baidu_auto_push: false
+
+# Tag page grouping. Keys are group titles, values are tag names.
+# `note` is rendered separately as the default tag.
+tag_groups:
+  领域与主题:
+    - biology
+    - cell biology
+    - immunology
+    - macrophage
+    - efferocytosis
+    - inflammation
+    - atherosclerosis
+    - vascular-biology
+    - cad
+    - genetics
+    - genomics
+    - number-theory
+    - algebra
+    - galois-theory
+    - l-functions
+    - riemann-hypothesis
+    - formalization
+    - art
+  方法与技术:
+    - scRNA-seq
+    - sc-seq
+    - single-cell
+    - ATAC-seq
+    - ChIP-seq
+    - HiC
+    - multi-omics
+    - caqtl
+    - perturb-seq
+    - ENCODE
+    - machine learning
+    - deep-learning
+    - llm
+    - ai-agent
+    - protein-structure
+    - casp17
+    - R
+    - Python
+    - Graph
+    - Network
+    - Probability
+    - stochastic Process
+  主题与系列:
+    - AI
+    - AIVC
+    - AI工具
+    - 学习路径
+    - 生物信息学
+    - 资源导航
