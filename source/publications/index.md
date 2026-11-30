@@ -14,6 +14,8 @@ description: 论文清单，按第一作者与合作论文分开，数据来自 
 photos:
 ---
 
+> English version: [Publications](/publications-en/)
+
 > 数据来自 [Google Scholar](https://scholar.google.com/citations?user=_sPu0NgAAAAJ&hl=en)，抓取于 2026-11-30；引用数会随时间变化。作者列表里加粗的 **L Wang** 是本人，“……” 表示 Scholar 省略的其余作者；共同一作 Scholar 不单独标注，以原文为准。
 
 ## 概览
