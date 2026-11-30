@@ -3,8 +3,9 @@
         <li class="<%= pagination == 2 ? 'active' : '' %>">
             <a href="/" data-name="<%= __('recent_posts')  %>"><%= __('recent_posts')  %></a>
         </li>
+        <% var currentCategory = page.category || (page.categories && page.categories.length ? page.categories.first().name : ''); %>
         <% for (let menuKey in theme.menu){ %>
-        <li class="<%= (page.category == menuKey) ? 'active' : '' %>">
+        <li class="<%= (currentCategory == theme.menu[menuKey]) ? 'active' : '' %>">
             <a href="/categories/<%= theme.menu[menuKey] %>" data-name="<%= menuKey %>"><%= menuKey %></a>
         </li>
         <% } %>

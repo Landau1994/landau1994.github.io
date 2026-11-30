@@ -39,7 +39,7 @@ site_building_time: 08/01/2018
 ## BTW,'category_map' and 'tag_map' field in site '_config.yml' file must one to one correspondence with menus below.
 menu:
    基因组学: genomics
-   编程实践: implementation
+   AI工程: implementation
    文献阅读: reference
    数学学习: math
    其他: others

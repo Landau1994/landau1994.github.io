@@ -56,7 +56,7 @@ index_generator:
 default_category: genomics
 category_map:
    基因组学: genomics
-   编程实践: implementation
+   AI工程: implementation
    文献阅读: reference
    数学学习: math
    其他: others
