@@ -1,0 +1,549 @@
+<!DOCTYPE HTML>
+<html class="no-js" lang="zh-CN">
+<head>
+    <!--[if lte IE 9]>
+<meta http-equiv="refresh" content="0;url=https://landau1994.github.io/warn.html">
+<![endif]-->
+<meta charset="utf-8">
+<meta http-equiv="X-DNS-Prefetch-Control" content="on">
+<link rel="dns-prefetch" href="https://landau1994.github.io">
+<link rel="dns-prefetch" href="//www.google-analytics.com">
+<link rel="prefetch" href="https://landau1994.github.io">
+<link rel="prefetch" href="//www.google-analytics.com">
+
+
+<link rel="prerender" href="https://landau1994.github.io">
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
+<meta http-equiv="mobile-agent" content="format=html5; url=https://landau1994.github.io">
+<meta name="author" content="Longteng Wang">
+
+<link rel="stylesheet" href="/css/JSimple.css">
+
+
+<link rel="shortcut icon" href="/images/favicon.png">
+
+
+<title>casp17 结构预测揭榜：多模型集成登顶、传统对接仍具优势、ai agent 助力 rna 预测（转载） - Coding for Life Sciences</title>
+
+<meta name="keywords" content="CASP17,AlphaFold,结构预测,免疫复合物,RNA 结构,多构象">
+
+<meta name="description" content="转载 LeapFun 对 CASP17 数值评估结果的解读：六条赛道的领先方案、多模型集成与模型选择、Agent 与专业模型协同，以及尚未突破的小分子与困难免疫复合物问题。">
+
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      flowchart: {
+        useMaxWidth: false
+      }
+    });
+  </script>
+
+    
+
+    
+
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
+<body>
+<div id="nav">
+    <nav class="nav-menu">
+        <a class="site-name current" href="/" title="CLS">CLS</a>
+        <a class="site-index current" href="/"><i class="fa fa-home"></i><span>首页</span></a>
+        <a href="/archives" title="归档"><i class="fa fa-archives"></i><span>归档</span></a>
+        <a href="/tags" title="标签"><i class="fa fa-tags"></i><span>标签</span></a>
+        <!-- custom single page of menus -->
+        
+        
+        <a href="/help" title="帮助">
+            <i class="fa fa-question-circle"></i>
+            <span>帮助</span>
+        </a>
+        
+    </nav>
+</div>
+
+<div class="nav-user">
+    <a class="btn-search" href="#"><i class="fa fa-search"></i></a>
+    <a class="btn-read-mode" href="#"><i class="fa fa-sun-o"></i></a>
+    <a class="btn-sns-qr" href="javascript:"><i class="fa fa-telegram"></i></a>
+</div>
+
+<div id="wrapper" class="clearfix">
+    <div id="body">
+        <div class="main" id="main">
+            <div id="cover">
+    <div class="cover-img"></div>
+    <div class="cover-info">
+        
+        <h1 class="cover-siteName">Coding for Life Science</h1>
+        <h3 class="cover-siteTitle">Coding for Life Science</h3>
+        <p class="cover-siteDesc">关注从数据和模型中获取生物知识的博客</p>
+        <div class="cover-sns">
+            
+    &nbsp;&nbsp;<div class="btn btn-telegram">
+        <a href="" target="_blank" title="telegram" ref="friend">
+            <i class="fa fa-telegram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-instagram">
+        <a href="" target="_blank" title="instagram" ref="friend">
+            <i class="fa fa-instagram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-twitter">
+        <a href="https://twitter.com/Landau1994" target="_blank" title="twitter" ref="friend">
+            <i class="fa fa-twitter"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-github">
+        <a href="https://github.com/Landau1994" target="_blank" title="github" ref="friend">
+            <i class="fa fa-github"></i>
+        </a>
+    </div>
+
+
+        </div>
+    </div>
+</div>
+
+            <div class="page-title">
+    <ul>
+        <li><a href="/">最近</a></li>
+        
+            
+                <li class="">
+                    <a href="/categories/genomics" data-name="基因组学">基因组学</a>
+                </li>
+            
+                <li class="active">
+                    <a href="/categories/implementation" data-name="AI工程">AI工程</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/reference" data-name="文献阅读">文献阅读</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/math" data-name="数学学习">数学学习</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/others" data-name="其他">其他</a>
+                </li>
+            
+        
+        <li class="page-search">
+    <form id="search" class="search-form">
+        <input type="text"
+               readonly="readonly"
+               id="local-search-input-tip"
+               placeholder="读物检索~" />
+        <button type="button" disabled="disabled" class="search-form-submit"><i class="fa fa-search"></i></button>
+    </form>
+</li>
+
+    </ul>
+</div>
+<div class="main-inner">
+    <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+        <div class="post-header">
+            <div class="post-author clearfix">
+                <a class="avatar fleft" href="https://github.com/Landau1994"
+                   target="_blank">
+                    <img width="48" src="/images/faceicon.png" alt="avatar"/>
+                </a>
+                <p><span class="label">作者</span>
+                    <a href="https://github.com/Landau1994"
+                       target="_blank">夏目沉吟</a>
+                    <span title="最后编辑于&nbsp;2026-11-30">2026-11-30</span>
+                </p>
+                <p>An apprentice in bioinformatics</p>
+            </div>
+            <h2 class="post-title">CASP17 结构预测揭榜：多模型集成登顶、传统对接仍具优势、AI Agent 助力 RNA 预测（转载）</h2>
+            <div class="post-meta">
+                本文共计2751个字 |
+                您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
+            </div>
+        </div>
+        <div class="post-content markdown-body">
+            <blockquote>
+<p><strong>转载</strong> ｜ 原文：<a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/FYm41KzjruUi3torcB6nWg">CASP17结构预测揭榜：多模型集成登顶、传统对接仍具优势、AI
+Agent助力RNA预测、多构象成为新战场，小分子预测仍是难题</a> ｜
+公众号：LeapFun ｜ 作者：米玉涛 ｜
+文字与图片版权归原作者所有，如涉版权请联系删除。</p>
+</blockquote>
+<blockquote>
+<p><strong>为什么转这篇</strong> CASP17 的结果里有两条与「AI
+工程」直接相关的线索：一是<strong>多模型集成与模型选择</strong>（EnsembleFold
+集成七个引擎、按难度分流、候选结构排序），二是 <strong>Agent
+与专业模型协同</strong>（Nucleo 把大模型 Agent 引入 RNA
+结构预测）。这比”又刷新了 SOTA”更接近工程实践里真正会遇到的决策。</p>
+</blockquote>
+<p>2026年11月29日，全球权威结构预测竞赛 CASP17 公布数值评估结果，244
+个参赛组参与角逐。</p>
+<p>CASP 官方指出，在经历 CASP14 蛋白质单体预测和 CASP15
+复合物预测的显著进展后，CASP16 的结果显示，AI
+结构预测性能可能已进入平台期。</p>
+<p>本届 CASP17
+聚焦六大尚未充分突破的技术挑战。目前公布的结果中，传统分子对接与 AI
+融合、多模型集成、AI Agent
+辅助建模等技术路线表现突出，但小分子结合构象、困难免疫复合物等问题仍面临挑战。</p>
+<p><img src="/figure/posts/casp17-2026/fig02.webp"></p>
+<h2 id="免疫复合物传统分子对接与-alphafold-融合取得领先">01.
+免疫复合物：传统分子对接与 AlphaFold 融合取得领先</h2>
+<p>抗体–抗原、纳米抗体–抗原及 TCR 复合物预测，是 CASP
+官方明确指出的深度学习薄弱领域，本届比赛将其单独设立为评估类别。</p>
+<p>在 41
+个免疫复合物靶点的评估中，来自波士顿大学和得克萨斯大学奥斯汀分校的
+kozakovvajda 团队排名第一。</p>
+<p><img src="/figure/posts/casp17-2026/fig03.webp"></p>
+<p>该团队将 AlphaFold 类模型与 ClusPro
+传统分子对接技术结合，并针对抗体、纳米抗体采用专门的对接模式。</p>
+<p>在以 AlphaFold3 为基准划分的 23 个困难免疫复合物靶点中，Minkyung Baek
+团队的 CSSB-Human 排名第一。</p>
+<p>传统分子对接并未失去竞争力，与深度学习融合仍是一条值得关注的技术路线。</p>
+<h2 id="小分子结合构象109-个靶点揭示预测精度瓶颈">02.
+小分子结合构象：109 个靶点揭示预测精度瓶颈</h2>
+<p>小分子与蛋白质复合物预测，特别是在缺乏同源结构或相似配体信息的情况下，仍难以稳定达到实验结构精度。</p>
+<p>CASP17 对 109 个 Pharma 配体靶点的评估结果显示：</p>
+<p><img src="/figure/posts/casp17-2026/fig04.webp"></p>
+<p>值得关注的是，SNU-CHEM 团队根据 apo/holo
+结构、结合位点信息和配体相似性，选择不同建模策略，并结合 AF3
+采样、聚类及局部扩散重采样。</p>
+<p>识别正确的结合口袋，不等于预测出准确的结合构象。小分子共折叠模型仍需要严格的场景化验证。</p>
+<h2 id="rna-结构预测ai-agent-与专业模型结合取得领先">03. RNA
+结构预测：AI Agent 与专业模型结合取得领先</h2>
+<p>CASP16 及后续 Kaggle 挑战赛显示，在缺乏同源结构信息时，深度学习与传统
+RNA 结构预测方法均存在明显局限。</p>
+<p>本届 CASP17 中，DASLAB 在 52 个 RNA
+靶点的服务器榜单中占据前两名，与第三名拉开明显差距。</p>
+<p><img src="/figure/posts/casp17-2026/fig05.webp"></p>
+<p>DASLAB 提交的方法摘要《Agentic RNA Structure Prediction with
+Nucleo》，介绍了将大语言模型 Agent 引入 RNA 结构预测的技术路线。</p>
+<p><img src="/figure/posts/casp17-2026/fig06.webp"></p>
+<p>不过，在 5 个困难 RNA 靶点的单独评估中，camel2000 排名第一，DASLAB
+排名第二。</p>
+<p>科学知识提取、结构约束构建与专业模型协同，成为 AI Agent
+在结构生物学中的一种具体应用方式。</p>
+<h2 id="多构象预测从静态结构走向实验约束下的构象集合">04.
+多构象预测：从静态结构走向实验约束下的构象集合</h2>
+<p>CASP17 将构象集合（Conformational
+Ensembles）列为重点扩展方向，设置了两类评估任务：多个离散构象预测，以及基于低分辨率实验数据的构象集合评估。</p>
+<p><img src="/figure/posts/casp17-2026/fig07.webp"></p>
+<p>这一评估方向与变构药物设计、蛋白质柔性及构象选择密切相关。预测目标不再局限于单一结构的准确性，还包括构象集合能否解释实验观测结果。</p>
+<p>目前该赛道尚未公布总排行榜，专项评估报告将在 12 月 4
+日的会议上发布。</p>
+<h2 id="困难蛋白质结构南开大学集成七大模型登顶单体榜">05.
+困难蛋白质结构：南开大学集成七大模型登顶单体榜</h2>
+<p>膜蛋白、弱进化信息蛋白，以及超过 1000
+个氨基酸的大型蛋白质与复杂组装体系，是 CASP17
+重点关注的困难结构预测问题。</p>
+<p>在 39 个蛋白质结构域的默认 GDT-TS
+总分榜中，南开大学魏征团队占据前五名。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">排名</th>
+<th style="text-align: left;">团队</th>
+<th style="text-align: left;">SUM Z-score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Zheng-ICFold</td>
+<td style="text-align: left;">23.292</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Zheng-ICFold-exp</td>
+<td style="text-align: left;">22.137</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">WServer</td>
+<td style="text-align: left;">21.659</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Zheng</td>
+<td style="text-align: left;">20.783</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Zheng-Prot</td>
+<td style="text-align: left;">19.472</td>
+</tr>
+</tbody>
+</table>
+<p>该团队采用扩展版 EnsembleFold 框架，通过 DeepMSA2
+扩展进化信息，集成七种结构预测引擎。</p>
+<p><img src="/figure/posts/casp17-2026/fig08.webp"></p>
+<p>不过，39 个结构域中有 29 个 easy、8 个 medium 和 2 个
+hard，不同难度子集的领先团队并不相同。</p>
+<p>多模型集成、候选结构采样和模型选择，是本届领先团队采用的重要技术路线，但总榜领先并不意味着困难结构预测已全面突破。</p>
+<h2 id="模型精度评估从生成结构到筛选正确结构">06.
+模型精度评估：从生成结构到筛选正确结构</h2>
+<p>CASP17
+将第三方模型精度估计（EMA）的重点转向蛋白质复合物及其结合界面，并新增核酸与蛋白质–配体复合物的精度自评估。</p>
+<p>在 58 个蛋白质复合物靶点的评估中，WServer 和 Zheng-Server
+占据前两名。</p>
+<p><img src="/figure/posts/casp17-2026/fig09.webp"></p>
+<p>在 MassiveFold 提供的 59
+个复合物靶点的精度评估中，两支团队同样位居前两名。评估指标包括
+Oligo-GDTTS、TM-score、QS-best 和 DockQ。</p>
+<p>整体折叠正确并不意味着结合界面正确。独立模型质量评估和候选结构排序，是结构预测平台的重要组成部分。</p>
+<h2 id="总结casp17-值得关注的四条技术路线">总结：CASP17
+值得关注的四条技术路线</h2>
+<p><img src="/figure/posts/casp17-2026/fig10.webp"></p>
+<p>2026 年 12 月 1 日至 5 日，CASP17
+正式评估会议将在罗马举行，独立评估专家将进一步公布各赛道的技术进展与能力边界。</p>
+<p>本文依据截至 2026 年 11 月 30
+日的官方数值评估结果及参赛团队方法摘要整理，尚不代表最终评估结论。</p>
+<h2 id="官方参考资料">官方参考资料</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://predictioncenter.org/casp17/index.cgi">CASP17
+官方网站</a></li>
+<li><a target="_blank" rel="noopener" href="https://predictioncenter.org/casp17/numbers.cgi">CASP17
+官方赛事统计</a></li>
+<li><a target="_blank" rel="noopener" href="https://predictioncenter.org/casp17/abstracts/casp17_abstracts_book.pdf">435
+页官方参赛方法摘要合集</a></li>
+<li><a target="_blank" rel="noopener" href="https://predictioncenter.org/casp17/doc/CASP17_Meeting_Program.pdf">CASP17
+官方会议日程</a></li>
+</ul>
+
+            
+                
+
+            
+        </div>
+        <div class="post-tool">
+            <a class="btn-thumbs-up" href="javascript:void(0);" data-cid="52" title="95">
+                <i class="fa fa-thumbs-up" aria-hidden="true"></i> 打赏
+            </a>
+        </div>
+        
+        <div class="post-tags">标签：
+            
+            <a href="/tags/note/">note</a>
+            
+            <a href="/tags/AI/">AI</a>
+            
+            <a href="/tags/protein-structure/">protein-structure</a>
+            
+            <a href="/tags/casp17/">casp17</a>
+            
+            <a href="/tags/ai-agent/">ai-agent</a>
+            
+        </div>
+        
+    </article>
+    
+        <p style="text-align: center">本文代表个人观点，内容仅供参考。若有不恰当之处，望不吝赐教！</p>
+    
+    
+    
+
+</div>
+
+
+        </div><!-- end #main-->
+    </div><!-- end #body -->
+    <footer class="footer">
+    <div class="footer-inner" style="text-align: 'center'">
+        <p>
+            <a href="/about"  title="关于">关于</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <!-- 自定义链接 -->
+            <a href="/help" title="帮助" >帮助</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/links" title="友链">友链</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/sitemap.xml" title="地图">地图</a>
+        </p>
+        <p>
+            本站已建立&nbsp<a href="/timeline" id="siteBuildingTime"></a>&nbsp天，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="licence">采用知识共享署名-相同方式共享 4.0 国际许可协议创作</a><br/>
+            ©2017-<span id="cpYear"></span> 基于&nbsp<a href="http://hexo.io" target="_blank" rel="nofollow">Hexo</a>
+            ，主题采用&nbsp&nbsp<a href="https://github.com/tangkunyin/hexo-theme-jsimple" target="_blank" rel="bookmark">JSimple</a>
+            ，作者&nbsp<a href="https://landau1994.github.io" target="_blank" rel="friend">landau1994</a>
+            ，Hosted by <a href="https://pages.github.com/" target="_blank" rel="nofollow">GitHub Pages</a>
+            <br/>
+            <span id="busuanzi_container_site_pv" style="display: none;">
+                本站总访问量 <span id="busuanzi_value_site_pv"><i class="fa fa-spinner fa-spin"></i></span> 次
+            </span>
+            &nbsp; | &nbsp;
+            <span id="busuanzi_container_site_uv" style="display: none;">
+                本站访客数 <span id="busuanzi_value_site_uv"><i class="fa fa-spinner fa-spin"></i></span> 人
+            </span>
+        </p>
+    </div>
+</footer>
+
+<script src="/js/SimpleCore.js"></script>
+<script src="/js/busuanzi.simple.js"></script>
+
+
+</div>
+<!-- search pop -->
+<div class="popup search-popup local-search-popup">
+    <div class="local-search-header clearfix">
+        <span class="search-icon">
+            <i class="fa fa-search"></i>
+        </span>
+        <span class="popup-btn-close">
+            <i class="fa fa-times-circle"></i>
+        </span>
+        <div class="local-search-input-wrapper">
+            <input id="local-search-input"
+                   spellcheck="false"
+                   type="text"
+                   autocomplete="off"
+                   placeholder="请输入查询关键词"/>
+        </div>
+    </div>
+    <div id="local-search-result"></div>
+</div>
+<div class="fixed-btn">
+    <a class="btn-gotop" href="javascript:"> <i class="fa fa-angle-up"></i></a>
+</div>
+<script>
+    $(function () {
+        var jsi_config = {
+            buildingTime: '08/01/2018',
+            current: $('.post-tags').length > 0 ? 'post' : 'archive',
+            snsQRCode: '/images/sns-qrcode.png',
+            donateImg: '/images/donate-qr.png',
+            localSearch: { dbPath: '' },
+            readMode: 'day'
+        };
+        
+            jsi_config.localSearch = {
+                dbPath: '/search.json',
+                trigger: 'auto',
+                topN: '1',
+                unescape: 'false'
+            }
+        
+        SimpleCore.init(jsi_config);
+        
+    });
+</script>
+</body>
+</html>
