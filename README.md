@@ -1,5 +1,7 @@
 # Coding for Life Sciences
 
+> 中文 | [English](README.en.md)
+
 ## 建站信息
 
 - **初建时间**: 2018年8月
