@@ -67,7 +67,9 @@ photos:
 ## 4. Critical Analysis
 
 > **Limitations & Critiques**
+>
 > *Where can I improve upon this?*
+>
 > - High precision recall for fine-mapped eQTLs remains relatively low.
 > - Potential underestimation of variant effects outside accessible chromatin.
 > - Relies on steady-state observational data; limited ability to model dynamic transitions or responses to acute perturbations (e.g., drug treatment).

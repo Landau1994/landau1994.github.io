@@ -19,7 +19,8 @@ photos:
 
 # Flow matching for generative modelling in bioinformatics and computational biology
 
-> [!abstract] TL;DR (Executive Summary)
+> **TL;DR (Executive Summary)**
+>
 > **One-sentence summary**: 本文综述了流匹配（Flow Matching, FM）作为一种新兴的生成式人工智能范式，如何通过高效学习高维生物数据分布间的映射，推动分子建模、单细胞/多细胞分析及虚拟细胞（AI-based virtual cell）的发展。
 
 ## 1. Context & Rationale
@@ -58,21 +59,18 @@ photos:
 | **Fig 2** | **发展时间线**: 描绘了从 2015 年正则化流起步，到 2022 年 FM 模型提出，再到 2024-2025 年在生物信息领域爆发式增长的过程。 |
 | **Fig 3** | **应用分类法**: 将 FM 应用分为分子建模（基础）、单/多细胞建模（中间）和虚拟细胞建模（最高层）三个层次。 |
 
-## 4. Critical Analysis (For Grants/Projects)
+## 4. Critical Analysis
 
-> [!success] Innovation 
+> **Innovation**
+>
 > 1. **Conceptual**: 将复杂的生物过程建模为高维概率分布间的最优传输路径，提供了统一的数学框架。
 > 2. **Technical**: 实现了“无模拟”训练，显著降低了计算成本；通过引入离散流匹配解决了生物序列（DNA/RNA/蛋白质）的生成难题。
 
-> [!failure] Limitations & Critiques
+> **Limitations & Critiques**
+>
 > - **模式崩溃（Mode Collapse）**: 在特定路径选择下（如修正流），FM 仍可能面临稳定性挑战。
 > - **数据稀疏性**: 对于极高维且稀疏的生物数据集，FM 的收敛性及表达能力仍需进一步理论验证。
 > - **端点不稳定性**: 向量场在时间端点附近可能存在梯度方差不稳定的问题。
-
-> [!tip] Relevance to My Research
-> :
-> - *Method to adapt*: 借鉴 CellFlow 的向量场学习方法，用于单细胞蛋白质组学轨迹推断。
-> - *Idea to steal*: 利用最优传输路径（Optimal-transport paths）来减少生物样本模拟过程中的采样步数，提升实时分析效率。
 
 ## 5. Manuscript Snippets
 - "Flow matching is a powerful and principled, data-driven framework for efficiently learning a mapping between arbitrary pairs of high-dimensional data distributions..." (描述 FM 的核心优势)
@@ -80,7 +78,7 @@ photos:
 
 ## 6. References
 - **Related Papers**:
-    - [[Lipman et al., 2023]] (Flow matching for generative modeling)
-    - [[Tong et al., 2024]] (Improving and generalizing flow-based generative models with minibatch optimal transport)
+    - Lipman et al., 2023 (Flow matching for generative modeling)
+    - Tong et al., 2024 (Improving and generalizing flow-based generative models with minibatch optimal transport)
 - **Cited By**:
     - (该综述发表较新，预计将成为 2026 年后生成式生物 AI 的重要引文)

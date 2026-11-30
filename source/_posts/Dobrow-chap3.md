@@ -294,7 +294,6 @@ $$
 $$
 
 ---
-edit: 2020-05-05
 
 ### 3.4 Irreducible Markov Chains
 
@@ -351,7 +350,6 @@ Ex 3.20 算例;
 Ex 3.21 PageRank; (damping factor,p=0.85)
 
 ---
-edit: 2020-05-06
 
 ### 3.7 Time reversibility
 
@@ -424,6 +422,7 @@ Ex 3.31
 
 > **Absorbing Markov Chains**
 > For an absorbing Markov chain with all states either transient or absorbing. Let $F=(I-Q)^{-1}$
+>
 > 1. (Absorption probability) The probability that from transient state $i$ the chain is absorbed in state $j$ is $(FR)_{ij}$
 > 2. (Absorption time) The expected number of steps from transient state $i$ until the chain is absorbed in some absorbing state is $(F1)_i$  
 
