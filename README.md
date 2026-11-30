@@ -41,6 +41,12 @@ npm-upgrade
 ### 常见问题 (Troubleshooting)
 - **RMarkdown 支持 (2020-04-10)**: 使用 blogdown 时，code trunk 的图片和缓存路径可能需要手动调整（推测为原主题 Bug）。
 - **`spawnSync pandoc ETIMEDOUT` 错误 (2026-02-25)**: 由于 `hexo-renderer-pandoc` 默认超时时间较短（5000ms），在渲染包含大量复杂 LaTeX 公式的 Markdown 文件时易触发超时中断。解决方案：在根目录 `_config.yml` 中显式配置 `pandoc: \n  timeout: 60000` 将超时时间延长至 60 秒。
+- **行首带空格的标题不渲染 (2026-11-30)**: Pandoc 不把 ` ## 标题`（行首有空格）识别为 ATX 标题，会当作段落文本原样输出；标题需顶格写，且与前文之间留空行。
+
+### 中英双语页面约定
+- 英文页在 front matter 写 `lang: en`，并用 `alt: <中文路径>` 指向中文版；中文页用 `alt: <英文路径>` 指向英文版。
+- 目前英文页为 `/home-en/`、`/about-en/`、`/publications-en/`；文章正文仍只有中文，文章页切换按钮回落到 `/home-en/`。
+- 界面文案走 `themes/jsimple/languages/en.yml`；分类英文名在主题配置 `menu_en` 中维护。
 
 ---
 
@@ -65,6 +71,12 @@ git push origin source
 
 ## 更新日志
 
+- **2026-11-30**: 站点结构与内容的一次集中更新。
+  - 主题与页面：修复置顶（`top` 在首页优先、分类/标签页不受影响）与分类 tab 的高亮；分类「编程实践」更名为「AI工程」；标签页按「领域与主题 / 方法与技术 / 主题与系列」分组、按使用次数排序，`tags-bg.png` 改为淡背景；`/timeline/` 由占位页改为按阶段的时间线；新增「论文发表」页（`/publications/`，按一作 / 共同一作 / 合作分列，数据来自 Google Scholar）。
+  - 中英切换：新增英文页 `/home-en/`、`/about-en/`、`/publications-en/`（`lang: en` + `alt` 互指，见上节约定），全站左侧导航/页脚提供切换入口，成对页面加 `hreflang`；修复 `<title>` 被整体小写的问题。
+  - 内容：发布 ζ 与 L 函数一览、CAD scV2E2G、ChatGPT 四年回顾（转载）、CASP17 结果解读（转载）、巨噬细胞与免疫五篇综述导读、三篇 Cell 2026 笔记（scBaseCount、Tahoe-100M、虚拟细胞世界模型）；扩充 Artin《Algebra》书评。
+  - 修复：清理旧文的引用块塌缩与 `[!` callout 残留（AlphaGenome-2、nmi_2026_flowmatching、cursor与cline）；删除 Dobrow-chap3 中导致表格吞文的私有元数据；修复《几个重要假设检验的推导》开头标题未渲染、F 分布标题缩进问题，并补更新时间。
+  - 「待完成系列博文清单」更名为「博客写作与完成计划」并置顶，补齐「已上线（索引）」链接、AIVC 分组与“其他→归档”入口；新增每周六 20:00 的写作提醒任务。
 - **2026-04-26**: 移除冗余的 `mermaid` 依赖，修复 `npm audit` 报出的安全漏洞（含 `dompurify` 漏洞）。
 - **2026-04-01**: 统一 `@xmldom/xmldom` 版本至 `0.9.9` 以解决潜在的版本冲突并修复漏洞。
 - **2026-03-18**: 移除冗余开发依赖 `grunt`。发布新文章《多智能体对话》。
