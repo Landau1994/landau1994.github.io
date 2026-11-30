@@ -49,6 +49,9 @@ left_nav_menus:
 - uri: help
   title: 帮助
   faName: fa-question-circle
+- uri: publications
+  title: 论文
+  faName: fa-file-text-o
 
 
 # cover info config
