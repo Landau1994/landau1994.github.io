@@ -1,0 +1,504 @@
+<!DOCTYPE HTML>
+<html class="no-js" lang="zh-CN">
+<head>
+    <!--[if lte IE 9]>
+<meta http-equiv="refresh" content="0;url=https://landau1994.github.io/warn.html">
+<![endif]-->
+<meta charset="utf-8">
+<meta http-equiv="X-DNS-Prefetch-Control" content="on">
+<link rel="dns-prefetch" href="https://landau1994.github.io">
+<link rel="dns-prefetch" href="//www.google-analytics.com">
+<link rel="prefetch" href="https://landau1994.github.io">
+<link rel="prefetch" href="//www.google-analytics.com">
+
+
+<link rel="prerender" href="https://landau1994.github.io">
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
+<meta http-equiv="mobile-agent" content="format=html5; url=https://landau1994.github.io">
+<meta name="author" content="Longteng Wang">
+
+<link rel="stylesheet" href="/css/JSimple.css">
+
+
+<link rel="shortcut icon" href="/images/favicon.png">
+
+
+<title>scbasecount：一个由 ai agent 整理、标准化、自动更新的单细胞数据仓库（cell, 2026） - Coding for Life Sciences</title>
+
+<meta name="keywords" content="scBaseCount,SRAgent,scRecounter,scRNA-seq,AI agent,foundation model">
+
+<meta name="description" content="Cell 2026 论文笔记：用 AI agent（SRAgent）自动挖掘 SRA 元数据、用统一流程（scRecounter）重处理，构建 5.02 亿细胞、27 物种、75 组织的单细胞数据仓库，并证明统一处理能让下游细胞状态模型训练得更好。">
+
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      flowchart: {
+        useMaxWidth: false
+      }
+    });
+  </script>
+
+    
+
+    
+
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
+<body>
+<div id="nav">
+    <nav class="nav-menu">
+        <a class="site-name current" href="/" title="CLS">CLS</a>
+        <a class="site-index current" href="/"><i class="fa fa-home"></i><span>首页</span></a>
+        <a href="/archives" title="归档"><i class="fa fa-archives"></i><span>归档</span></a>
+        <a href="/tags" title="标签"><i class="fa fa-tags"></i><span>标签</span></a>
+        <!-- custom single page of menus -->
+        
+        
+        <a href="/help" title="帮助">
+            <i class="fa fa-question-circle"></i>
+            <span>帮助</span>
+        </a>
+        
+    </nav>
+</div>
+
+<div class="nav-user">
+    <a class="btn-search" href="#"><i class="fa fa-search"></i></a>
+    <a class="btn-read-mode" href="#"><i class="fa fa-sun-o"></i></a>
+    <a class="btn-sns-qr" href="javascript:"><i class="fa fa-telegram"></i></a>
+</div>
+
+<div id="wrapper" class="clearfix">
+    <div id="body">
+        <div class="main" id="main">
+            <div id="cover">
+    <div class="cover-img"></div>
+    <div class="cover-info">
+        
+        <h1 class="cover-siteName">Coding for Life Science</h1>
+        <h3 class="cover-siteTitle">Coding for Life Science</h3>
+        <p class="cover-siteDesc">关注从数据和模型中获取生物知识的博客</p>
+        <div class="cover-sns">
+            
+    &nbsp;&nbsp;<div class="btn btn-telegram">
+        <a href="" target="_blank" title="telegram" ref="friend">
+            <i class="fa fa-telegram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-instagram">
+        <a href="" target="_blank" title="instagram" ref="friend">
+            <i class="fa fa-instagram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-twitter">
+        <a href="https://twitter.com/Landau1994" target="_blank" title="twitter" ref="friend">
+            <i class="fa fa-twitter"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-github">
+        <a href="https://github.com/Landau1994" target="_blank" title="github" ref="friend">
+            <i class="fa fa-github"></i>
+        </a>
+    </div>
+
+
+        </div>
+    </div>
+</div>
+
+            <div class="page-title">
+    <ul>
+        <li><a href="/">最近</a></li>
+        
+            
+                <li class="active">
+                    <a href="/categories/genomics" data-name="基因组学">基因组学</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/implementation" data-name="AI工程">AI工程</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/reference" data-name="文献阅读">文献阅读</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/math" data-name="数学学习">数学学习</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/others" data-name="其他">其他</a>
+                </li>
+            
+        
+        <li class="page-search">
+    <form id="search" class="search-form">
+        <input type="text"
+               readonly="readonly"
+               id="local-search-input-tip"
+               placeholder="读物检索~" />
+        <button type="button" disabled="disabled" class="search-form-submit"><i class="fa fa-search"></i></button>
+    </form>
+</li>
+
+    </ul>
+</div>
+<div class="main-inner">
+    <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+        <div class="post-header">
+            <div class="post-author clearfix">
+                <a class="avatar fleft" href="https://github.com/Landau1994"
+                   target="_blank">
+                    <img width="48" src="/images/faceicon.png" alt="avatar"/>
+                </a>
+                <p><span class="label">作者</span>
+                    <a href="https://github.com/Landau1994"
+                       target="_blank">夏目沉吟</a>
+                    <span title="最后编辑于&nbsp;2026-11-30">2026-11-30</span>
+                </p>
+                <p>An apprentice in bioinformatics</p>
+            </div>
+            <h2 class="post-title">scBaseCount：一个由 AI Agent 整理、标准化、自动更新的单细胞数据仓库（Cell, 2026）</h2>
+            <div class="post-meta">
+                本文共计2187个字 |
+                您是第&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span>位看到它们的小伙伴
+            </div>
+        </div>
+        <div class="post-content markdown-body">
+            <h2 id="一句话">一句话</h2>
+<p>从 SRA（Sequence Read Archive）里用 AI agent
+自动挖数据、统一重处理，做出一个 <strong>5.02 亿细胞、27 个物种、75
+种组织</strong>的单细胞转录组仓库——而且它还在自动更新。</p>
+<blockquote>
+<p>Youngblut ND, Carpenter C, Nayebnazar A, et al. <em>scBaseCount: An
+AI agent-curated, standardized, auto-updated single-cell data
+repository.</em> <strong>Cell</strong>. 2026.
+doi:10.1016/j.cell.2026.08.025</p>
+</blockquote>
+<h2 id="为什么值得关注">为什么值得关注</h2>
+<p>SRA
+是公开测序数据的金矿，但元数据出了名地混乱：同一件事十种写法，细胞类型、疾病、组织标签经常缺失或错位。人工整理不可能跟上数据增长速度，于是多数”整合图谱”只能在少数精心挑选的数据集上做。</p>
+<p>scBaseCount 的思路是把这条链路自动化：</p>
+<ol type="1">
+<li><strong>挖掘与标注</strong>：<code>SRAgent</code> 这个 agent
+框架去查 NCBI 工具、读摘要、生成结构化元数据；</li>
+<li><strong>统一处理</strong>：<code>scRecounter</code> 用同一套
+Nextflow + <code>STARsolo</code>
+流程重新定量，而不是直接使用各研究自己提交的矩阵；</li>
+<li><strong>持续更新</strong>：新数据进来就重跑，而不是发布一个静态快照。</li>
+</ol>
+<p>对写计算生物学代码的人来说，这比”又一个图谱”更有参考价值：它把<strong>数据工程</strong>当成主要贡献，而不是模型的附属品。</p>
+<h2 id="数据与流程">数据与流程</h2>
+<ul>
+<li><strong>来源</strong>：SRA，目前以 10x Genomics
+平台的数据为主。</li>
+<li><strong>规模</strong>：超过 5.02 亿个细胞，27 个物种、75
+种组织，包含人与小鼠。</li>
+<li><strong><code>SRAgent</code></strong>：基于 <code>LangGraph</code>
+组织的层级 agent，围绕 LLM 调用 NCBI 的 eSearch、eFetch、BigQuery
+等工具，把非结构化的摘要与记录变成可查询的元数据表。</li>
+<li><strong><code>scRecounter</code></strong>：基于
+<code>Nextflow</code> 的流程，用 <code>STARsolo</code>
+做基因表达定量，并把单细胞与单核数据统一到一起。</li>
+<li><strong>对照</strong>：CZ CELLxGENE 与 Human Cell Atlas
+作为基准；<code>State</code>（1 亿参数的 encoder-decoder
+Transformer）作为下游评测模型。</li>
+</ul>
+<p>一个容易忽略的细节：流程保留了<strong>内含子读段</strong>。这既提高了定量灵敏度，也让
+RNA velocity、转录动态这类分析能在全库尺度上做。</p>
+<h2 id="主要结果">主要结果</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标</th>
+<th style="text-align: left;">结果</th>
+<th style="text-align: left;">对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">微扰分类（AUROC/PR）</td>
+<td style="text-align: left;">提升约 <strong>23.9%</strong></td>
+<td style="text-align: left;">用 CZ CELLxGENE 训练的模型</td>
+</tr>
+<tr>
+<td style="text-align: left;">感染状态分类</td>
+<td style="text-align: left;">提升约 <strong>2.24%</strong></td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">元数据一致性（silhouette）</td>
+<td style="text-align: left;">更高</td>
+<td style="text-align: left;">CZ CELLxGENE</td>
+</tr>
+</tbody>
+</table>
+<p>作者的核心论点是：<strong>统一处理本身就是一种信号</strong>。同样的
+<code>State</code> 模型，用 scBaseCount
+训练比用异质处理的公开数据训练，在下游表型分类上明显更好——技术批次效应被压下去之后，模型学到的是生物学差异，而不是”这份数据是谁处理的”。</p>
+<h2 id="批判性阅读">批判性阅读</h2>
+<p>几个明显的边界：</p>
+<ul>
+<li><strong>平台局限</strong>：目前基本是 10x Genomics，其他平台（如
+Smart-seq、BD）还没覆盖。</li>
+<li><strong>注释依赖参考图谱</strong>：细胞类型分类仍需要参考图谱，对研究较少的物种或稀有状态可能引入偏差。</li>
+<li><strong>元数据来自摘要</strong>：agent
+抽的是论文摘要层面的信息，疾病标签可能过宽或传播错误，做疾病相关分析时要回查原始研究。</li>
+<li><strong>持续更新的成本</strong>：SRA
+是指数增长的，“自动更新”背后的算力开销没有在正文里展开。</li>
+</ul>
+<p>作者自己提出的开放问题也很实在：<code>SRAgent</code> 迁移到非 10x
+平台有多难？持续更新机制在数据量翻倍后还撑不撑得住？</p>
+<h2 id="对做计算的人">对做计算的人</h2>
+<p>三点可以直接拿走：</p>
+<ol type="1">
+<li><strong>先修数据，再调模型</strong>：这篇的增益主要来自统一处理，不是新架构。手上有多个来源的
+scRNA-seq 时，先把定量与注释流程统一，往往比换模型划算。</li>
+<li><strong>Agent 适合做”苦力活”</strong>：<code>SRAgent</code>
+做的是检索、抽取、核对这类规则明确但量大的任务，正好是 LLM agent
+的舒适区；这类工作可以复用它的思路与代码。</li>
+<li><strong>警惕标签的二手性</strong>：从摘要到元数据再到训练标签，每一层都可能丢信息。做疾病或干预相关建模时，最好保留原始记录以便回溯。</li>
+</ol>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>Youngblut ND, Carpenter C, Nayebnazar A, Adduri A, Shah R, Ricci-Tam
+C, Prashar J, Ilango R, Teyssier N, Konermann S, Hsu PD, Dobin A, Burke
+DP, Goodarzi H, Roohani YH. scBaseCount: An AI agent-curated,
+standardized, auto-updated single-cell data repository. <em>Cell</em>.
+2026. doi:10.1016/j.cell.2026.08.025</li>
+</ul>
+
+            
+                
+
+            
+        </div>
+        <div class="post-tool">
+            <a class="btn-thumbs-up" href="javascript:void(0);" data-cid="52" title="95">
+                <i class="fa fa-thumbs-up" aria-hidden="true"></i> 打赏
+            </a>
+        </div>
+        
+        <div class="post-tags">标签：
+            
+            <a href="/tags/note/">note</a>
+            
+            <a href="/tags/sc-seq/">sc-seq</a>
+            
+            <a href="/tags/single-cell/">single-cell</a>
+            
+            <a href="/tags/AI/">AI</a>
+            
+        </div>
+        
+    </article>
+    
+        <p style="text-align: center">本文代表个人观点，内容仅供参考。若有不恰当之处，望不吝赐教！</p>
+    
+    
+    
+
+</div>
+
+
+        </div><!-- end #main-->
+    </div><!-- end #body -->
+    <footer class="footer">
+    <div class="footer-inner" style="text-align: 'center'">
+        <p>
+            <a href="/about"  title="关于">关于</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <!-- 自定义链接 -->
+            <a href="/help" title="帮助" >帮助</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/links" title="友链">友链</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/sitemap.xml" title="地图">地图</a>
+        </p>
+        <p>
+            本站已建立&nbsp<a href="/timeline" id="siteBuildingTime"></a>&nbsp天，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="licence">采用知识共享署名-相同方式共享 4.0 国际许可协议创作</a><br/>
+            ©2017-<span id="cpYear"></span> 基于&nbsp<a href="http://hexo.io" target="_blank" rel="nofollow">Hexo</a>
+            ，主题采用&nbsp&nbsp<a href="https://github.com/tangkunyin/hexo-theme-jsimple" target="_blank" rel="bookmark">JSimple</a>
+            ，作者&nbsp<a href="https://landau1994.github.io" target="_blank" rel="friend">landau1994</a>
+            ，Hosted by <a href="https://pages.github.com/" target="_blank" rel="nofollow">GitHub Pages</a>
+            <br/>
+            <span id="busuanzi_container_site_pv" style="display: none;">
+                本站总访问量 <span id="busuanzi_value_site_pv"><i class="fa fa-spinner fa-spin"></i></span> 次
+            </span>
+            &nbsp; | &nbsp;
+            <span id="busuanzi_container_site_uv" style="display: none;">
+                本站访客数 <span id="busuanzi_value_site_uv"><i class="fa fa-spinner fa-spin"></i></span> 人
+            </span>
+        </p>
+    </div>
+</footer>
+
+<script src="/js/SimpleCore.js"></script>
+<script src="/js/busuanzi.simple.js"></script>
+
+
+</div>
+<!-- search pop -->
+<div class="popup search-popup local-search-popup">
+    <div class="local-search-header clearfix">
+        <span class="search-icon">
+            <i class="fa fa-search"></i>
+        </span>
+        <span class="popup-btn-close">
+            <i class="fa fa-times-circle"></i>
+        </span>
+        <div class="local-search-input-wrapper">
+            <input id="local-search-input"
+                   spellcheck="false"
+                   type="text"
+                   autocomplete="off"
+                   placeholder="请输入查询关键词"/>
+        </div>
+    </div>
+    <div id="local-search-result"></div>
+</div>
+<div class="fixed-btn">
+    <a class="btn-gotop" href="javascript:"> <i class="fa fa-angle-up"></i></a>
+</div>
+<script>
+    $(function () {
+        var jsi_config = {
+            buildingTime: '08/01/2018',
+            current: $('.post-tags').length > 0 ? 'post' : 'archive',
+            snsQRCode: '/images/sns-qrcode.png',
+            donateImg: '/images/donate-qr.png',
+            localSearch: { dbPath: '' },
+            readMode: 'day'
+        };
+        
+            jsi_config.localSearch = {
+                dbPath: '/search.json',
+                trigger: 'auto',
+                topN: '1',
+                unescape: 'false'
+            }
+        
+        SimpleCore.init(jsi_config);
+        
+    });
+</script>
+</body>
+</html>
