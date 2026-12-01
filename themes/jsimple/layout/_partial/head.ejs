@@ -47,7 +47,15 @@ if (is_archive()) {
 var titleText = siteTitle;
 if (siteTitle && page.lang !== 'en') {
     var titleKey = siteTitle.toLowerCase();
-    var translatedTitle = __(titleKey);
+    var translatedTitle = null;
+    // __() runs the key through sprintf, which throws "unexpected placeholder"
+    // for titles containing a bare "%" (e.g. "78.5% ..."). Fall back to the
+    // raw title instead of failing the whole page render.
+    try {
+        translatedTitle = __(titleKey);
+    } catch (e) {
+        translatedTitle = null;
+    }
     titleText = (translatedTitle && translatedTitle !== titleKey) ? translatedTitle : siteTitle;
 }
 %>
