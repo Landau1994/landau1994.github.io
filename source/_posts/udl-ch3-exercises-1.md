@@ -50,6 +50,8 @@ $$
 
 > **原题 3.2.** For each of the four linear regions in figure 3.3j, indicate which hidden units are inactive and which are active (i.e., which do and do not clip their inputs).
 
+![图 3.3 一个浅层网络（1 个输入、3 个隐藏单元、1 个输出）的逐级计算：a–c 是激活前值，d–f 经 ReLU 裁剪，g–i 按输出权重加权，j 求和并加偏置。阴影区中 $h_2$ 未激活，$h_1$ 与 $h_3$ 激活（Prince, *Understanding Deep Learning*, 2023）](/figure/posts/udl-ch3-exercises/fig-3.3.webp)
+
 记 $z_j(x)=\theta_{j0}+\theta_{j1}x$，$h_j=\operatorname{ReLU}(z_j)$。图 3.3 的设定是 $\theta_{11},\theta_{21}>0$、$\theta_{31}<0$，三个零点从左到右为
 
 $$
@@ -92,6 +94,8 @@ $$
 
 > **原题 3.4.** Draw a version of figure 3.3 where the $y$-intercept and slope of the third hidden unit have changed as in figure 3.14c. Assume that the remaining parameters remain the same.
 
+![图 3.14 原题 3.4 的设定：a、b 与图 3.3 相同，c 中第三个隐藏单元的截距与斜率被改过，零点位于 1 与 2 之间（Prince, *Understanding Deep Learning*, 2023）](/figure/posts/udl-ch3-exercises/fig-3.14.webp)
+
 图 3.14c 只画了直线，没有印出精确系数，所以只能参数化：第三个激活前值变成递增直线，零点落在 $1$ 与 $2$ 之间，记
 
 $$
@@ -118,6 +122,8 @@ y(x)=
 $$
 
 四段斜率依次是 $0,\ -0.52,\ 0.65,\ 0.65+0.66\gamma$。与原图相比，左端变成常数段，第三个单元只在末段贡献正斜率。作图时可取 $\gamma=0.7,\ t=11/7$（即 $z'_3=-1.1+0.7x$）作为一组与原图方向、零点次序一致的数值实现——这组取值是为作图选的，不代表原图给定了精确系数。
+
+![按 $z'_3=-1.1+0.7x$ 重画的十面板计算图：a–c 激活前值，d–f 激活值，g–i 加权值，j 求和后的输出（本页按参数化重画，折点由公式确定）](/figure/posts/udl-ch3-exercises/fig-dl004.webp)
 
 ## 3.5 ReLU 的非负齐次性
 
