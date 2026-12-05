@@ -45,11 +45,9 @@ photos:
 
 ## 2026 · 主题化与系列化
 
-- **2 月**：生物信息学资源清单、[AlphaGenome 简介](/2026/02/25/AlphaGenome/)、[LUMI-lab](/2026/02/25/LUMI-lab/)
-- **3–4 月**：[多智能体对话](/2026/03/18/多智能体对话/)、[流匹配综述](/2026/04/26/nmi_2026_flowmatching/)
-- **11 月**：一次密集更新——[AlphaGenome 2](/2026/11/29/AlphaGenome-2/)、[CAD scV2E2G](/2026/11/30/nature-2026-cad-scv2e2g/)、[ζ 与 L 函数](/2026/11/30/zeta-and-l-functions/)、[ChatGPT 四年回顾](/2026/11/30/chatgpt-four-years/)、巨噬细胞与免疫五篇（[Circulation 2017](/2026/11/30/efferocytosis-2017/) … [Circulation Research 2026](/2026/11/30/aortic-aneurysm-heterogeneity-2026/)）、[CASP17 结果解读](/2026/11/30/casp17-2026/)
+这一年的变化在于：从"单篇笔记"转向"按系列组织"，并且开始给每篇定明确的来源与主题。下面的月份清单在构建时自动生成，新文章会直接出现在这里。
 
-这一年的变化在于：从"单篇笔记"转向"按系列组织"，并且开始给每篇定明确的来源与主题。
+{% timeline_since 2026 %}
 
 ## 现在
 

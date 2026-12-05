@@ -40,6 +40,9 @@ npm install -g npm-upgrade
 npm-upgrade
 ```
 
+### 时间线自动更新
+`source/timeline/index.md` 里的 `{% timeline_since 2026 %}` 会在构建时按 `site.posts` 生成 2026 年起的年份/月份清单（实现在 `scripts/timeline.js`）。新文章发布后无需再手工补录；要改起始年份，改标签里的数字即可。
+
 ### 常见问题 (Troubleshooting)
 - **RMarkdown 支持 (2020-04-10)**: 使用 blogdown 时，code trunk 的图片和缓存路径可能需要手动调整（推测为原主题 Bug）。
 - **`spawnSync pandoc ETIMEDOUT` 错误 (2026-02-25)**: 由于 `hexo-renderer-pandoc` 默认超时时间较短（5000ms），在渲染包含大量复杂 LaTeX 公式的 Markdown 文件时易触发超时中断。解决方案：在根目录 `_config.yml` 中显式配置 `pandoc: \n  timeout: 60000` 将超时时间延长至 60 秒。
@@ -73,6 +76,7 @@ git push origin source
 
 ## 更新日志
 
+- **2026-12-05**: 时间线页改为半自动：新增 `scripts/timeline.js` 的 `timeline_since` 标签，2026 年起的月份清单在构建时按 `site.posts` 生成，新文章无需手工补录。发布 UDL 第 3 章习题笔记（3.1–3.6，含教材原图与重画的计算图三张）。
 - **2026-11-30**: 站点结构与内容的一次集中更新。
   - 主题与页面：修复置顶（`top` 在首页优先、分类/标签页不受影响）与分类 tab 的高亮；分类「编程实践」更名为「AI工程」；标签页按「领域与主题 / 方法与技术 / 主题与系列」分组、按使用次数排序，`tags-bg.png` 改为淡背景；`/timeline/` 由占位页改为按阶段的时间线；新增「论文发表」页（`/publications/`，按一作 / 共同一作 / 合作分列，数据来自 Google Scholar）。
   - 中英切换：新增英文页 `/home-en/`、`/about-en/`、`/publications-en/`（`lang: en` + `alt` 互指，见上节约定），全站左侧导航/页脚提供切换入口，成对页面加 `hreflang`；修复 `<title>` 被整体小写的问题。
