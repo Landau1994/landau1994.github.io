@@ -73,6 +73,7 @@ To use the locally installed Hexo:
 
 ## Changelog
 
+- **2026-12-06**: Fixed the visitor counter. `busuanzi.simple.js` stored PV/UV only in each visitor's `localStorage`, so the footer totals restarted at 0 for every browser and the per-post "you are the Nth friend" line was always 1. The footer now loads Vercount (busuanzi-compatible IDs, server-side shared counts); containers stay hidden when the API fails instead of falling back to local fake numbers, and the per-post view count is inside a container too. Rewrote `themes/jsimple/BUSUANZI.md`.
 - **2026-11-30**: A concentrated update of site structure and content.
   - Theme & pages: fixed sticky ordering (`top` now applies to the home page only) and category-tab highlighting; renamed the "Programming practice" category to "AI Engineering"; regrouped the tags page (Domain & topics / Methods & techniques / Themes & series) and sorted by usage, turned `tags-bg.png` into a faint background; rebuilt `/timeline/` as a phase-based timeline; added a Publications page (`/publications/`, split into first author, co-first author and co-authored; data from Google Scholar).
   - Bilingual switch: added English pages `/home-en/`, `/about-en/`, `/publications-en/` (`lang: en` + `alt` cross-links), a site-wide language switch in the left nav and footer, and `hreflang` on paired pages; fixed the all-lowercase `<title>`.

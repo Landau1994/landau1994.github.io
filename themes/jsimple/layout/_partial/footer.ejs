@@ -38,4 +38,6 @@ var langHref = page.alt || (isEn ? '/' : '/home-en/');
         </p>
     </div>
 </footer>
-<%- js(['js/SimpleCore', 'js/busuanzi.simple.js']) %>
+<%- js(['js/SimpleCore']) %>
+<%# 站点访问统计：Vercount（busuanzi 兼容接口，Go+Redis 共享计数，无需自建后端）。失败时不填数字，容器保持隐藏。 %>
+<script defer src="https://events.vercount.one/js"></script>

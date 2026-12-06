@@ -15,8 +15,8 @@
             </div>
             <h2 class="post-title"><%- post.title %></h2>
             <div class="post-meta">
-                <%= __('post_words_count', strip_html(post.content).length) %> |
-                <%= __('post_view_count_prefix') %>&nbsp;<span id="busuanzi_value_page_pv"><i class="fa fa-spinner fa-spin"></i></span><%= __('post_view_count_subfix') %>
+                <%= __('post_words_count', strip_html(post.content).length) %><span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
+                    <%= __('post_view_count_prefix') %>&nbsp;<span id="busuanzi_value_page_pv"></span>&nbsp;<%= __('post_view_count_subfix') %></span>
             </div>
         </div>
         <div class="post-content markdown-body">
