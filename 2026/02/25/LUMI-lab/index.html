@@ -295,7 +295,7 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title">LUMI-lab</h2>
             <div class="post-meta">
-                本文共计6403个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
+                本文共计6398个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
                     您是第&nbsp;<span id="busuanzi_value_page_pv"></span>&nbsp;位看到它们的小伙伴</span>
             </div>
         </div>
@@ -305,16 +305,15 @@ mjx-container[display="true"] + br {
 discovery of ionizable lipid designs for mRNA delivery</h1>
 <h2 id="quick-summary">Quick Summary</h2>
 <blockquote>
-<p>The authors present [[Cell 2026 LUMI-lab]], a fully autonomous
+<p>The authors present Cell 2026 LUMI-lab, a fully autonomous
 self-driving laboratory that integrates a molecular foundation model
-with high-throughput robotics to discover novel [[ionizable lipids]] for
-[[mRNA delivery]]. By employing an iterative [[active learning]]
-workflow that balances exploration and exploitation, the system
-synthesized and screened over 1,700 lipid candidates, identifying
-[[brominated lipid tails]] as a potent structural motif. The top
-candidate, [[LUMI-6]], demonstrated superior pulmonary transfection
-efficiency, achieving 20.3% gene editing efficacy in mouse lung
-epithelial cells.</p>
+with high-throughput robotics to discover novel ionizable lipids for
+mRNA delivery. By employing an iterative active learning workflow that
+balances exploration and exploitation, the system synthesized and
+screened over 1,700 lipid candidates, identifying brominated lipid tails
+as a potent structural motif. The top candidate, LUMI-6, demonstrated
+superior pulmonary transfection efficiency, achieving 20.3% gene editing
+efficacy in mouse lung epithelial cells.</p>
 </blockquote>
 <h2 id="key-points">Key Points</h2>
 <ul>
@@ -323,31 +322,31 @@ combining AI, robotics, and biological screening.</li>
 <li>Development of <strong>LUMI-model</strong>, a transformer-based 3D
 molecular foundation model adapted for data-sparse environments via
 continual pretraining.</li>
-<li>Autonomous synthesis and screening of &gt;1,700 [[Lipid
-Nanoparticles]] (LNPs) over 10 active learning iterations.</li>
+<li>Autonomous synthesis and screening of &gt;1,700 Lipid Nanoparticles
+(LNPs) over 10 active learning iterations.</li>
 <li>Discovery of <strong>brominated tails</strong> as a non-intuitive
-structural feature that significantly enhances [[endosomal escape]] and
-mRNA transfection.</li>
-<li>In vivo validation showed [[LUMI-6]] outperforms clinically approved
-benchmarks ([[SM-102]] and [[MC3]]) in pulmonary gene editing.</li>
+structural feature that significantly enhances endosomal escape and mRNA
+transfection.</li>
+<li>In vivo validation showed LUMI-6 outperforms clinically approved
+benchmarks (SM-102 and MC3) in pulmonary gene editing.</li>
 </ul>
 <h2 id="methods">Methods</h2>
 <h3 id="data">Data</h3>
 <ul>
 <li><strong>Pretraining Dataset</strong>: 13,369,320 generic small
-molecules with 147M 3D conformations (derived from <a href="The%20architectural%20backbone%20for%20the%20foundation%20model.">[Uni-Mol]</a>
+molecules with 147M 3D conformations (derived from Uni-Mol
 dataset).</li>
 <li><strong>Continual Pretraining Dataset</strong>: 15,491,072
 lipid-like molecules (170M conformations) generated via combinatorial
 enumeration of the Ugi-4CR reaction space.</li>
 <li><strong>Experimental Data</strong>: 1,781 distinct ionizable lipids
 synthesized and tested for mRNA transfection potency (mTP) in human
-bronchial epithelial ([[HBE]]) cells.</li>
+bronchial epithelial (HBE) cells.</li>
 </ul>
 <h3 id="model-architecture">Model Architecture</h3>
 <ul>
-<li><strong>LUMI-model</strong>: A 15-layer [[Transformer]] architecture
-based on <a href="The%20architectural%20backbone%20for%20the%20foundation%20model.">[Uni-Mol]</a>.</li>
+<li><strong>LUMI-model</strong>: A 15-layer Transformer architecture
+based on Uni-Mol.</li>
 <li><strong>Input</strong>: Atom types and 3D atomic coordinates to
 capture conformation-aware representations.</li>
 <li><strong>Embeddings</strong>: Atom-type aware Gaussian Kernel used to
@@ -382,7 +381,7 @@ uncertainty).</li>
 <tr>
 <th>Metric</th>
 <th>Value</th>
-<th>Baseline ([[SM-102]]/[[MC3]])</th>
+<th>Baseline (SM-102/MC3)</th>
 </tr>
 </thead>
 <tbody>
@@ -394,7 +393,7 @@ uncertainty).</li>
 <tr>
 <td>Top 25% Pearson Correlation (Noise <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.292ex" height="1ex" role="img" focusable="false" viewBox="0 -431 571 442"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D70E" d="M184 -11Q116 -11 74 34T31 147Q31 247 104 333T274 430Q275 431 414 431H552Q553 430 555 429T559 427T562 425T565 422T567 420T569 416T570 412T571 407T572 401Q572 357 507 357Q500 357 490 357T476 358H416L421 348Q439 310 439 263Q439 153 359 71T184 -11ZM361 278Q361 358 276 358Q152 358 115 184Q114 180 114 178Q106 141 106 117Q106 67 131 47T188 26Q242 26 287 73Q316 103 334 153T356 233T361 278Z"></path></g></g></g></svg></mjx-container></span>=8)</td>
 <td>0.51</td>
-<td>~0.37 (<a href="A%20graph-based%20hybrid%20method%20used%20as%20a%20baseline%20comparison.">[LiON]</a>)</td>
+<td>~0.37 (LiON)</td>
 </tr>
 <tr>
 <td>Transfection Efficiency (relative to LUMI-6D)</td>
@@ -418,24 +417,24 @@ uncertainty).</li>
 <tbody>
 <tr>
 <td>Fig 1</td>
-<td>Overview of [[Cell 2026 LUMI-lab]] hardware/software architecture,
+<td>Overview of Cell 2026 LUMI-lab hardware/software architecture,
 demonstrating the closed-loop cycle of design, synthesis, formulation,
 and testing.</td>
 </tr>
 <tr>
 <td>Fig 2</td>
-<td>The three-stage training pipeline of [[LUMI-model]] and benchmark
+<td>The three-stage training pipeline of LUMI-model and benchmark
 comparisons showing superior performance against GNNs and XGBoost.</td>
 </tr>
 <tr>
 <td>Fig 3</td>
-<td>Visualization of the dual-plate [[active learning]] strategy
+<td>Visualization of the dual-plate active learning strategy
 (exploitation vs. exploration) and the rapid enrichment of high-potency
 lipids over 10 iterations.</td>
 </tr>
 <tr>
 <td>Fig 4</td>
-<td>UMAP analysis revealing the clustering of [[brominated lipids]] and
+<td>UMAP analysis revealing the clustering of brominated lipids and
 their high prediction/experimental performance.</td>
 </tr>
 <tr>
@@ -445,8 +444,8 @@ vivo</em> validation in mice via intratracheal administration.</td>
 </tr>
 <tr>
 <td>Fig 6</td>
-<td>Evaluation of [[LUMI-6]] for [[CRISPR-Cas9]] gene editing in [[Ai9
-mice]], showing high efficiency in lung epithelial cells.</td>
+<td>Evaluation of LUMI-6 for CRISPR-Cas9 gene editing in Ai9 mice,
+showing high efficiency in lung epithelial cells.</td>
 </tr>
 </tbody>
 </table>
@@ -459,10 +458,10 @@ bottlenecks in the DMTA (Design-Make-Test-Analyze) cycle.</li>
 <li><strong>Data Efficiency</strong>: The foundation model approach
 allows effective learning from sparse wet-lab data (few-shot learning),
 a common hurdle in material discovery.</li>
-<li><strong>Novel Insight</strong>: The system identified
-[[bromination]] as a key feature, a modification not typically
-prioritized in expert-driven lipid design, validating the AI’s ability
-to find non-intuitive SARs.</li>
+<li><strong>Novel Insight</strong>: The system identified bromination as
+a key feature, a modification not typically prioritized in expert-driven
+lipid design, validating the AI’s ability to find non-intuitive
+SARs.</li>
 <li><strong>Robust Validation</strong>: Moved beyond <em>in vitro</em>
 screening to demonstrate significant functional efficacy in live animal
 models.</li>
@@ -483,8 +482,8 @@ building blocks.</li>
 </ul>
 <h3 id="questions">Questions</h3>
 <ul>
-<li>How transferable is the [[LUMI-model]] to other tissue targets
-(e.g., liver, spleen, brain) without extensive retraining?</li>
+<li>How transferable is the LUMI-model to other tissue targets (e.g.,
+liver, spleen, brain) without extensive retraining?</li>
 <li>Does the bromination motif pose any long-term toxicity or metabolic
 accumulation risks not captured in the 28-day subchronic toxicity
 study?</li>
@@ -492,18 +491,19 @@ study?</li>
 <h2 id="connections">Connections</h2>
 <h3 id="related-papers">Related Papers</h3>
 <ul>
-<li></li>
-<li></li>
-<li>Papers describing [[SM-102]] (Moderna) and [[MC3]] (Alnylam) as
-industry standards.</li>
+<li>Uni-Mol: The architectural backbone for the foundation model.</li>
+<li>LiON: A graph-based hybrid method used as a baseline
+comparison.</li>
+<li>Papers describing SM-102 (Moderna) and MC3 (Alnylam) as industry
+standards.</li>
 </ul>
 <h3 id="related-concepts">Related Concepts</h3>
 <ul>
-<li>[[Self-Driving Laboratories]] (SDLs)</li>
-<li>[[Active Learning]]</li>
-<li>[[Foundation Models]] in Chemistry</li>
-<li>[[Lipid Nanoparticles]] (LNPs)</li>
-<li>[[CRISPR-Cas9]] Delivery</li>
+<li>Self-Driving Laboratories (SDLs)</li>
+<li>Active Learning</li>
+<li>Foundation Models in Chemistry</li>
+<li>Lipid Nanoparticles (LNPs)</li>
+<li>CRISPR-Cas9 Delivery</li>
 </ul>
 <h3 id="potential-applications">Potential Applications</h3>
 <ul>
