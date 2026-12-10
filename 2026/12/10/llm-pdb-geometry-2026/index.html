@@ -1,0 +1,655 @@
+<!DOCTYPE HTML>
+<html class="no-js" lang="zh-CN">
+<head>
+    <!--[if lte IE 9]>
+<meta http-equiv="refresh" content="0;url=https://landau1994.github.io/warn.html">
+<![endif]-->
+<meta charset="utf-8">
+<meta http-equiv="X-DNS-Prefetch-Control" content="on">
+<link rel="dns-prefetch" href="https://landau1994.github.io">
+<link rel="dns-prefetch" href="//www.google-analytics.com">
+<link rel="prefetch" href="https://landau1994.github.io">
+<link rel="prefetch" href="//www.google-analytics.com">
+
+
+<link rel="prerender" href="https://landau1994.github.io">
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
+<meta http-equiv="mobile-agent" content="format=html5; url=https://landau1994.github.io">
+<meta name="author" content="Longteng Wang">
+
+<link rel="stylesheet" href="/css/JSimple.css">
+
+
+<link rel="shortcut icon" href="/images/favicon.png">
+
+
+<title>大模型读得懂 PDB 吗？两个 Claude 模型学会了蛋白质的三维几何 - Coding for Life Sciences</title>
+
+<meta name="keywords" content="PDB,蛋白质结构,大语言模型,SE(3) 等变,ψ 角,推理,分子对接">
+
+<meta name="description" content="解读 Phylo 与哥伦比亚大学的一项研究：不给工具、只给纯文本 PDB，让前沿模型写出下一个残基的坐标。只有 Claude Fable 5.2 与 Opus 5.5 明显超过查表基线，答案会随蛋白旋转，但学到的仍只是局部几何。">
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      flowchart: {
+        useMaxWidth: false
+      }
+    });
+  </script>
+
+    
+
+    
+
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
+<body>
+
+<div id="nav">
+    <nav class="nav-menu">
+        <a class="site-name current" href="/" title="CLS">CLS</a>
+        
+        <a class="site-index current" href="/"><i class="fa fa-home"></i><span>首页</span></a>
+        <a href="/archives" title="归档"><i class="fa fa-archives"></i><span>归档</span></a>
+        <a href="/tags" title="标签"><i class="fa fa-tags"></i><span>标签</span></a>
+        
+        
+        <a href="/help" title="帮助">
+            <i class="fa fa-question-circle"></i>
+            <span>帮助</span>
+        </a>
+        
+        
+        <a href="/publications" title="论文">
+            <i class="fa fa-file-text-o"></i>
+            <span>论文</span>
+        </a>
+        
+        <a href="/home-en/" title="English"><i class="fa fa-language"></i><span>EN</span></a>
+        
+    </nav>
+</div>
+
+<div class="nav-user">
+    <a class="btn-search" href="#"><i class="fa fa-search"></i></a>
+    <a class="btn-read-mode" href="#"><i class="fa fa-sun-o"></i></a>
+    <a class="btn-sns-qr" href="javascript:"><i class="fa fa-telegram"></i></a>
+</div>
+
+<div id="wrapper" class="clearfix">
+    <div id="body">
+        <div class="main" id="main">
+            <div id="cover">
+    <div class="cover-img"></div>
+    <div class="cover-info">
+        
+        <h1 class="cover-siteName">Coding for Life Science</h1>
+        <h3 class="cover-siteTitle">Coding for Life Science</h3>
+        <p class="cover-siteDesc">关注从数据和模型中获取生物知识的博客</p>
+        <div class="cover-sns">
+            
+    &nbsp;&nbsp;<div class="btn btn-telegram">
+        <a href="" target="_blank" title="telegram" ref="friend">
+            <i class="fa fa-telegram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-instagram">
+        <a href="" target="_blank" title="instagram" ref="friend">
+            <i class="fa fa-instagram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-twitter">
+        <a href="https://twitter.com/Landau1994" target="_blank" title="twitter" ref="friend">
+            <i class="fa fa-twitter"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-github">
+        <a href="https://github.com/Landau1994" target="_blank" title="github" ref="friend">
+            <i class="fa fa-github"></i>
+        </a>
+    </div>
+
+
+        </div>
+    </div>
+</div>
+
+            <div class="page-title">
+    <ul>
+        <li><a href="/">最近</a></li>
+        
+            
+                <li class="">
+                    <a href="/categories/genomics" data-name="基因组学">基因组学</a>
+                </li>
+            
+                <li class="active">
+                    <a href="/categories/implementation" data-name="AI工程">AI工程</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/reference" data-name="文献阅读">文献阅读</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/math" data-name="数学学习">数学学习</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/others" data-name="其他">其他</a>
+                </li>
+            
+        
+        <li class="page-search">
+    <form id="search" class="search-form">
+        <input type="text"
+               readonly="readonly"
+               id="local-search-input-tip"
+               placeholder="读物检索~" />
+        <button type="button" disabled="disabled" class="search-form-submit"><i class="fa fa-search"></i></button>
+    </form>
+</li>
+
+    </ul>
+</div>
+<div class="main-inner">
+    <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+        <div class="post-header">
+            <div class="post-author clearfix">
+                <a class="avatar fleft" href="https://github.com/Landau1994"
+                   target="_blank">
+                    <img width="48" src="/images/faceicon.png" alt="avatar"/>
+                </a>
+                <p><span class="label">作者</span>
+                    <a href="https://github.com/Landau1994"
+                       target="_blank">夏目沉吟</a>
+                    <span title="最后编辑于&nbsp;2026-12-10">2026-12-10</span>
+                </p>
+                <p>An apprentice in bioinformatics</p>
+            </div>
+            <h2 class="post-title">大模型读得懂 PDB 吗？两个 Claude 模型学会了蛋白质的三维几何</h2>
+            <div class="post-meta">
+                本文共计4576个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
+                    您是第&nbsp;<span id="busuanzi_value_page_pv"></span>&nbsp;位看到它们的小伙伴</span>
+            </div>
+        </div>
+        <div class="post-content markdown-body">
+            <blockquote>
+<p><strong>研究博客解读</strong> ｜ 原文：<a target="_blank" rel="noopener" href="https://phylo.bio/research/llm-protein-structure">LLMs can learn
+PDB files and 3D geometry</a> ｜ 作者：Xinming Tu（Phylo）、Xi
+Fu（Columbia University） ｜ 2026 年 12 月 ｜ 数据与代码：<a target="_blank" rel="noopener" href="https://github.com/phylobio/llm-protein-structure">phylobio/llm-protein-structure</a></p>
+</blockquote>
+<blockquote>
+<p><strong>一句话</strong> 前沿模型的预训练已经触到原子坐标这一层：它从
+PDB
+里学到的是一份可以随蛋白一起旋转的三维几何，但这份几何只是局部的——能写出下一个残基，还折叠不了整条蛋白，而且「思考」不但没帮上忙，往往还起了反作用。</p>
+</blockquote>
+<p>Protein Data Bank
+里有二十多万个蛋白质结构，全部公开，而且都是<strong>文本</strong>：一个原子一行，一行三个坐标。人类读它靠可视化软件，那语言模型呢？</p>
+<p>Phylo 的 Xinming Tu 和哥伦比亚大学的 Xi Fu 在 12
+月发了一篇研究博客，问题问得很干脆：把一段只有主链的 PDB
+文件喂给前沿模型，<strong>不给任何工具</strong>（给了工具它就能直接调用结构预测器），只要求它写出下一个残基的坐标，会怎样？</p>
+<p>这篇解读把他们的实验、数字与结论按顺序过一遍；文末列出作者自己承认的局限。原文的图表是交互式的，这里以数字转述。</p>
+<h2 id="评分只看一个角">评分只看一个角</h2>
+<p>给定一段骨架，模型要写出第 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="5.076ex" height="1.756ex" role="img" focusable="false" viewBox="0 -694 2243.4 776"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"></path></g><g data-mml-node="mo" transform="translate(743.2,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(1743.4,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g></g></g></svg></mjx-container></span>
+个残基的原子坐标。评价只看一个量：第 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.179ex" height="1.595ex" role="img" focusable="false" viewBox="0 -694 521 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"></path></g></g></g></svg></mjx-container></span> 个残基的 ψ 角。它由刚写出来的 N
+原子决定，也决定下一个残基往哪走；更重要的是，<strong>整条蛋白怎么旋转、怎么平移，它都不变</strong>（SE(3)
+不变量）。</p>
+<p>输入文件只保留主链原子（N、CA、C、O），没有表头，没有蛋白名字，并且截断在第
+<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.179ex" height="1.595ex" role="img" focusable="false" viewBox="0 -694 521 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"></path></g></g></g></svg></mjx-container></span> 个残基的 C 原子之后、O
+原子之前——那个 O 与下一个残基的 N 共面，留着就等于把答案写在题面上。</p>
+<p>实验里有两道闸门，用来堵住「背答案」：</p>
+<ol type="1">
+<li><strong>每个结构先随机旋转、平移</strong>。这样输入里的坐标不属于任何公开文件，模型没法从记忆里抄；</li>
+<li><strong>fragment
+baseline</strong>：在已知结构里检索最相似的一小段，照抄它下一个
+ψ。不改模型、只查表能到什么水平，就是这条虚线。</li>
+</ol>
+<h2 id="只有两个模型越过了基线">只有两个模型越过了基线</h2>
+<p><strong>Claude Fable 5.2 的中位 ψ 误差是 3.8°，Opus 5.5 是
+5.7°</strong>，基线是
+9.3°。更关键的是训练截止<strong>之后</strong>才发布的 41 个新蛋白：4.4°
+和 5.9°，基线是 12.1°。</p>
+<p>差距最大出现在最难猜的地方——螺旋之外。在 β 折叠、转角与 loop
+上，基线要错 15° 到 19°，Fable 只错 5° 到 6°。</p>
+<p>其余模型没有一个能稳定超过基线：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: left;">中位 ψ 误差</th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Claude Fable 5.2</td>
+<td style="text-align: left;">3.8°</td>
+<td style="text-align: left;">不思考直接作答</td>
+</tr>
+<tr>
+<td style="text-align: left;">Claude Opus 5.5</td>
+<td style="text-align: left;">5.7°</td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">fragment baseline</td>
+<td style="text-align: left;">9.3°</td>
+<td style="text-align: left;">查询式对照</td>
+</tr>
+<tr>
+<td style="text-align: left;">Opus 4.8</td>
+<td style="text-align: left;">14°</td>
+<td style="text-align: left;">未明显超过基线</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek V4.1 Flash / Qwen 3.8</td>
+<td style="text-align: left;">约 16°</td>
+<td style="text-align: left;">若允许「纯续写」可到约 12°</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax M3</td>
+<td style="text-align: left;">37°</td>
+<td style="text-align: left;">介于两类之间</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nemotron 3 Ultra / Kimi K3.1 Pro</td>
+<td style="text-align: left;">71° / 85°</td>
+<td style="text-align: left;">键长对（1.33 Å），方向近乎随机（随机为
+90°）</td>
+</tr>
+</tbody>
+</table>
+<p>开源模型分成两拨：一拨误差在十六七度，和 Opus 4.8
+相当；另一拨能写出长度正确的化学键，却把方向指得几乎随机。<strong>写得出格式，写不出几何</strong>，是这两拨之间的分界线。</p>
+<h2 id="它学到的是-pdb而不是抽象的几何">它学到的是
+PDB，而不是抽象的几何</h2>
+<p>实验里有个漂亮的反转：把<strong>完全相同的坐标</strong>改写成一张按残基排列的坐标表（一行一个残基，不带原子标签），两个模型的优势立刻消失——Fable
+12.2°，Opus 5.5 甚至到 71.8°；把 O 原子加回表里仍然只有 11.1° 和
+20.0°。</p>
+<p>同样的数字，换个排版就失效，说明它们对 PDB
+这个<strong>具体格式</strong>的掌握远强于对抽象坐标的掌握。最自然的解释是：预训练里见过大量
+PDB 文件。mmCIF 是 PDB 的另一种官方格式，效果几乎和 PDB
+一样好，这也在同一条线上。</p>
+<h2 id="但它确实学到了几何">但它确实学到了几何</h2>
+<p>如果只是背文件，接下来这件事就解释不了：把输入旋转、平移，输出会跟着一起转——而模型从来没有被告知那个旋转。</p>
+<p>更严格的检查是：71 个蛋白，每个以「原样」发 8 次、以「随机旋转」发 8
+次，比较同一模型的 8 个答案彼此差多少。<strong>旋转带来的额外离散只有
+0.3°</strong>（95% 区间 −0.2° 到 +0.7°），比只改写文件里的流水号和
+B-factor（0.6°）还小。换句话说，转一下蛋白，比重新问一遍还稳。</p>
+<p>在结构预测领域，这种性质叫 <strong>SE(3)
+等变</strong>：输入怎么动，输出就怎么动。很多结构模型要把这个对称性写进网络结构里，而它看起来是从数据里学出来的。</p>
+<p>反过来，其他模型的表现印证了这个判断：DeepSeek V4.1 Flash 和 Qwen 3.8
+把同一个文件再发一次几乎给同样的答案，但一旦旋转，答案就多偏 13° 和
+17°；Kimi K3.1 Pro 与 Nemotron 3 Ultra 超过
+60°。「答案跟着蛋白走」的程度，基本和「续写 PDB
+续得好不好」是同一件事。</p>
+<h2 id="它学到的只是局部的">它学到的只是局部的</h2>
+<p>下一个残基是个局部问题：螺旋、折叠、转角，PDB
+里到处都是。整条蛋白的折叠不是。</p>
+<p>作者给模型前 20 个残基和完整序列，让它一轮 25
+个残基地往下续，每轮接着自己上一轮的输出。用 lDDT（0 到 1，衡量 15 Å
+内所有残基间距离是否对得上）打分：</p>
+<ul>
+<li>在<strong>有同源结构在训练前公开</strong>的 13 个蛋白上，Fable 得
+0.61，而「照抄同源」是 0.63——已经接近抄答案；</li>
+<li>在<strong>没有同源</strong>的 28 个蛋白上，掉到
+0.37，比一根理想螺旋（0.23）好不了多少，而专门做折叠的 ESMFold 是
+0.87。</li>
+</ul>
+<p>所以它现在的位置很清楚：<strong>能把局部几何外推出去，但还没有把整条链装起来的能力</strong>。作者认为整链的规律也在同一份数据里，等的是更大的规模与更好的预训练数据。</p>
+<h2 id="一思考反而更差">一思考，反而更差</h2>
+<p>在此之前，Fable 和 Opus 5.5
+都是「直接作答」，靠的是训练里内化的理解。作者接着让它们先想再答。</p>
+<p>结果是反直觉的。在中档推理设置下，Fable 自己决定要不要想，它在 123
+个样本里选了 57 个去思考——而这些样本并不更难：不思考时它们的中位误差是
+3.9°，思考之后变成 <strong>23.0°</strong>。高档设置下它每个都思考，123
+个样本里有 112 个变差。</p>
+<p>同样的现象也出现在 Opus 5.5 上：从 5.9° 升到
+13.4°，而它的回复长度始终在 200 token
+左右——说明改的是「怎么答」，不只是「想了多久」。</p>
+<p>对照的是本来就没答对的 GPT-6.2 Sol：它越想越好，从 21.1° 一路回到
+11.1°，大致停在基线附近。</p>
+<p>作者的解释是：<strong>内化理解已经握着答案时，逐步推理会横插一手；理解没握着答案时，推理才帮得上。</strong>
+这也解释了为什么「思考」目前还没能和「理解」叠加。</p>
+<h2 id="会算不等于会写">会算，不等于会写</h2>
+<p>为了把「缺几何」和「缺格式」分开，作者换了任务：蛋白质对接。把二聚体的一条链挪开八十埃、再随机转一下，要求它放回去。</p>
+<p>完全不给接触点时，模型只能放回它见过的复合物：Fable 在 20
+个知名复合物里放回 10 个，20 个冷门复合物里一个也没有，44
+个全新复合物里也没有；其他模型最多放回两个。<strong>没见过，就装不起来。</strong></p>
+<p>给出 4
+组接触点之后，问题就退化成纯几何题。这时两类模型的差别彻底暴露：</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">回答形式（44 个新二聚体，4 对接触点）</th>
+<th style="text-align: left;">GPT-6.2 Sol</th>
+<th style="text-align: left;">GPT-6.2 Astra</th>
+<th style="text-align: left;">Claude Fable 5.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">重写 PDB 坐标</td>
+<td style="text-align: left;">30%</td>
+<td style="text-align: left;">45%</td>
+<td style="text-align: left;"><strong>89%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">改写为层级化 scene 格式</td>
+<td style="text-align: left;">82%</td>
+<td style="text-align: left;">89%</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">只给刚体变换 (R, t)</td>
+<td style="text-align: left;">84%</td>
+<td style="text-align: left;">93%</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">无接触点，只给 (R, t)</td>
+<td style="text-align: left;">1/44</td>
+<td style="text-align: left;">1/44</td>
+<td style="text-align: left;">0/44</td>
+</tr>
+</tbody>
+</table>
+<p>GPT
+系列算得出来，只是<strong>写不出来</strong>：要么拒绝重写上百合行的坐标，要么给出一段代码而不是坐标。换成层级化的
+scene
+描述（整条链、再到螺旋与折叠、再到原子），或者干脆只要一个刚体变换，它们就追上来了。</p>
+<p>反过来，Fable 是「写得出来」的那一类：直接重写 PDB 就有 89%。Opus 5.5
+是个例外——PDB 45%、刚体变换只有 25%，作者也没给出解释。</p>
+<h2 id="三句话结论">三句话结论</h2>
+<ol type="1">
+<li><strong>预训练已经触到原子坐标。</strong> 不只名字、不只序列，连 PDB
+文件的坐标也进了模型；</li>
+<li><strong>学到的是几何，但只是局部的。</strong>
+它能随蛋白旋转、能在新蛋白上复现，却还不能折叠、不能无提示地装复合物；</li>
+<li><strong>「内化理解」「逐步推理」「调用工具」三条路还各干各的。</strong>
+今天它们甚至互相干扰，作者判断未来会被训练到一起。</li>
+</ol>
+<h2 id="作者自己列的边界">作者自己列的边界</h2>
+<p>这篇是研究博客，不是同行评审论文，作者对证据的分寸交代得比较清楚：</p>
+<ul>
+<li>证据是<strong>行为层面</strong>的，没有看过训练数据；</li>
+<li>坐标表与 PDB
+同时在行数、标签、小数位数上不同，<strong>没有拆开哪个因素在起作用</strong>；</li>
+<li>每个提示只问一次回复（旋转实验除外，那是每个结构 8 次）；</li>
+<li>对接任务用的是 Cα 原子与 8 Å
+接触点、多为同源二聚体，<strong>比真实对接简单</strong>，DockQ 的 0.23
+阈值本来是为全原子版本设的；</li>
+<li>部分新蛋白的序列或 AlphaFold
+预测在训练前已公开——但如果有模型把它们背下来，整链续写应该远好于 0.37
+这个数字；</li>
+<li>20 到 90
+个结构的分组，组间差几个度、或十来个点，都在噪声范围内。</li>
+</ul>
+<p>另外值得记住的是作者自己的判断框架：<strong>预测即压缩</strong>。PDB
+文件存在于任意坐标系里，它的数字只服从旋转与平移这套规律，模型在压缩这些数据时就把这套规律一起学了；而折叠的整体规律，他们认为还在同一份数据里等着。</p>
+<p>📄 原文：<a target="_blank" rel="noopener" href="https://phylo.bio/research/llm-protein-structure">LLMs can learn
+PDB files and 3D geometry</a> 💻 数据与代码：<a target="_blank" rel="noopener" href="https://github.com/phylobio/llm-protein-structure">github.com/phylobio/llm-protein-structure</a>
+📚 前一篇（序列层面的同一系列）：<a target="_blank" rel="noopener" href="https://xinmingtu.cn/blog/2026/claude-opus-5-5-protein-sequences/">Claude
+Opus 5.5 learned protein sequences</a></p>
+<blockquote>
+<p>引用：Tu, X. &amp; Fu, X. (2026). <em>LLMs can learn PDB files and 3D
+geometry.</em> Phylo Research.
+https://phylo.bio/research/llm-protein-structure</p>
+</blockquote>
+
+            
+                
+
+            
+        </div>
+        <div class="post-tool">
+            <a class="btn-thumbs-up" href="javascript:void(0);" data-cid="52" title="95">
+                <i class="fa fa-thumbs-up" aria-hidden="true"></i> 打赏
+            </a>
+        </div>
+        
+        <div class="post-tags">标签：
+            
+            <a href="/tags/note/">note</a>
+            
+            <a href="/tags/AI/">AI</a>
+            
+            <a href="/tags/llm/">llm</a>
+            
+            <a href="/tags/protein-structure/">protein-structure</a>
+            
+        </div>
+        
+    </article>
+    
+        <p style="text-align: center">本文代表个人观点，内容仅供参考。若有不恰当之处，望不吝赐教！</p>
+    
+    
+    
+
+</div>
+
+
+        </div><!-- end #main-->
+    </div><!-- end #body -->
+    
+<footer class="footer">
+    <div class="footer-inner" style="text-align: 'center'">
+        <p>
+            
+            <a href="/about"  title="关于">关于</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <!-- 自定义链接 -->
+            <a href="/help" title="帮助" >帮助</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/links" title="友链">友链</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/sitemap.xml" title="地图">地图</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/home-en/" title="English">English</a>
+            
+        </p>
+        <p>
+            本站已建立&nbsp<a href="/timeline" id="siteBuildingTime"></a>&nbsp天，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="licence">采用知识共享署名-相同方式共享 4.0 国际许可协议创作</a><br/>
+            ©2017-<span id="cpYear"></span> 基于&nbsp<a href="http://hexo.io" target="_blank" rel="nofollow">Hexo</a>
+            ，主题采用&nbsp&nbsp<a href="https://github.com/tangkunyin/hexo-theme-jsimple" target="_blank" rel="bookmark">JSimple</a>
+            ，作者&nbsp<a href="https://landau1994.github.io" target="_blank" rel="friend">landau1994</a>
+            ，Hosted by <a href="https://pages.github.com/" target="_blank" rel="nofollow">GitHub Pages</a>
+            <br/>
+            <span id="busuanzi_container_site_pv" style="display: none;">
+                本站总访问量 <span id="busuanzi_value_site_pv"><i class="fa fa-spinner fa-spin"></i></span> 次
+            </span>
+            &nbsp; | &nbsp;
+            <span id="busuanzi_container_site_uv" style="display: none;">
+                本站访客数 <span id="busuanzi_value_site_uv"><i class="fa fa-spinner fa-spin"></i></span> 人
+            </span>
+        </p>
+    </div>
+</footer>
+
+<script src="/js/SimpleCore.js"></script>
+
+
+<script defer src="https://events.vercount.one/js"></script>
+
+</div>
+<!-- search pop -->
+<div class="popup search-popup local-search-popup">
+    <div class="local-search-header clearfix">
+        <span class="search-icon">
+            <i class="fa fa-search"></i>
+        </span>
+        <span class="popup-btn-close">
+            <i class="fa fa-times-circle"></i>
+        </span>
+        <div class="local-search-input-wrapper">
+            <input id="local-search-input"
+                   spellcheck="false"
+                   type="text"
+                   autocomplete="off"
+                   placeholder="请输入查询关键词"/>
+        </div>
+    </div>
+    <div id="local-search-result"></div>
+</div>
+<div class="fixed-btn">
+    <a class="btn-gotop" href="javascript:"> <i class="fa fa-angle-up"></i></a>
+</div>
+<script>
+    $(function () {
+        var jsi_config = {
+            buildingTime: '08/01/2018',
+            current: $('.post-tags').length > 0 ? 'post' : 'archive',
+            snsQRCode: '/images/sns-qrcode.png',
+            donateImg: '/images/donate-qr.png',
+            localSearch: { dbPath: '' },
+            readMode: 'day'
+        };
+        
+            jsi_config.localSearch = {
+                dbPath: '/search.json',
+                trigger: 'auto',
+                topN: '1',
+                unescape: 'false'
+            }
+        
+        SimpleCore.init(jsi_config);
+        
+    });
+</script>
+</body>
+</html>
