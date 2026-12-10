@@ -2,9 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://landau1994.github.io/2026/12/10/2026%E5%B9%B4%E5%BA%A6%E4%B8%AD%E5%9B%BD%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%A6%E9%A2%86%E5%9F%9F%E5%8D%81%E5%A4%A7%E5%89%8D%E6%B2%BF%E7%A7%91%E5%AD%A6%E9%97%AE%E9%A2%98/</loc>
+    
+    <lastmod>2026-12-10</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://landau1994.github.io/2026/12/10/llm-pdb-geometry-2026/</loc>
     
     <lastmod>2026-12-10</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/2026/12/08/nmi-2026-noise-scaling-law/</loc>
+    
+    <lastmod>2026-12-08</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
