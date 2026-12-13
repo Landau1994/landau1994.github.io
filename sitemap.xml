@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://landau1994.github.io/2026/12/13/cns-paper-translation/</loc>
+    
+    <lastmod>2026-12-13</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://landau1994.github.io/2026/12/13/mit-hassabis-2026/</loc>
     
     <lastmod>2026-12-13</lastmod>
@@ -1038,6 +1047,27 @@
   
   <url>
     <loc>https://landau1994.github.io/tags/ChIP-seq/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/codex/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/xelatex/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/paper-translation/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
