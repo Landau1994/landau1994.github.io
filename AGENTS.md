@@ -70,3 +70,6 @@
 - 页脚 `/sitemap.xml` 由 `hexo-generator-sitemap` 生成，不要删除页脚链接。
 - 分类 tab 高亮按 slug 比较（`page.categories.first().name == theme.menu[name]`），不要改回按中文 label 比较。
 - `hexo generate` 是增量的；怀疑产物过期时先 `hexo clean`。
+- hexo-filter-mathjax 0.11（MathJax 4）的 LiteParser 只把 `\n` 当作标签内部的空白：正文带 CRLF 时，跨行的 `<a\r\nhref="...">` 会被切错，构建报 `Error: Can't find handler for document`。`scripts/normalize-newlines.js` 在 `after_post_render`（优先级 4，早于 mathjax 的 5）把正文行尾归一为 LF，不要删除。Pandoc 输出的正文就是 CRLF。
+- `@mathjax/src` 必须在顶层 `node_modules` 且与插件声明一致（当前由 package.json 显式固定 4.1.2）。只留在 `hexo-filter-mathjax/node_modules` 下时，顶层 `@mathjax/mathjax-mhchem-font-extension` 解析不到它，插件加载失败。
+- 插件加载失败时 `hexo generate` 仍返回退出码 0，公式会以 `\(...\)` 原样漏进页面。构建后必须抽查公式页：页面里 `mjx-container` 数量为 0 就是渲染没跑。
