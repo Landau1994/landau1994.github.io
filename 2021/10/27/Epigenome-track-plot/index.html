@@ -295,7 +295,7 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title">Epigenome_track_plot</h2>
             <div class="post-meta">
-                本文共计7797个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
+                本文共计8117个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
                     您是第&nbsp;<span id="busuanzi_value_page_pv"></span>&nbsp;位看到它们的小伙伴</span>
             </div>
         </div>
@@ -346,6 +346,15 @@ data.frame。</li>
 <p>示例里复现了 <em>Nature</em> 2016 小鼠植入前胚胎 ATAC-seq 的 Fig
 1b、ENCODE mESC DNaseI 轨道；Hi-C 用 <code>GENOVA::pyramid()</code>
 画三角，多张图用 <code>patchwork</code>/<code>cowplot</code> 拼。</p>
+<figure>
+<img src="/figure/posts/epigenome-track-plot/atac-seq-track-r.webp" alt="多阶段 ATAC-seq 信号轨道与基因模型">
+<figcaption aria-hidden="true">多阶段 ATAC-seq
+信号轨道与基因模型</figcaption>
+</figure>
+<p><em>图 1：用 <code>myBigwigTrack()</code>/<code>myGenePlot()</code>
+画出的多轨道图——2-cell 到 ICM 各两个重复、不同细胞数的 mESC、ENCODE
+DNase-seq
+与基因模型共享同一条坐标轴（mm9，chr10:128,222,630–128,407,404）。</em></p>
 <p>局限也明显：</p>
 <ol type="1">
 <li>函数靠 <code>source()</code>
@@ -571,10 +580,19 @@ API</td>
 <code>importGInteractions()</code> 读
 <code>.hic</code>/<code>.cool</code>，把交互弧叠在基因模型和信号轨道旁边；要做矩阵层面的定量分析，还是
 cooler/cooltools 这条线更合适。</p>
-<p>再往上一层是“从序列直接预测”的模型：<strong>AlphaGenome</strong>（Nature
+<figure>
+<img src="/figure/posts/epigenome-track-plot/hic-pyramid-genova.webp" alt="Hi-C 三角热图与 ATAC-seq 轨道混排">
+<figcaption aria-hidden="true">Hi-C 三角热图与 ATAC-seq
+轨道混排</figcaption>
+</figure>
+<p><em>图 2：<code>GENOVA::pyramid()</code> 画的 Hi-C
+三角热图（ICM），下方叠 2-cell 到 ICM 的 ATAC-seq
+轨道与基因模型（chr10:94–97 Mb）；矩阵与线性轨道共享横轴，这是”矩阵 +
+轨道”混排的典型版式。</em></p>
+<p>再往上一层是”从序列直接预测”的模型：<strong>AlphaGenome</strong>（Nature
 2026）把 3D 接触图谱和 5,930 条功能轨道一起预测（站内已有<a href="/2026/02/25/AlphaGenome/">一篇笔记</a>），<strong>Borzoi</strong>
 预测 RNA-seq coverage，<strong>EpiGePT</strong>
-预测跨细胞系的染色质状态。它们的输出可以直接当成“预测轨道”画进 track
+预测跨细胞系的染色质状态。它们的输出可以直接当成”预测轨道”画进 track
 图，与实验 bigWig 并排比较——这是 2021 年时还不太现实的用法。</p>
 <blockquote>
 <p><strong>这份列表肯定不全。</strong> 只挑了“近期活跃 +
