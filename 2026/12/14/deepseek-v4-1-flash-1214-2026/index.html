@@ -1,0 +1,555 @@
+<!DOCTYPE HTML>
+<html class="no-js" lang="zh-CN">
+<head>
+    <!--[if lte IE 9]>
+<meta http-equiv="refresh" content="0;url=https://landau1994.github.io/warn.html">
+<![endif]-->
+<meta charset="utf-8">
+<meta http-equiv="X-DNS-Prefetch-Control" content="on">
+<link rel="dns-prefetch" href="https://landau1994.github.io">
+<link rel="dns-prefetch" href="//www.google-analytics.com">
+<link rel="prefetch" href="https://landau1994.github.io">
+<link rel="prefetch" href="//www.google-analytics.com">
+
+
+<link rel="prerender" href="https://landau1994.github.io">
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
+<meta http-equiv="mobile-agent" content="format=html5; url=https://landau1994.github.io">
+<meta name="author" content="Longteng Wang">
+
+<link rel="stylesheet" href="/css/JSimple.css">
+
+
+<link rel="shortcut icon" href="/images/favicon.png">
+
+
+<title>DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位（转载） - Coding for Life Sciences</title>
+
+<meta name="keywords" content="DeepSeek,DeepSeek V4.1 Flash,V4.1-Flash-1214,CUA,Computer Use Agent,Agent">
+
+<meta name="description" content="转载 DeepSeek《DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位》：V4.1-Flash-1214 在 Agent 与 CUA 能力、并行工具调用、3D 建模及自训练基础设施任务上的更新。">
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      flowchart: {
+        useMaxWidth: false
+      }
+    });
+  </script>
+
+    
+
+    
+
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
+<body>
+
+<div id="nav">
+    <nav class="nav-menu">
+        <a class="site-name current" href="/" title="CLS">CLS</a>
+        
+        <a class="site-index current" href="/"><i class="fa fa-home"></i><span>首页</span></a>
+        <a href="/archives" title="归档"><i class="fa fa-archives"></i><span>归档</span></a>
+        <a href="/tags" title="标签"><i class="fa fa-tags"></i><span>标签</span></a>
+        
+        
+        <a href="/help" title="帮助">
+            <i class="fa fa-question-circle"></i>
+            <span>帮助</span>
+        </a>
+        
+        
+        <a href="/publications" title="论文">
+            <i class="fa fa-file-text-o"></i>
+            <span>论文</span>
+        </a>
+        
+        <a href="/home-en/" title="English"><i class="fa fa-language"></i><span>EN</span></a>
+        
+    </nav>
+</div>
+
+<div class="nav-user">
+    <a class="btn-search" href="#"><i class="fa fa-search"></i></a>
+    <a class="btn-read-mode" href="#"><i class="fa fa-sun-o"></i></a>
+    <a class="btn-sns-qr" href="javascript:"><i class="fa fa-telegram"></i></a>
+</div>
+
+<div id="wrapper" class="clearfix">
+    <div id="body">
+        <div class="main" id="main">
+            <div id="cover">
+    <div class="cover-img"></div>
+    <div class="cover-info">
+        
+        <h1 class="cover-siteName">Coding for Life Science</h1>
+        <h3 class="cover-siteTitle">Coding for Life Science</h3>
+        <p class="cover-siteDesc">关注从数据和模型中获取生物知识的博客</p>
+        <div class="cover-sns">
+            
+    &nbsp;&nbsp;<div class="btn btn-telegram">
+        <a href="" target="_blank" title="telegram" ref="friend">
+            <i class="fa fa-telegram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-instagram">
+        <a href="" target="_blank" title="instagram" ref="friend">
+            <i class="fa fa-instagram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-twitter">
+        <a href="https://twitter.com/Landau1994" target="_blank" title="twitter" ref="friend">
+            <i class="fa fa-twitter"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-github">
+        <a href="https://github.com/Landau1994" target="_blank" title="github" ref="friend">
+            <i class="fa fa-github"></i>
+        </a>
+    </div>
+
+
+        </div>
+    </div>
+</div>
+
+            <div class="page-title">
+    <ul>
+        <li><a href="/">最近</a></li>
+        
+            
+                <li class="">
+                    <a href="/categories/genomics" data-name="基因组学">基因组学</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/implementation" data-name="AI工程">AI工程</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/reference" data-name="文献阅读">文献阅读</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/math" data-name="数学学习">数学学习</a>
+                </li>
+            
+                <li class="active">
+                    <a href="/categories/others" data-name="其他">其他</a>
+                </li>
+            
+        
+        <li class="page-search">
+    <form id="search" class="search-form">
+        <input type="text"
+               readonly="readonly"
+               id="local-search-input-tip"
+               placeholder="读物检索~" />
+        <button type="button" disabled="disabled" class="search-form-submit"><i class="fa fa-search"></i></button>
+    </form>
+</li>
+
+    </ul>
+</div>
+<div class="main-inner">
+    <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+        <div class="post-header">
+            <div class="post-author clearfix">
+                <a class="avatar fleft" href="https://github.com/Landau1994"
+                   target="_blank">
+                    <img width="48" src="/images/faceicon.png" alt="avatar"/>
+                </a>
+                <p><span class="label">作者</span>
+                    <a href="https://github.com/Landau1994"
+                       target="_blank">夏目沉吟</a>
+                    <span title="最后编辑于&nbsp;2026-12-14">2026-12-14</span>
+                </p>
+                <p>An apprentice in bioinformatics</p>
+            </div>
+            <h2 class="post-title">DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位（转载）</h2>
+            <div class="post-meta">
+                本文共计1999个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
+                    您是第&nbsp;<span id="busuanzi_value_page_pv"></span>&nbsp;位看到它们的小伙伴</span>
+            </div>
+        </div>
+        <div class="post-content markdown-body">
+            <p><img src="/figure/posts/deepseek-v4-1-flash-2026/cover.webp"></p>
+<blockquote>
+<p><strong>转载</strong> ｜ 原文：<a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/kp59x8zx02tD3MjdFRezfw">DeepSeek V4.1
+Flash 进阶更新：自主执行，一步到位</a> ｜ 公众号：DeepSeek ｜
+2026-12-14</p>
+</blockquote>
+<p>原文文字与图片版权归公众号「DeepSeek」所有，本文仅作学习存档；如涉版权问题请联系删除。</p>
+<p>DeepSeek V4.1 Flash 通过英伟达 GPU 和昇腾 950DT
+联合训练，现已迭代至最新版本
+<strong>V4.1-Flash-1214</strong>，官方网页端、APP 与 API
+模型已同步变更为新模型，API 调用方式保持不变。</p>
+<p>新版本针对前代模型遗留的若干痛点问题进行了系统性优化。基准测试数据显示，V4.1-Flash-1214
+的整体性能已媲美参数规模为其数倍的其他开源模型，但仍与海外顶尖模型存在差距。</p>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig01.webp" alt="DeepSeek V4.1-Flash-1214 与竞品在多项基准测试上的对比">
+<figcaption aria-hidden="true">DeepSeek V4.1-Flash-1214
+与竞品在多项基准测试上的对比</figcaption>
+</figure>
+<p>此外，相比 1017 版本，V4.1-Flash-1214
+在总输出长度相近的情况下，借助并行工具调用，显著压缩了模型等待工具返回结果的次数与时间，将端到端任务耗时极大缩短。</p>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig02.webp" alt="DeepSWE v1.1 与 Terminal-Bench 4.1 上的性能—墙钟时间帕累托前沿">
+<figcaption aria-hidden="true">DeepSWE v1.1 与 Terminal-Bench 4.1
+上的性能—墙钟时间帕累托前沿</figcaption>
+</figure>
+<p>如图所示，在 Coding 任务（DeepSWE v1.1）与长程任务（Terminal-Bench
+4.1）上，性能—墙钟时间帕累托前沿显著优化。</p>
+<p>V4.1-Flash-1214 在 Agent
+能力全面提升的基础上，着重强化了<strong>模型自主使用电脑执行长程复杂任务的
+CUA（Computer Use Agent）能力</strong>。通过一定的 Agent
+框架，用户只需提供对应权限和明确指令，模型即可通过后台使用电脑、读取屏幕信息并完成一系列操作行为，替用户达成实际任务目标、节省大量时间精力。</p>
+<p>新模型的 CUA 能力在 DeepSeek Harness（需升级至 0.3.0-rc2
+版本）、Codex、Claude Code 以及 OpenCode 等框架中均支持调用，并适配了
+DSH CUA、Trycua、Codex CUA 等各类 Computer Use
+后端组合，具体配置方法可参考官方 API 文档：API 指南 - 自动电脑操作。</p>
+<p>以下是 V4.1-Flash-1214
+模型在多种工作任务与生活场景内操作电脑执行复杂任务的展示：</p>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig03.webp" alt="在 Codex 中提出购物需求">
+<figcaption aria-hidden="true">在 Codex 中提出购物需求</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig04.webp" alt="模型根据需求搜索商品，浏览评论区分类查看各类真实评价">
+<figcaption aria-hidden="true">模型根据需求搜索商品，浏览评论区分类查看各类真实评价</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig05.webp" alt="模型主动与客服沟通确认商品性能细节">
+<figcaption aria-hidden="true">模型主动与客服沟通确认商品性能细节</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig06.webp" alt="选定商品后加入购物车，等待用户确认付款">
+<figcaption aria-hidden="true">选定商品后加入购物车，等待用户确认付款</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig07.webp" alt="在 DSH 中输入投递要求并提供简历">
+<figcaption aria-hidden="true">在 DSH
+中输入投递要求并提供简历</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig08.webp" alt="模型根据指令要求和简历信息，搜索确定合适的企业岗位">
+<figcaption aria-hidden="true">模型根据指令要求和简历信息，搜索确定合适的企业岗位</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig09.webp" alt="注册企业招聘网站，提交简历文件">
+<figcaption aria-hidden="true">注册企业招聘网站，提交简历文件</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig10.webp" alt="依据简历内容，在招聘网站内自动填写个人信息">
+<figcaption aria-hidden="true">依据简历内容，在招聘网站内自动填写个人信息</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig11.webp" alt="给模型提供一张室内家居场景的静态照片，要求进行建模">
+<figcaption aria-hidden="true">给模型提供一张室内家居场景的静态照片，要求进行建模</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig12.webp" alt="模型在 Blender 中对照片内容进行还原建模">
+<figcaption aria-hidden="true">模型在 Blender
+中对照片内容进行还原建模</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig13.webp" alt="对建模进行渲染">
+<figcaption aria-hidden="true">对建模进行渲染</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig14.webp" alt="利用建模结果，在 PS 中进行平面海报设计制图">
+<figcaption aria-hidden="true">利用建模结果，在 PS
+中进行平面海报设计制图</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig15.webp" alt="在 DSH 中输入修改要求并提供原始版本的 PPT 文档">
+<figcaption aria-hidden="true">在 DSH 中输入修改要求并提供原始版本的 PPT
+文档</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig16.webp" alt="模型主动搜索插图素材、编辑替换并逐页添加动画效果">
+<figcaption aria-hidden="true">模型主动搜索插图素材、编辑替换并逐页添加动画效果</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig17.webp" alt="修改前后的 PPT 展示效果对比">
+<figcaption aria-hidden="true">修改前后的 PPT 展示效果对比</figcaption>
+</figure>
+<p>DeepSeek-V4.1-Flash-1214 模型在 3D
+建模等从零开始构建完整项目方面的能力也得到了进阶提升，能够通过较少的指令提示和素材参照对一些复杂的视频动态场景进行建模还原。</p>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig18.webp" alt="利用 three.js 和自定义 GLSL shader 制作的金属鹈鹕骑钻石自行车 3D 模型">
+<figcaption aria-hidden="true">利用 three.js 和自定义 GLSL shader
+制作的金属鹈鹕骑钻石自行车 3D 模型</figcaption>
+</figure>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig19.webp" alt="建模复刻机械手解魔方的视频片段">
+<figcaption aria-hidden="true">建模复刻机械手解魔方的视频片段</figcaption>
+</figure>
+<p>V4.1-Flash-1214
+对算子编写、框架设计等模型自我训练所需的能力进行了增强。为此，我们构造了两个内部评测集：Internal-RSI-Infra-Bench
+涵盖分布式并行与通信、强化学习基础设施、Agent Harness
+开发、容错存储以及大规模集群故障与性能排查等核心工程能力；Internal-Ascend-Kernel-Bench
+专门评测在昇腾 950DT 计算卡上编写复杂算子的能力。以下是 V4.1-Flash-1214
+模型在自我训练相关任务内部评测集上的表现：</p>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig20.webp" alt="V4.1-Flash-1214 在自我训练相关任务内部评测集上的表现">
+<figcaption aria-hidden="true">V4.1-Flash-1214
+在自我训练相关任务内部评测集上的表现</figcaption>
+</figure>
+<p>DeepSeek-V4.1-Flash-1214 模型权重下载地址：</p>
+<ul>
+<li><p><strong>Hugging Face:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" class="uri">https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214</a></p></li>
+<li><p><strong>ModelScope:</strong> <a target="_blank" rel="noopener" href="https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214" class="uri">https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214</a></p></li>
+</ul>
+<figure>
+<img src="/figure/posts/deepseek-v4-1-flash-2026/fig21.webp" alt="DeepSeek 招聘二维码">
+<figcaption aria-hidden="true">DeepSeek 招聘二维码</figcaption>
+</figure>
+
+            
+                
+
+            
+        </div>
+        <div class="post-tool">
+            <a class="btn-thumbs-up" href="javascript:void(0);" data-cid="52" title="95">
+                <i class="fa fa-thumbs-up" aria-hidden="true"></i> 打赏
+            </a>
+        </div>
+        
+        <div class="post-tags">标签：
+            
+            <a href="/tags/note/">note</a>
+            
+            <a href="/tags/AI/">AI</a>
+            
+            <a href="/tags/llm/">llm</a>
+            
+            <a href="/tags/deepseek/">deepseek</a>
+            
+            <a href="/tags/agent/">agent</a>
+            
+        </div>
+        
+    </article>
+    
+        <p style="text-align: center">本文代表个人观点，内容仅供参考。若有不恰当之处，望不吝赐教！</p>
+    
+    
+    
+
+</div>
+
+
+        </div><!-- end #main-->
+    </div><!-- end #body -->
+    
+<footer class="footer">
+    <div class="footer-inner" style="text-align: 'center'">
+        <p>
+            
+            <a href="/about"  title="关于">关于</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <!-- 自定义链接 -->
+            <a href="/help" title="帮助" >帮助</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/links" title="友链">友链</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/sitemap.xml" title="地图">地图</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/home-en/" title="English">English</a>
+            
+        </p>
+        <p>
+            本站已建立&nbsp<a href="/timeline" id="siteBuildingTime"></a>&nbsp天，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="licence">采用知识共享署名-相同方式共享 4.0 国际许可协议创作</a><br/>
+            ©2017-<span id="cpYear"></span> 基于&nbsp<a href="http://hexo.io" target="_blank" rel="nofollow">Hexo</a>
+            ，主题采用&nbsp&nbsp<a href="https://github.com/tangkunyin/hexo-theme-jsimple" target="_blank" rel="bookmark">JSimple</a>
+            ，作者&nbsp<a href="https://landau1994.github.io" target="_blank" rel="friend">landau1994</a>
+            ，Hosted by <a href="https://pages.github.com/" target="_blank" rel="nofollow">GitHub Pages</a>
+            <br/>
+            <span id="busuanzi_container_site_pv" style="display: none;">
+                本站总访问量 <span id="busuanzi_value_site_pv"><i class="fa fa-spinner fa-spin"></i></span> 次
+            </span>
+            &nbsp; | &nbsp;
+            <span id="busuanzi_container_site_uv" style="display: none;">
+                本站访客数 <span id="busuanzi_value_site_uv"><i class="fa fa-spinner fa-spin"></i></span> 人
+            </span>
+        </p>
+    </div>
+</footer>
+
+<script src="/js/SimpleCore.js"></script>
+
+
+<script defer src="https://events.vercount.one/js"></script>
+
+</div>
+<!-- search pop -->
+<div class="popup search-popup local-search-popup">
+    <div class="local-search-header clearfix">
+        <span class="search-icon">
+            <i class="fa fa-search"></i>
+        </span>
+        <span class="popup-btn-close">
+            <i class="fa fa-times-circle"></i>
+        </span>
+        <div class="local-search-input-wrapper">
+            <input id="local-search-input"
+                   spellcheck="false"
+                   type="text"
+                   autocomplete="off"
+                   placeholder="请输入查询关键词"/>
+        </div>
+    </div>
+    <div id="local-search-result"></div>
+</div>
+<div class="fixed-btn">
+    <a class="btn-gotop" href="javascript:"> <i class="fa fa-angle-up"></i></a>
+</div>
+<script>
+    $(function () {
+        var jsi_config = {
+            buildingTime: '08/01/2018',
+            current: $('.post-tags').length > 0 ? 'post' : 'archive',
+            snsQRCode: '/images/sns-qrcode.png',
+            donateImg: '/images/donate-qr.png',
+            localSearch: { dbPath: '' },
+            readMode: 'day'
+        };
+        
+            jsi_config.localSearch = {
+                dbPath: '/search.json',
+                trigger: 'auto',
+                topN: '1',
+                unescape: 'false'
+            }
+        
+        SimpleCore.init(jsi_config);
+        
+    });
+</script>
+</body>
+</html>

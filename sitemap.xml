@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://landau1994.github.io/2026/12/14/deepseek-v4-1-flash-1214-2026/</loc>
+    
+    <lastmod>2026-12-14</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://landau1994.github.io/2026/12/14/pku-virtual-embryo-2026/</loc>
     
     <lastmod>2026-12-14</lastmod>
@@ -389,7 +398,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2025/01/12/%E7%9F%A5%E4%B9%8E%E4%B8%8A%E7%9A%84%E6%9C%89%E8%B6%A3%E7%9A%84%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E9%97%AE%E9%A2%98%E6%B1%87%E6%80%BB/</loc>
+    <loc>https://landau1994.github.io/2020/04/16/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9C%A8%E7%94%9F%E7%89%A9%E5%AD%A6%E6%9C%89%E5%BA%94%E7%94%A8%E5%90%97/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -398,7 +407,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/04/16/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9C%A8%E7%94%9F%E7%89%A9%E5%AD%A6%E6%9C%89%E5%BA%94%E7%94%A8%E5%90%97/</loc>
+    <loc>https://landau1994.github.io/2025/01/12/%E7%9F%A5%E4%B9%8E%E4%B8%8A%E7%9A%84%E6%9C%89%E8%B6%A3%E7%9A%84%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E9%97%AE%E9%A2%98%E6%B1%87%E6%80%BB/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -524,7 +533,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/04/20/Learnigraph-1-ManuNetworkDataBasic/</loc>
+    <loc>https://landau1994.github.io/2020/05/27/LearnSeurat-Intergrate/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -533,7 +542,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/05/27/LearnSeurat-Intergrate/</loc>
+    <loc>https://landau1994.github.io/2020/04/20/Learnigraph-1-ManuNetworkDataBasic/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -797,6 +806,13 @@
   </url>
   
   <url>
+    <loc>https://landau1994.github.io/tags/sc-seq/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://landau1994.github.io/tags/Graph/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -805,13 +821,6 @@
   
   <url>
     <loc>https://landau1994.github.io/tags/Network/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://landau1994.github.io/tags/sc-seq/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -867,20 +876,6 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/atherosclerosis/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://landau1994.github.io/tags/inflammation/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://landau1994.github.io/tags/algebra/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -902,21 +897,14 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/protein-structure/</loc>
+    <loc>https://landau1994.github.io/tags/atherosclerosis/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/casp17/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://landau1994.github.io/tags/ai-agent/</loc>
+    <loc>https://landau1994.github.io/tags/inflammation/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -972,6 +960,27 @@
   </url>
   
   <url>
+    <loc>https://landau1994.github.io/tags/protein-structure/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/casp17/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/ai-agent/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://landau1994.github.io/tags/llm/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -994,6 +1003,20 @@
   
   <url>
     <loc>https://landau1994.github.io/tags/paper-translation/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/deepseek/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/agent/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1035,20 +1058,6 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/ipsc/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://landau1994.github.io/tags/marfan-syndrome/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://landau1994.github.io/tags/spatial-transcriptomics/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -1064,6 +1073,20 @@
   
   <url>
     <loc>https://landau1994.github.io/tags/diffusion-model/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/ipsc/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/marfan-syndrome/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
