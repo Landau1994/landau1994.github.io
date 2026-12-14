@@ -33,6 +33,10 @@ git commit -m "update depend package"
 git push origin source
 ```
 
+> On Windows, `npm.ps1` is blocked by the PowerShell execution policy, so use `npm.cmd`.
+> The weekly Saturday writing reminder also runs this check (`npm.cmd outdated`, `npm.cmd audit`); dependency changes ship together with the post only after the build is verified.
+> `@mathjax/src` is pinned to 4.1.2 (paired with `hexo-filter-mathjax`, must live at the top-level `node_modules`) — do not bump it alone.
+
 #### Interactive upgrade (recommended)
 Use `npm-upgrade` to choose and bump dependency versions in `package.json`:
 ```shell
@@ -73,6 +77,8 @@ To use the locally installed Hexo:
 
 ## Changelog
 
+- **2026-12-14**: The weekly writing reminder now also maintains dependencies: each Saturday it runs `outdated` and `audit` per the README, and dependency changes are published together with the post only after build verification (`mjx-container` > 0, no `data-mjx-error`). Today's check: only `@mathjax/src` 4.1.3 available (kept at 4.1.2 by convention); `npm audit` reports 3 moderate issues in the stylus chain, pending upstream.
+- **2026-12-12**: Published UDL chapter 3 exercise notes (3.7–3.12): non-unique least-squares parameters, per-layer computation graphs for Heaviside/tanh/rect activations, slopes and degeneracies of linear regions, and parameter counts for two networks (with 6 figures).
 - **2026-12-06**: Fixed the visitor counter. `busuanzi.simple.js` stored PV/UV only in each visitor's `localStorage`, so the footer totals restarted at 0 for every browser and the per-post "you are the Nth friend" line was always 1. The footer now loads Vercount (busuanzi-compatible IDs, server-side shared counts); containers stay hidden when the API fails instead of falling back to local fake numbers, and the per-post view count is inside a container too. Rewrote `themes/jsimple/BUSUANZI.md`.
 - **2026-11-30**: A concentrated update of site structure and content.
   - Theme & pages: fixed sticky ordering (`top` now applies to the home page only) and category-tab highlighting; renamed the "Programming practice" category to "AI Engineering"; regrouped the tags page (Domain & topics / Methods & techniques / Themes & series) and sorted by usage, turned `tags-bg.png` into a faint background; rebuilt `/timeline/` as a phase-based timeline; added a Publications page (`/publications/`, split into first author, co-first author and co-authored; data from Google Scholar).

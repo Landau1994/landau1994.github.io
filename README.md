@@ -33,6 +33,10 @@ git commit -m "update depend package"
 git push origin source
 ```
 
+> Windows 上 `npm.ps1` 会被 PowerShell 执行策略拦住，用 `npm.cmd` 调用。
+> 每周六的写作定时任务会按本节顺带检查一次依赖：`npm.cmd outdated`、`npm.cmd audit`，有补丁/安全更新就更新，构建验证通过后再随文章一起发布。
+> `@mathjax/src` 固定为 4.1.2（与 `hexo-filter-mathjax` 配套，且必须在顶层 `node_modules`），不要单独跳版。
+
 #### 交互式升级 (推荐)
 使用 `npm-upgrade` 交互式选择并升级 `package.json` 中的依赖版本：
 ```shell
@@ -76,6 +80,7 @@ git push origin source
 
 ## 更新日志
 
+- **2026-12-14**: 周末写作任务的定时提醒加入依赖维护：每周六先按 README「依赖包更新」检查 `outdated` 与 `audit`，依赖改动须经构建验证（公式页 `mjx-container` > 0、无 `data-mjx-error`）后才随文章发布。当日检查：仅 `@mathjax/src` 4.1.3 可选（按约定保持 4.1.2），`npm audit` 有 3 个 moderate（stylus 链）待上游修复。
 - **2026-12-12**: 发布 UDL 第 3 章习题笔记（3.7–3.12）：最小二乘下参数不唯一、Heaviside/tanh/矩形函数三种激活的逐层计算图、线性区域的斜率关系与退化条件、两个网络的参数计数（含 6 张图）。
 - **2026-12-06**: 修复访问统计。原 `busuanzi.simple.js` 只把 PV/UV 记在访客自己的 `localStorage` 里，页脚「本站总访问量 / 本站访客数」对每个浏览器都从 0 开始，文章页「您是第 N 位看到它们的小伙伴」恒为 1。改为页脚加载 Vercount（不蒜子兼容接口，服务端共享计数），容器失败时保持隐藏、不再回退到本地假数字；文章页的浏览量也一并纳入容器控制。同步重写 `themes/jsimple/BUSUANZI.md`。
 - **2026-12-05**: 时间线页改为半自动：新增 `scripts/timeline.js` 的 `timeline_since` 标签，2026 年起的月份清单在构建时按 `site.posts` 生成，新文章无需手工补录。发布 UDL 第 3 章习题笔记（3.1–3.6，含教材原图与重画的计算图三张）。
