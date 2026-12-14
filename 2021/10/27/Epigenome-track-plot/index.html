@@ -28,9 +28,9 @@
 
 <title>Epigenome_track_plot - Coding for Life Sciences</title>
 
-<meta name="keywords" content="Biology, Data Science,AI,Informatics,Modeling;">
+<meta name="keywords" content="epigenome track,bigWig,Hi-C,ggplot2,ChromSkills">
 
-<meta name="description" content="关注从数据和模型中获取生物知识的博客">
+<meta name="description" content="表观基因组轨道图与 3D 基因组可视化：从 R/ggplot2 实践到 2023–2026 新工具盘点，兼谈 ChromSkills。">
 
 
 
@@ -295,17 +295,403 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title">Epigenome_track_plot</h2>
             <div class="post-meta">
-                本文共计191个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
+                本文共计7797个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
                     您是第&nbsp;<span id="busuanzi_value_page_pv"></span>&nbsp;位看到它们的小伙伴</span>
             </div>
         </div>
         <div class="post-content markdown-body">
-            <h1 id="epigenome-track-visulalization-by-r">Epigenome track
-visulalization by R</h1>
-<p>Recently, I create a new repo to visulizaiton Epigenome track by
-<code>ggplot2()</code> ecosytem.</p>
-<p>Details can be found at
-https://github.com/Landau1994/PlotEpiTrackByR</p>
+            <h1 id="epigenome-track-可视化从-rggplot2-到-3d-基因组与-agent-工具2026-更新">Epigenome
+track 可视化：从 R/ggplot2 到 3D 基因组与 agent 工具（2026 更新）</h1>
+<blockquote>
+<p><strong>导语</strong>：2021
+年写这篇时，正文只有两句话和一个仓库链接。五年过去，“把多条量纲不同的信号对齐到同一条基因组坐标轴上”这件事没变，变的是工具链：R
+端多了更省事的封装，Hi-C 分析被 cooler/cooltools 统一，而 ChromSkills
+这类”给 agent 用的领域 Skill
+库”开始把老手的默认参数写成可审计的规则。以下是一次迟到的更新。</p>
+</blockquote>
+<h2 id="一轨道图难在哪">一、轨道图难在哪</h2>
+<ul>
+<li><strong>坐标</strong>：BED 是 0-based half-open，GFF/IGV 显示按
+1-based 计，差一位；跨工具拼图时最容易出错。</li>
+<li><strong>量纲</strong>：y 轴是 RPM/CPM 还是相对 input 的
+fold-change，log 还是不 log，多条轨道要不要共享 y
+轴范围，都会改变读者对”强/弱”的判断。</li>
+<li><strong>平滑与降采样</strong>：rolling mean（常见 100 bp
+窗口）会改变 peak 的胖瘦；为了出图快而
+down-sample，弱信号可能直接消失。</li>
+<li><strong>版式</strong>：所有 panel 必须共享 x
+轴、宽度像素级一致，否则基因模型和信号条对不齐——这正是 IGV 截图 +
+Illustrator 的痛点。</li>
+</ul>
+<p>所以出版级轨道图的本质，是一个<strong>受约束的多面板布局问题</strong>，不是”画一条曲线”。</p>
+<h2 id="二2021-年的方案plotepitrackbyr">二、2021
+年的方案：PlotEpiTrackByR</h2>
+<p>仓库：<a target="_blank" rel="noopener" href="https://github.com/Landau1994/PlotEpiTrackByR">Landau1994/PlotEpiTrackByR</a>，MIT，R。当时的动机很直接：把
+IGV 截图后在 Adobe Illustrator
+里反复对齐、改字体、调色块的时间省下来。</p>
+<p>两个核心函数改编自 <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41592-021-01282-5">Signac</a>（Stuart et
+al., <em>Nature Methods</em> 2021）里的 <code>AnnotationPlot()</code> 与
+<code>BigwigTrack()</code>：</p>
+<ul>
+<li><code>myGenePlot()</code>：从 TxDb/org.db
+取转录本，画带链方向箭头的基因模型；</li>
+<li><code>myBigwigTrack()</code>：按区域读 bigWig，支持平滑、log
+归一、bar/面积样式、y 轴范围与降采样；</li>
+<li>辅助函数负责 bedGraph → bigWig（依赖 <code>bedGraphToBigWig</code>
+与 <code>chrom.sizes</code>），以及把 TxDb 展开成绘图用的
+data.frame。</li>
+</ul>
+<p>骨架大致是这样（参数以仓库 readme 为准）：</p>
+<figure class="highlight r"><table><tr><td class="code"><pre><span class="line">source<span class="punctuation">(</span><span class="string">"myfunction_lib.R"</span><span class="punctuation">)</span></span><br><span class="line">region <span class="operator">&lt;-</span> <span class="string">"chr10:128222630-128407404"</span></span><br><span class="line"></span><br><span class="line">p_gene <span class="operator">&lt;-</span> myGenePlot<span class="punctuation">(</span>annotation <span class="operator">=</span> mm9.tx<span class="punctuation">,</span> region <span class="operator">=</span> region<span class="punctuation">,</span></span><br><span class="line">                     arrow_sbreaks <span class="operator">=</span> <span class="number">600</span><span class="punctuation">,</span> font_size <span class="operator">=</span> <span class="number">18</span><span class="punctuation">,</span> label_size <span class="operator">=</span> <span class="number">3</span><span class="punctuation">)</span></span><br><span class="line"></span><br><span class="line">p_bw <span class="operator">&lt;-</span> myBigwigTrack<span class="punctuation">(</span>region <span class="operator">=</span> as<span class="punctuation">(</span>region<span class="punctuation">,</span> <span class="string">"GRanges"</span><span class="punctuation">)</span><span class="punctuation">,</span></span><br><span class="line">                      bigwig <span class="operator">=</span> <span class="string">"data/ENCODE_mESC_DNaseI.bw"</span><span class="punctuation">,</span></span><br><span class="line">                      smooth <span class="operator">=</span> <span class="number">100</span><span class="punctuation">,</span> lognorm <span class="operator">=</span> <span class="literal">FALSE</span><span class="punctuation">,</span> type <span class="operator">=</span> <span class="string">"bar"</span><span class="punctuation">,</span></span><br><span class="line">                      y_label <span class="operator">=</span> <span class="string">"DNase-seq"</span><span class="punctuation">,</span> track.color <span class="operator">=</span> <span class="string">"#446195"</span><span class="punctuation">,</span></span><br><span class="line">                      max.downsample <span class="operator">=</span> <span class="number">3000</span><span class="punctuation">,</span> downsample.rate <span class="operator">=</span> <span class="number">0.1</span><span class="punctuation">)</span></span><br><span class="line"></span><br><span class="line">library<span class="punctuation">(</span>patchwork<span class="punctuation">)</span></span><br><span class="line">p_gene <span class="operator">/</span> p_bw</span><br></pre></td></tr></table></figure>
+<p>示例里复现了 <em>Nature</em> 2016 小鼠植入前胚胎 ATAC-seq 的 Fig
+1b、ENCODE mESC DNaseI 轨道；Hi-C 用 <code>GENOVA::pyramid()</code>
+画三角，多张图用 <code>patchwork</code>/<code>cowplot</code> 拼。</p>
+<p>局限也明显：</p>
+<ol type="1">
+<li>函数靠 <code>source()</code>
+加载，不是包：没有文档、版本号与测试；</li>
+<li>直接改编 Signac 1.4.0 的实现（而不是调用其
+API），上游升级后容易坏；</li>
+<li>Hi-C 只覆盖三角热图，没有 TAD/loop 叠加与 P(s) 曲线；</li>
+<li>仓库自 2021 年后没有新提交。</li>
+</ol>
+<p>所以下面这半篇，基本是”如果今天重做，会选什么”。</p>
+<h2 id="三20222026可以换上的新工具">三、2022–2026：可以换上的新工具</h2>
+<p>严格按”最近三年”算是 2023
+年起；下面把几个更早发布、但现在仍是默认选项或仍在活跃维护的工具（如
+trackViewer、plotgardener）也放进来，年份栏保留真实年份，方便判断。</p>
+<h3 id="静态轨道图">3.1 静态轨道图</h3>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>工具</th>
+<th>语言</th>
+<th>年份</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trackplot</td>
+<td>Python</td>
+<td>2023</td>
+<td>组合多组学：RNA-seq sashimi、ATAC/ChIP 信号、单细胞 ATAC+RNA
+同图；可编程，也能出交互网页</td>
+</tr>
+<tr>
+<td>ggcoverage</td>
+<td>R</td>
+<td>2023</td>
+<td>BAM/BigWig/bedGraph/TSV 输入，多分组多组学 coverage，峰值叠加，纯
+ggplot2 定制</td>
+</tr>
+<tr>
+<td>tidyCoverage</td>
+<td>R/Bioc</td>
+<td>2024</td>
+<td>先把 coverage 抽成 CoverageExperiment，按 feature 聚合后画 TSS/peak
+热图与曲线，与 plyranges 工作流打通</td>
+</tr>
+<tr>
+<td>pyGenomeTracks 3.8+</td>
+<td>Python</td>
+<td>2023+</td>
+<td>ini 配置式轨道：bigWig、narrowPeak、Hi-C/mcool、TAD、arcs；R 端可用
+rGenomeTracks 包一层</td>
+</tr>
+<tr>
+<td>plotgardener</td>
+<td>R</td>
+<td>2022</td>
+<td>坐标式多面板排版，支持 Hi-C 三角/方阵；做出版级多 panel
+仍是首选之一</td>
+</tr>
+<tr>
+<td>trackViewer</td>
+<td>R/Bioc</td>
+<td>2019</td>
+<td>轨道层叠 + <code>browseTracks()</code>
+交互浏览（htmlwidget）；<code>lolliplot()</code>/<code>dandelionPlot()</code>
+画密集变异与甲基化；能画 Hi-C 交互弧；至今仍在维护</td>
+</tr>
+<tr>
+<td>Gviz</td>
+<td>R/Bioc</td>
+<td>长期维护</td>
+<td>经典 Track 对象体系；更新慢，胜在稳定、示例多</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>trackplot</strong> 的卖点是把”同一区域、不同
+assay”放进一张图，并生成可交互网页；给合作者看时比静态 PDF 省事。</li>
+<li><strong>ggcoverage</strong> 与 <strong>tidyCoverage</strong> 代表 R
+端两种思路：前者”输入文件→成图”一条龙，后者”先整理成 tidy
+数据结构，再自己用 ggplot2 画”，更适合嵌进已有的
+SummarizedExperiment/Seurat 工作流。</li>
+<li><strong>pyGenomeTracks</strong>
+仍是”不想写代码时最快出图”的答案：一个 ini
+描述全部轨道，命令行一次渲染；新版支持 <code>mcool</code> 方阵与
+<code>vhighlight</code> 区域高亮，Hi-C 场景更顺手。</li>
+<li><strong>trackViewer</strong>
+是老包里最值得补上的一条：<code>browseTracks()</code>
+把整组轨道变成可在浏览器里缩放、开关的
+htmlwidget，<code>lolliplot()</code>/<code>dandelionPlot()</code>
+专治密集的变异与甲基化点位，<code>importGInteractions()</code>
+还能直接读
+<code>.hic</code>/<code>.cool</code>。如果只想要”一个包从基因模型、信号到变异和交互弧全包”，它仍然很省事。</li>
+<li>甲基化/修饰碱基是另一条线：nanopore 数据常用
+<strong>methylartist</strong>（2022）配合 IGV 看单读段甲基化，与 bigWig
+轨道的思路不同。</li>
+</ul>
+<h3 id="交互式浏览器">3.2 交互式浏览器</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>工具</th>
+<th>年份</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JBrowse 2</td>
+<td>2023</td>
+<td>模块化浏览器，结构变异（SV）与共线性视图强，适合做项目内共享入口</td>
+</tr>
+<tr>
+<td>igv.js</td>
+<td>2023</td>
+<td>把 IGV 嵌进网页/补充材料，API 简单</td>
+</tr>
+<tr>
+<td>Gosling.js</td>
+<td>2022</td>
+<td>语法化的基因组可视化，适合自定义视图与大规模轨道</td>
+</tr>
+<tr>
+<td>Chromoscope</td>
+<td>2023</td>
+<td>多尺度看 SV，轨道与矩阵联动</td>
+</tr>
+<tr>
+<td>HiGlass</td>
+<td>2018 起</td>
+<td>Hi-C/轨道的 tile 服务，多尺度缩放的事实标准</td>
+</tr>
+</tbody>
+</table>
+<p>选择逻辑很简单：<strong>投稿图</strong>用静态（R 或
+pyGenomeTracks），<strong>探索与分享</strong>用浏览器。两者不冲突——常见做法是先用
+HiGlass 找区域，再用 pyGenomeTracks 出终稿。</p>
+<h3 id="hi-c-3d-基因组">3.3 Hi-C / 3D 基因组</h3>
+<p>Hi-C
+这五年最大的变化不是”又出了个新包”，而是<strong>格式与工具链收敛</strong>：<code>cooler</code>（HDF5、多分辨率
+mcool）几乎成了事实标准，Python 侧围绕它长出一整套分析工具。</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>工具</th>
+<th>语言</th>
+<th>年份</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cooltools</td>
+<td>Python</td>
+<td>2024</td>
+<td>insulation/boundary、TAD、loop、P(s)、saddle、compartment；命令行 +
+API</td>
+</tr>
+<tr>
+<td>HiCool</td>
+<td>R/Bioc</td>
+<td>2023</td>
+<td>fastq → mcool 的 R 接口，附 QC 报告</td>
+</tr>
+<tr>
+<td>HiContacts</td>
+<td>R/Bioc</td>
+<td>2022</td>
+<td>ggplot2 风格的 Hi-C 矩阵、P(s)、compartment/TAD/loop</td>
+</tr>
+<tr>
+<td>scGHOST</td>
+<td>Python</td>
+<td>2024</td>
+<td>单细胞 subcompartment 注释（图嵌入 + 约束随机游走）</td>
+</tr>
+<tr>
+<td>scNanoHi-C</td>
+<td>实验+分析</td>
+<td>2023</td>
+<td>长读长单细胞 Hi-C，看单细胞内 multiway 互作</td>
+</tr>
+<tr>
+<td>C.Origami</td>
+<td>Python</td>
+<td>2023</td>
+<td>序列 + 细胞类型表观信号 → 预测 3D 接触图，可做 in silico 扰动</td>
+</tr>
+<tr>
+<td>HiCFoundation</td>
+<td>Python</td>
+<td>2026</td>
+<td>Hi-C 基础模型（ViT 式 masked autoencoder，1,015 套 Hi-C、300+
+物种），做分辨率增强、loop 检测与跨物种/多组学</td>
+</tr>
+<tr>
+<td>BandHiC</td>
+<td>Python</td>
+<td>2025（预印本）</td>
+<td>带状存储把内存压下来，目标亚 kb 分辨率 Hi-C</td>
+</tr>
+</tbody>
+</table>
+<p>静态出图方面，R 端除了 HiContacts，也可以用 trackViewer 的
+<code>importGInteractions()</code> 读
+<code>.hic</code>/<code>.cool</code>，把交互弧叠在基因模型和信号轨道旁边；要做矩阵层面的定量分析，还是
+cooler/cooltools 这条线更合适。</p>
+<p>再往上一层是”从序列直接预测”的模型：<strong>AlphaGenome</strong>（Nature
+2026）把 3D 接触图谱和 5,930 条功能轨道一起预测（站内已有<a href="/2026/02/25/AlphaGenome/">一篇笔记</a>），<strong>Borzoi</strong>
+预测 RNA-seq coverage，<strong>EpiGePT</strong>
+预测跨细胞系的染色质状态。它们的输出可以直接当成”预测轨道”画进 track
+图，与实验 bigWig 并排比较——这是 2021 年时还不太现实的用法。</p>
+<blockquote>
+<p><strong>这份列表肯定不全。</strong> 只挑了”近期活跃 +
+解决具体痛点”的一小部分；Sushi、ggbio、coolbox
+等更早或更垂直的工具没有展开，IGV/UCSC/WashU
+这类浏览器也不在比较范围内。欢迎到<a target="_blank" rel="noopener" href="https://github.com/Landau1994/landau1994.github.io">博客源码仓库</a>提
+issue 或 PR，补充你常用的包和使用场景。</p>
+</blockquote>
+<h2 id="四chromskills把分析套路写成-agent-的-skill">四、ChromSkills：把”分析套路”写成
+agent 的 Skill</h2>
+<p>2026 年比较值得单独说的一篇，是 Genome Biology 上的
+<strong>ChromSkills</strong>：</p>
+<blockquote>
+<p><strong>Yuxuan Zhang, Yiman Wang, Yang Tan, Yong Zhang.</strong>
+<em>ChromSkills enables interpretable and domain-guided agentic
+chromatin data analysis.</em> <strong>Genome Biology</strong> 2026,
+27:370. <a target="_blank" rel="noopener" href="https://doi.org/10.1186/s13059-026-04263-z" class="uri">https://doi.org/10.1186/s13059-026-04263-z</a></p>
+</blockquote>
+<p>一句话：它把染色质分析的专家决策逻辑与参数选择规则，写成了一组<strong>模块化、人可读的
+Skill</strong>，绑定到结构化的工具接口上，让支持 Skills 的 coding
+agent（Claude Code 等）按自然语言任务去组合执行。</p>
+<ul>
+<li><strong>覆盖范围</strong>：ChIP-seq、ATAC-seq、WGBS、Hi-C，以及多组学整合；以
+Docker 环境分发。</li>
+<li><strong>设计取向</strong>：不是把完整流程写死成
+pipeline，而是把”该用哪个工具、参数怎么选”拆成可组合的 Skill，每个 Skill
+通过 MCP 暴露的工具接口落地。</li>
+<li><strong>和轨道图直接相关的</strong>：<code>track-generation</code>
+—— 从 BAM 生成归一化 bigWig（RPM 或 fold-change），ATAC 自动做 Tn5
+offset 校正；还能算 TSS/target region 附近的 signal profile（deepTools
+的 computeMatrix/plotProfile 那套）。</li>
+<li><strong>论文结论</strong>：在若干代表性分析上，相对不受约束的 LLM
+分析，工具与参数选择的一致性、执行稳定性、token 效率都有改善。</li>
+</ul>
+<p>我的看法（这部分是个人判断）：</p>
+<ul>
+<li>它的价值不在”模型更聪明”，而在<strong>把默认参数显式化</strong>——归一化方式、peak
+合并距离、TAD 分辨率这类”老手凭经验”的选择，变成了可以
+review、可以版本管理的文本；</li>
+<li>代价是环境约束（Docker、支持 Skills
+的平台）和与具体工具版本的绑定；</li>
+<li>对非常规物种或 assay，Skill 里的默认值未必适用，需要自己改；</li>
+<li>输出仍然要人审。自动选出的参数是否匹配你的生物学问题，Agent
+不会替你判断。</li>
+</ul>
+<p>通用型的 skill 库（如 BioSkills 一类）覆盖更广，ChromSkills
+则只做染色质、做得更深。如果只是偶尔画一张图，没必要上
+agent；但如果是”几十个样本、同一套流程反复跑”，这种把流程固化成 Skill
+的思路，比每次重写脚本更可持续。</p>
+<h2 id="五今天的选型建议">五、今天的选型建议</h2>
+<ol type="1">
+<li><strong>单区域、论文终稿、要精确控制</strong> → R 的
+<code>ggplot2</code> + <code>patchwork</code>（或
+<code>plotgardener</code>）；密集变异/甲基化点位用
+<code>trackViewer</code> 的 lollipop/dandelion；Hi-C 三角/方阵用
+<code>HiContacts</code> 或 <code>pyGenomeTracks</code>。</li>
+<li><strong>多样本/多组学快速出图</strong> →
+<code>pyGenomeTracks</code>（ini）或 <code>trackplot</code>；R 用户选
+<code>ggcoverage</code>。</li>
+<li><strong>按 feature 聚合</strong>（TSS、peak 中心）→
+<code>tidyCoverage</code> + <code>ggplot2</code>。</li>
+<li><strong>交互探索/共享</strong> →
+<code>JBrowse 2</code>、<code>igv.js</code>、<code>HiGlass</code>；看 SV
+用 <code>Chromoscope</code>。</li>
+<li><strong>Hi-C 分析</strong> → <code>cooler</code>/<code>mcool</code>
++ <code>cooltools</code>；R 端 <code>HiCool</code> →
+<code>HiContacts</code>。</li>
+<li><strong>批量、可复现、少写胶水代码</strong> → 容器 +
+<code>ChromSkills</code> 一类 skill，并把 skill
+版本与镜像一起钉住。</li>
+<li><strong>无论走哪条路</strong>：把归一化方式、平滑窗口、分箱大小写进
+Methods；保存中间 bigWig/mcool，别只留 PDF。</li>
+</ol>
+<h2 id="参考">参考</h2>
+<ul>
+<li>仓库与旧文
+<ul>
+<li>PlotEpiTrackByR：<a target="_blank" rel="noopener" href="https://github.com/Landau1994/PlotEpiTrackByR" class="uri">https://github.com/Landau1994/PlotEpiTrackByR</a></li>
+<li>Signac：Stuart et al., <em>Nat Methods</em> 2021, <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41592-021-01282-5" class="uri">https://doi.org/10.1038/s41592-021-01282-5</a></li>
+</ul></li>
+<li>轨道与浏览器
+<ul>
+<li>trackplot：<a target="_blank" rel="noopener" href="https://doi.org/10.1371/journal.pcbi.1011477" class="uri">https://doi.org/10.1371/journal.pcbi.1011477</a></li>
+<li>ggcoverage：<a target="_blank" rel="noopener" href="https://doi.org/10.1186/s12859-023-05438-2" class="uri">https://doi.org/10.1186/s12859-023-05438-2</a></li>
+<li>tidyCoverage：<a target="_blank" rel="noopener" href="https://bioconductor.org/packages/tidyCoverage" class="uri">https://bioconductor.org/packages/tidyCoverage</a></li>
+<li>pyGenomeTracks：<a target="_blank" rel="noopener" href="https://github.com/deeptools/pyGenomeTracks" class="uri">https://github.com/deeptools/pyGenomeTracks</a></li>
+<li>plotgardener：<a target="_blank" rel="noopener" href="https://doi.org/10.1093/bioinformatics/btac057" class="uri">https://doi.org/10.1093/bioinformatics/btac057</a></li>
+<li>JBrowse 2：<a target="_blank" rel="noopener" href="https://doi.org/10.1186/s13059-023-02914-z" class="uri">https://doi.org/10.1186/s13059-023-02914-z</a></li>
+<li>igv.js：<a target="_blank" rel="noopener" href="https://doi.org/10.1093/bioinformatics/btac830" class="uri">https://doi.org/10.1093/bioinformatics/btac830</a></li>
+<li>Gosling.js：<a target="_blank" rel="noopener" href="https://doi.org/10.1109/TVCG.2021.3114876" class="uri">https://doi.org/10.1109/TVCG.2021.3114876</a></li>
+<li>Chromoscope：<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41592-023-02056-x" class="uri">https://doi.org/10.1038/s41592-023-02056-x</a></li>
+<li>methylartist：<a target="_blank" rel="noopener" href="https://doi.org/10.1093/bioinformatics/btac292" class="uri">https://doi.org/10.1093/bioinformatics/btac292</a></li>
+<li>trackViewer：<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41592-019-0430-y" class="uri">https://doi.org/10.1038/s41592-019-0430-y</a></li>
+</ul></li>
+<li>3D 基因组
+<ul>
+<li>cooltools：<a target="_blank" rel="noopener" href="https://doi.org/10.1371/journal.pcbi.1012067" class="uri">https://doi.org/10.1371/journal.pcbi.1012067</a></li>
+<li>HiCool：<a target="_blank" rel="noopener" href="https://bioconductor.org/packages/HiCool" class="uri">https://bioconductor.org/packages/HiCool</a></li>
+<li>HiContacts：<a target="_blank" rel="noopener" href="https://bioconductor.org/packages/HiContacts" class="uri">https://bioconductor.org/packages/HiContacts</a></li>
+<li>scGHOST：<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41592-024-02230-9" class="uri">https://doi.org/10.1038/s41592-024-02230-9</a></li>
+<li>scNanoHi-C：<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41592-023-01978-w" class="uri">https://doi.org/10.1038/s41592-023-01978-w</a></li>
+<li>C.Origami：<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41587-022-01612-8" class="uri">https://doi.org/10.1038/s41587-022-01612-8</a></li>
+<li>HiCFoundation：<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41592-026-03097-8" class="uri">https://doi.org/10.1038/s41592-026-03097-8</a></li>
+<li>BandHiC（预印本）：<a target="_blank" rel="noopener" href="https://doi.org/10.1101/2025.10.16.682752" class="uri">https://doi.org/10.1101/2025.10.16.682752</a></li>
+</ul></li>
+<li>预测模型
+<ul>
+<li><a href="/2026/02/25/AlphaGenome/">AlphaGenome 笔记</a></li>
+<li>Borzoi：<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41588-024-02053-6" class="uri">https://doi.org/10.1038/s41588-024-02053-6</a></li>
+<li>EpiGePT：<a target="_blank" rel="noopener" href="https://doi.org/10.1186/s13059-024-03449-7" class="uri">https://doi.org/10.1186/s13059-024-03449-7</a></li>
+</ul></li>
+<li>Agent / Skill
+<ul>
+<li>ChromSkills：<a target="_blank" rel="noopener" href="https://doi.org/10.1186/s13059-026-04263-z" class="uri">https://doi.org/10.1186/s13059-026-04263-z</a></li>
+<li>代码：<a target="_blank" rel="noopener" href="https://github.com/TongjiZhanglab/ChromSkills" class="uri">https://github.com/TongjiZhanglab/ChromSkills</a></li>
+</ul></li>
+</ul>
 
             
                 
@@ -321,6 +707,16 @@ https://github.com/Landau1994/PlotEpiTrackByR</p>
         <div class="post-tags">标签：
             
             <a href="/tags/note/">note</a>
+            
+            <a href="/tags/R/">R</a>
+            
+            <a href="/tags/ChIP-seq/">ChIP-seq</a>
+            
+            <a href="/tags/ATAC-seq/">ATAC-seq</a>
+            
+            <a href="/tags/HiC/">HiC</a>
+            
+            <a href="/tags/Python/">Python</a>
             
         </div>
         
