@@ -71,6 +71,10 @@ p_gene / p_bw
 
 示例里复现了 *Nature* 2016 小鼠植入前胚胎 ATAC-seq 的 Fig 1b、ENCODE mESC DNaseI 轨道；Hi-C 用 `GENOVA::pyramid()` 画三角，多张图用 `patchwork`/`cowplot` 拼。
 
+![多阶段 ATAC-seq 信号轨道与基因模型](/figure/posts/epigenome-track-plot/atac-seq-track-r.webp)
+
+*图 1：用 `myBigwigTrack()`/`myGenePlot()` 画出的多轨道图——2-cell 到 ICM 各两个重复、不同细胞数的 mESC、ENCODE DNase-seq 与基因模型共享同一条坐标轴（mm9，chr10:128,222,630–128,407,404）。*
+
 局限也明显：
 
 1. 函数靠 `source()` 加载，不是包：没有文档、版本号与测试；
@@ -131,7 +135,11 @@ Hi-C 这五年最大的变化不是“又出了个新包”，而是**格式与�
 
 静态出图方面，R 端除了 HiContacts，也可以用 trackViewer 的 `importGInteractions()` 读 `.hic`/`.cool`，把交互弧叠在基因模型和信号轨道旁边；要做矩阵层面的定量分析，还是 cooler/cooltools 这条线更合适。
 
-再往上一层是“从序列直接预测”的模型：**AlphaGenome**（Nature 2026）把 3D 接触图谱和 5,930 条功能轨道一起预测（站内已有[一篇笔记](/2026/02/25/AlphaGenome/)），**Borzoi** 预测 RNA-seq coverage，**EpiGePT** 预测跨细胞系的染色质状态。它们的输出可以直接当成“预测轨道”画进 track 图，与实验 bigWig 并排比较——这是 2021 年时还不太现实的用法。
+![Hi-C 三角热图与 ATAC-seq 轨道混排](/figure/posts/epigenome-track-plot/hic-pyramid-genova.webp)
+
+*图 2：`GENOVA::pyramid()` 画的 Hi-C 三角热图（ICM），下方叠 2-cell 到 ICM 的 ATAC-seq 轨道与基因模型（chr10:94–97 Mb）；矩阵与线性轨道共享横轴，这是"矩阵 + 轨道"混排的典型版式。*
+
+再往上一层是"从序列直接预测"的模型：**AlphaGenome**（Nature 2026）把 3D 接触图谱和 5,930 条功能轨道一起预测（站内已有[一篇笔记](/2026/02/25/AlphaGenome/)），**Borzoi** 预测 RNA-seq coverage，**EpiGePT** 预测跨细胞系的染色质状态。它们的输出可以直接当成"预测轨道"画进 track 图，与实验 bigWig 并排比较——这是 2021 年时还不太现实的用法。
 
 > **这份列表肯定不全。** 只挑了“近期活跃 + 解决具体痛点”的一小部分；Sushi、ggbio、coolbox 等更早或更垂直的工具没有展开，IGV/UCSC/WashU 这类浏览器也不在比较范围内。欢迎到[博客源码仓库](https://github.com/Landau1994/landau1994.github.io)提 issue 或 PR，补充你常用的包和使用场景。
 
