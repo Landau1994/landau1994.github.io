@@ -306,7 +306,7 @@ track 可视化：从 R/ggplot2 到 3D 基因组与 agent 工具（2026 更新�
 <p><strong>导语</strong>：2021
 年写这篇时，正文只有两句话和一个仓库链接。五年过去，“把多条量纲不同的信号对齐到同一条基因组坐标轴上”这件事没变，变的是工具链：R
 端多了更省事的封装，Hi-C 分析被 cooler/cooltools 统一，而 ChromSkills
-这类”给 agent 用的领域 Skill
+这类“给 agent 用的领域 Skill
 库”开始把老手的默认参数写成可审计的规则。以下是一次迟到的更新。</p>
 </blockquote>
 <h2 id="一轨道图难在哪">一、轨道图难在哪</h2>
@@ -315,7 +315,7 @@ track 可视化：从 R/ggplot2 到 3D 基因组与 agent 工具（2026 更新�
 1-based 计，差一位；跨工具拼图时最容易出错。</li>
 <li><strong>量纲</strong>：y 轴是 RPM/CPM 还是相对 input 的
 fold-change，log 还是不 log，多条轨道要不要共享 y
-轴范围，都会改变读者对”强/弱”的判断。</li>
+轴范围，都会改变读者对“强/弱”的判断。</li>
 <li><strong>平滑与降采样</strong>：rolling mean（常见 100 bp
 窗口）会改变 peak 的胖瘦；为了出图快而
 down-sample，弱信号可能直接消失。</li>
@@ -323,7 +323,7 @@ down-sample，弱信号可能直接消失。</li>
 轴、宽度像素级一致，否则基因模型和信号条对不齐——这正是 IGV 截图 +
 Illustrator 的痛点。</li>
 </ul>
-<p>所以出版级轨道图的本质，是一个<strong>受约束的多面板布局问题</strong>，不是”画一条曲线”。</p>
+<p>所以出版级轨道图的本质，是一个<strong>受约束的多面板布局问题</strong>，不是“画一条曲线”。</p>
 <h2 id="二2021-年的方案plotepitrackbyr">二、2021
 年的方案：PlotEpiTrackByR</h2>
 <p>仓库：<a target="_blank" rel="noopener" href="https://github.com/Landau1994/PlotEpiTrackByR">Landau1994/PlotEpiTrackByR</a>，MIT，R。当时的动机很直接：把
@@ -355,9 +355,9 @@ API），上游升级后容易坏；</li>
 <li>Hi-C 只覆盖三角热图，没有 TAD/loop 叠加与 P(s) 曲线；</li>
 <li>仓库自 2021 年后没有新提交。</li>
 </ol>
-<p>所以下面这半篇，基本是”如果今天重做，会选什么”。</p>
+<p>所以下面这半篇，基本是“如果今天重做，会选什么”。</p>
 <h2 id="三20222026可以换上的新工具">三、2022–2026：可以换上的新工具</h2>
-<p>严格按”最近三年”算是 2023
+<p>严格按“最近三年”算是 2023
 年起；下面把几个更早发布、但现在仍是默认选项或仍在活跃维护的工具（如
 trackViewer、plotgardener）也放进来，年份栏保留真实年份，方便判断。</p>
 <h3 id="静态轨道图">3.1 静态轨道图</h3>
@@ -429,14 +429,14 @@ rGenomeTracks 包一层</td>
 </tbody>
 </table>
 <ul>
-<li><strong>trackplot</strong> 的卖点是把”同一区域、不同
+<li><strong>trackplot</strong> 的卖点是把“同一区域、不同
 assay”放进一张图，并生成可交互网页；给合作者看时比静态 PDF 省事。</li>
 <li><strong>ggcoverage</strong> 与 <strong>tidyCoverage</strong> 代表 R
-端两种思路：前者”输入文件→成图”一条龙，后者”先整理成 tidy
+端两种思路：前者“输入文件→成图”一条龙，后者“先整理成 tidy
 数据结构，再自己用 ggplot2 画”，更适合嵌进已有的
 SummarizedExperiment/Seurat 工作流。</li>
 <li><strong>pyGenomeTracks</strong>
-仍是”不想写代码时最快出图”的答案：一个 ini
+仍是“不想写代码时最快出图”的答案：一个 ini
 描述全部轨道，命令行一次渲染；新版支持 <code>mcool</code> 方阵与
 <code>vhighlight</code> 区域高亮，Hi-C 场景更顺手。</li>
 <li><strong>trackViewer</strong>
@@ -445,7 +445,7 @@ SummarizedExperiment/Seurat 工作流。</li>
 htmlwidget，<code>lolliplot()</code>/<code>dandelionPlot()</code>
 专治密集的变异与甲基化点位，<code>importGInteractions()</code>
 还能直接读
-<code>.hic</code>/<code>.cool</code>。如果只想要”一个包从基因模型、信号到变异和交互弧全包”，它仍然很省事。</li>
+<code>.hic</code>/<code>.cool</code>。如果只想要“一个包从基因模型、信号到变异和交互弧全包”，它仍然很省事。</li>
 <li>甲基化/修饰碱基是另一条线：nanopore 数据常用
 <strong>methylartist</strong>（2022）配合 IGV 看单读段甲基化，与 bigWig
 轨道的思路不同。</li>
@@ -497,7 +497,7 @@ pyGenomeTracks），<strong>探索与分享</strong>用浏览器。两者不冲�
 HiGlass 找区域，再用 pyGenomeTracks 出终稿。</p>
 <h3 id="hi-c-3d-基因组">3.3 Hi-C / 3D 基因组</h3>
 <p>Hi-C
-这五年最大的变化不是”又出了个新包”，而是<strong>格式与工具链收敛</strong>：<code>cooler</code>（HDF5、多分辨率
+这五年最大的变化不是“又出了个新包”，而是<strong>格式与工具链收敛</strong>：<code>cooler</code>（HDF5、多分辨率
 mcool）几乎成了事实标准，Python 侧围绕它长出一整套分析工具。</p>
 <table>
 <colgroup>
@@ -571,19 +571,19 @@ API</td>
 <code>importGInteractions()</code> 读
 <code>.hic</code>/<code>.cool</code>，把交互弧叠在基因模型和信号轨道旁边；要做矩阵层面的定量分析，还是
 cooler/cooltools 这条线更合适。</p>
-<p>再往上一层是”从序列直接预测”的模型：<strong>AlphaGenome</strong>（Nature
+<p>再往上一层是“从序列直接预测”的模型：<strong>AlphaGenome</strong>（Nature
 2026）把 3D 接触图谱和 5,930 条功能轨道一起预测（站内已有<a href="/2026/02/25/AlphaGenome/">一篇笔记</a>），<strong>Borzoi</strong>
 预测 RNA-seq coverage，<strong>EpiGePT</strong>
-预测跨细胞系的染色质状态。它们的输出可以直接当成”预测轨道”画进 track
+预测跨细胞系的染色质状态。它们的输出可以直接当成“预测轨道”画进 track
 图，与实验 bigWig 并排比较——这是 2021 年时还不太现实的用法。</p>
 <blockquote>
-<p><strong>这份列表肯定不全。</strong> 只挑了”近期活跃 +
+<p><strong>这份列表肯定不全。</strong> 只挑了“近期活跃 +
 解决具体痛点”的一小部分；Sushi、ggbio、coolbox
 等更早或更垂直的工具没有展开，IGV/UCSC/WashU
 这类浏览器也不在比较范围内。欢迎到<a target="_blank" rel="noopener" href="https://github.com/Landau1994/landau1994.github.io">博客源码仓库</a>提
 issue 或 PR，补充你常用的包和使用场景。</p>
 </blockquote>
-<h2 id="四chromskills把分析套路写成-agent-的-skill">四、ChromSkills：把”分析套路”写成
+<h2 id="四chromskills把分析套路写成-agent-的-skill">四、ChromSkills：把“分析套路”写成
 agent 的 Skill</h2>
 <p>2026 年比较值得单独说的一篇，是 Genome Biology 上的
 <strong>ChromSkills</strong>：</p>
@@ -600,7 +600,7 @@ agent（Claude Code 等）按自然语言任务去组合执行。</p>
 <li><strong>覆盖范围</strong>：ChIP-seq、ATAC-seq、WGBS、Hi-C，以及多组学整合；以
 Docker 环境分发。</li>
 <li><strong>设计取向</strong>：不是把完整流程写死成
-pipeline，而是把”该用哪个工具、参数怎么选”拆成可组合的 Skill，每个 Skill
+pipeline，而是把“该用哪个工具、参数怎么选”拆成可组合的 Skill，每个 Skill
 通过 MCP 暴露的工具接口落地。</li>
 <li><strong>和轨道图直接相关的</strong>：<code>track-generation</code>
 —— 从 BAM 生成归一化 bigWig（RPM 或 fold-change），ATAC 自动做 Tn5
@@ -611,8 +611,8 @@ offset 校正；还能算 TSS/target region 附近的 signal profile（deepTools
 </ul>
 <p>我的看法（这部分是个人判断）：</p>
 <ul>
-<li>它的价值不在”模型更聪明”，而在<strong>把默认参数显式化</strong>——归一化方式、peak
-合并距离、TAD 分辨率这类”老手凭经验”的选择，变成了可以
+<li>它的价值不在“模型更聪明”，而在<strong>把默认参数显式化</strong>——归一化方式、peak
+合并距离、TAD 分辨率这类“老手凭经验”的选择，变成了可以
 review、可以版本管理的文本；</li>
 <li>代价是环境约束（Docker、支持 Skills
 的平台）和与具体工具版本的绑定；</li>
@@ -622,7 +622,7 @@ review、可以版本管理的文本；</li>
 </ul>
 <p>通用型的 skill 库（如 BioSkills 一类）覆盖更广，ChromSkills
 则只做染色质、做得更深。如果只是偶尔画一张图，没必要上
-agent；但如果是”几十个样本、同一套流程反复跑”，这种把流程固化成 Skill
+agent；但如果是“几十个样本、同一套流程反复跑”，这种把流程固化成 Skill
 的思路，比每次重写脚本更可持续。</p>
 <h2 id="五今天的选型建议">五、今天的选型建议</h2>
 <ol type="1">
