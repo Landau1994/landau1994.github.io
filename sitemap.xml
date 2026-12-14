@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://landau1994.github.io/2026/12/14/jepa-intro-2026/</loc>
+    
+    <lastmod>2026-12-14</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://landau1994.github.io/2026/12/14/fengji-post-ai-2026/</loc>
     
     <lastmod>2026-12-14</lastmod>
@@ -389,7 +398,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/04/08/%E8%AF%BB%E5%85%B3%E4%BA%8E%E5%A2%9E%E5%BC%BA%E5%AD%90%E7%A0%94%E7%A9%B6%E7%9A%84%E7%8E%B0%E7%8A%B6%E4%B8%8E%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%B8%80%E7%AF%87%E7%BB%BC%E8%BF%B0/</loc>
+    <loc>https://landau1994.github.io/2020/04/18/%E9%98%BF%E9%87%8C%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E9%A2%84%E8%B5%9B2020%E5%B9%B4%E7%9A%84%E4%B8%80%E9%81%93%E6%A6%82%E7%8E%87%E9%A2%98%E5%AD%A6%E4%B9%A0/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -398,7 +407,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/04/18/%E9%98%BF%E9%87%8C%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E9%A2%84%E8%B5%9B2020%E5%B9%B4%E7%9A%84%E4%B8%80%E9%81%93%E6%A6%82%E7%8E%87%E9%A2%98%E5%AD%A6%E4%B9%A0/</loc>
+    <loc>https://landau1994.github.io/2020/04/08/%E8%AF%BB%E5%85%B3%E4%BA%8E%E5%A2%9E%E5%BC%BA%E5%AD%90%E7%A0%94%E7%A9%B6%E7%9A%84%E7%8E%B0%E7%8A%B6%E4%B8%8E%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%B8%80%E7%AF%87%E7%BB%BC%E8%BF%B0/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -434,7 +443,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/04/05/quote-20200405/</loc>
+    <loc>https://landau1994.github.io/2020/04/20/pheatmap_advanced/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -443,7 +452,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/04/20/pheatmap_advanced/</loc>
+    <loc>https://landau1994.github.io/2020/04/05/quote-20200405/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -470,7 +479,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/04/20/LearnSeurat_CITEseq/</loc>
+    <loc>https://landau1994.github.io/2020/05/10/LearnSeurat-PBMC3k/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -479,7 +488,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/05/10/LearnSeurat-PBMC3k/</loc>
+    <loc>https://landau1994.github.io/2020/04/20/LearnSeurat_CITEseq/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -497,7 +506,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/05/27/LearnSeurat-Intergrate/</loc>
+    <loc>https://landau1994.github.io/2020/05/15/Learn-scibet/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -506,7 +515,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/05/15/Learn-scibet/</loc>
+    <loc>https://landau1994.github.io/2020/05/27/LearnSeurat-Intergrate/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -542,7 +551,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/04/04/Dobrow-chap1/</loc>
+    <loc>https://landau1994.github.io/2020/04/05/Dobrow-chap2/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -551,7 +560,7 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/2020/04/05/Dobrow-chap2/</loc>
+    <loc>https://landau1994.github.io/2020/04/04/Dobrow-chap1/</loc>
     
     <lastmod>2026-11-29</lastmod>
     
@@ -730,13 +739,6 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/R/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://landau1994.github.io/tags/stochastic-Process/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -759,6 +761,13 @@
   
   <url>
     <loc>https://landau1994.github.io/tags/HiC/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/R/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -828,6 +837,27 @@
   </url>
   
   <url>
+    <loc>https://landau1994.github.io/tags/algebra/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/galois-theory/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/number-theory/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://landau1994.github.io/tags/AI/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -863,21 +893,21 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/algebra/</loc>
+    <loc>https://landau1994.github.io/tags/protein-structure/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/galois-theory/</loc>
+    <loc>https://landau1994.github.io/tags/casp17/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/number-theory/</loc>
+    <loc>https://landau1994.github.io/tags/ai-agent/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -906,27 +936,6 @@
   
   <url>
     <loc>https://landau1994.github.io/tags/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E5%BE%84/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://landau1994.github.io/tags/protein-structure/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://landau1994.github.io/tags/casp17/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://landau1994.github.io/tags/ai-agent/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -996,6 +1005,27 @@
   </url>
   
   <url>
+    <loc>https://landau1994.github.io/tags/jepa/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/self-supervised-learning/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/world-model/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://landau1994.github.io/tags/spatial-transcriptomics/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -1017,13 +1047,6 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/virtual-cell/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://landau1994.github.io/tags/ipsc/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -1032,6 +1055,13 @@
   
   <url>
     <loc>https://landau1994.github.io/tags/marfan-syndrome/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://landau1994.github.io/tags/virtual-cell/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1080,13 +1110,6 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/world-model/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://landau1994.github.io/tags/riemann-hypothesis/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -1108,14 +1131,14 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/Probability/</loc>
+    <loc>https://landau1994.github.io/tags/cell-biology/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/tags/cell-biology/</loc>
+    <loc>https://landau1994.github.io/tags/Probability/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1145,14 +1168,14 @@
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/categories/implementation/</loc>
+    <loc>https://landau1994.github.io/categories/math/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://landau1994.github.io/categories/math/</loc>
+    <loc>https://landau1994.github.io/categories/implementation/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
