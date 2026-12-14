@@ -73,3 +73,5 @@
 - hexo-filter-mathjax 0.11（MathJax 4）的 LiteParser 只把 `\n` 当作标签内部的空白：正文带 CRLF 时，跨行的 `<a\r\nhref="...">` 会被切错，构建报 `Error: Can't find handler for document`。`scripts/normalize-newlines.js` 在 `after_post_render`（优先级 4，早于 mathjax 的 5）把正文行尾归一为 LF，不要删除。Pandoc 输出的正文就是 CRLF。
 - `@mathjax/src` 必须在顶层 `node_modules` 且与插件声明一致（当前由 package.json 显式固定 4.1.2）。只留在 `hexo-filter-mathjax/node_modules` 下时，顶层 `@mathjax/mathjax-mhchem-font-extension` 解析不到它，插件加载失败。
 - 插件加载失败时 `hexo generate` 仍返回退出码 0，公式会以 `\(...\)` 原样漏进页面。构建后必须抽查公式页：页面里 `mjx-container` 数量为 0 就是渲染没跑。
+- MathJax 4 默认只加载 `require` + `autoload`，AMS 等宏包不会自动补上：`\operatorname`、`\tfrac`、`\tag`、`\lvert`、`\Box`、`aligned`/`cases`/`pmatrix` 等会变成 merror 红框。`_config.yml` 的 `mathjax.extension_options.packages` 必须保留 `ams`、`mathtools`、`boldsymbol`、`newcommand`、`physics`，站点自用宏（如 `\argmax`）写在 `macros` 里。
+- 构建后除了看 `mjx-container`，还要扫一遍 merror：`data-mjx-error` 出现在页面里就说明有公式没渲染对（旧版插件把未定义命令渲染成红字，新版会直接报错，所以升级后要重扫一次）。一行检查：`Get-ChildItem public -Recurse -Filter index.html | Select-String 'data-mjx-error'`。

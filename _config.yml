@@ -138,6 +138,26 @@ mermaid:
   theme: default
   cdn: https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js
 
+# MathJax (hexo-filter-mathjax)
+# MathJax 4 不再默认加载 AMS 等 TeX 宏包，autoload 在本配置下也不会补上。
+# 不显式声明时，\operatorname、\tfrac、\tag、\lvert、\Box、\boldsymbol 以及
+# aligned / cases / pmatrix 等环境会渲染成 merror 红框（"Undefined control
+# sequence" / "Unknown environment"）。增删宏包后必须重建并抽查含公式页面。
+mathjax:
+  extension_options:
+    packages:
+      - ams
+      - mathtools
+      - boldsymbol
+      - newcommand
+      # physics 提供 \bold 等简写（旧版插件加载 AllPackages，默认带着它）
+      - physics
+    # 旧版插件把未定义命令渲染成红色文字（noundefined），新版会直接抛 merror；
+    # 这里补上站点实际用到的宏。
+    macros:
+      argmax: '\operatorname*{arg\,max}'
+      argmin: '\operatorname*{arg\,min}'
+
 # Pandoc renderer settings
 pandoc:
   timeout: 60000
