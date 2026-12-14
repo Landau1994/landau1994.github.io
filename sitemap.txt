@@ -1,9 +1,11 @@
+https://landau1994.github.io/timeline/index.html
+https://landau1994.github.io/2025/01/12/%E5%BE%85%E5%AE%8C%E6%88%90%E7%B3%BB%E5%88%97%E5%8D%9A%E6%96%87%E6%B8%85%E5%8D%95/
+https://landau1994.github.io/about/index.html
 https://landau1994.github.io/2021/10/27/Epigenome-track-plot/
 https://landau1994.github.io/2026/12/14/luna-tissue-reconstruction-2026/
 https://landau1994.github.io/2026/12/13/academic-golden-age-2026/
 https://landau1994.github.io/2026/12/13/cns-paper-translation/
 https://landau1994.github.io/2026/12/13/mit-hassabis-2026/
-https://landau1994.github.io/2025/01/12/%E5%BE%85%E5%AE%8C%E6%88%90%E7%B3%BB%E5%88%97%E5%8D%9A%E6%96%87%E6%B8%85%E5%8D%95/
 https://landau1994.github.io/2026/12/12/udl-ch3-exercises-2/
 https://landau1994.github.io/2026/12/11/marfan-stat1-vsmc-2026/
 https://landau1994.github.io/2026/12/10/2026%E5%B9%B4%E5%BA%A6%E4%B8%AD%E5%9B%BD%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%A6%E9%A2%86%E5%9F%9F%E5%8D%81%E5%A4%A7%E5%89%8D%E6%B2%BF%E7%A7%91%E5%AD%A6%E9%97%AE%E9%A2%98/
@@ -11,12 +13,10 @@ https://landau1994.github.io/2026/12/10/llm-pdb-geometry-2026/
 https://landau1994.github.io/2026/12/08/nmi-2026-noise-scaling-law/
 https://landau1994.github.io/2026/02/25/LUMI-lab/
 https://landau1994.github.io/2026/12/06/cell-ea-rare-variants-2026/
-https://landau1994.github.io/timeline/index.html
 https://landau1994.github.io/2026/12/05/udl-ch3-exercises-1/
 https://landau1994.github.io/2026/12/04/gdm-ai4s-2026/
 https://landau1994.github.io/2026/12/01/hybiobench-2026/
 https://landau1994.github.io/2018/08/01/%E5%87%A0%E4%B8%AA%E9%87%8D%E8%A6%81%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C%E7%9A%84%E6%8E%A8%E5%AF%BC/
-https://landau1994.github.io/about/index.html
 https://landau1994.github.io/publications/index.html
 https://landau1994.github.io/publications-en/index.html
 https://landau1994.github.io/about-en/index.html
