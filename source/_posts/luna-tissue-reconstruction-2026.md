@@ -46,6 +46,8 @@ photos:
 
 ## 方法
 
+![图 1 LUNA 的总体框架：a，解离单细胞的表达谱 UMAP（左）经“组织重建”还原为空间切片（右）；b，训练流程——表达谱作为条件、真实坐标加噪、去噪后得到预测坐标，损失对旋转平移不变；c，推断时从标准高斯噪声逐级去噪；d，推断时间与显存随细胞数线性增长（Yu et al., Nature Methods 2026, Fig. 1）](/figure/posts/luna-tissue-reconstruction-2026/fig1-overview.webp)
+
 ### 模型与损失
 
 LUNA 建立在条件去噪扩散概率模型（DDPM）之上：
@@ -86,6 +88,8 @@ $$
 
 ### 全脑尺度与零样本
 
+![图 2 123 万细胞的小鼠全脑重建：a，Animal 1 训练、Animal 2 推断；b，三个代表性切片的 ground truth（上）与预测（下）；c，四类神经递质；d，*Rxfp1*/*Rorb* 两个空间可变基因；e，*Rorb* 的 Moran's I 相关（ρ=0.99）；f–i，零样本设置下未见细胞类别（NP-CT-L6b Glut、血管细胞）的定位与标志基因（Yu et al., Nature Methods 2026, Fig. 2）](/figure/posts/luna-tissue-reconstruction-2026/fig2-wholebrain.webp)
+
 - 在 123 万细胞的 ABC MERFISH 数据上，重建坐标与真实位置的空间自相关（Moran's I）达到 Pearson $\rho = 0.95$；单个基因 *Rorb* 达到 $\rho = 0.99$。嗅球、皮层多层结构、脑干轮廓都能对上。
 - **零样本**：对训练集里完全没出现的 31 个大类细胞（例如 NP-CT-L6b 谷氨酸能神经元、血管细胞），模型仅凭共享的连续转录特征就把它们放到了正确的位置——皮层深层、脉管系统。这说明模型学到的不全是“细胞类型到位置的查表”，而包含了一层可插值的几何先验。
 
@@ -109,6 +113,8 @@ $$
 
 ### 数据补全
 
+![图 5 Slide-tags 稀疏数据的空间补全：a–e，小鼠 E14 脑；f–i，人黑色素瘤中 *CLU*+ / *DISC1FP1*+ 生态位；j–k，补全后检出的空间可变基因（含 *POLR3D*、*U2SURP*）（Yu et al., Nature Methods 2026, Fig. 5）](/figure/posts/luna-tissue-reconstruction-2026/fig5-slidetags.webp)
+
 Slide-tags 这类技术在微流控环节会丢失一部分细胞核的空间标签。LUNA 给这些丢失坐标的细胞核赋回位置：
 
 - 小鼠胚胎脑数据扩增 **95.5%**；
@@ -117,6 +123,8 @@ Slide-tags 这类技术在微流控环节会丢失一部分细胞核的空间标
 - 肿瘤细胞被分成 *CLU*+ 与 *DISC1FP1*+ 两个空间生态位。
 
 ### 帕金森病模型：不用测空间也能定位病灶
+
+![图 6 帕金森病模型的空间重建：a，α-syn PFF 注射与病理扩散示意；b，MERFISH 预训练 → 对照样本微调 → 3MPI 推断；c，NP-CT-L6b Glut 与 DG-IMN Glut 亚群的训练/测试/预测位置；d，局部基因表达差异识别病理区域；e–f，IF 染出的 α-syn 聚集区与 LUNA 预测的病理区域重合（Yu et al., Nature Methods 2026, Fig. 6）](/figure/posts/luna-tissue-reconstruction-2026/fig6-parkinson.webp)
 
 这是全文最有意思的一段。用野生型切片微调过的模型，去重建 3MPI 患病小鼠的切片；输入**没有任何空间坐标**，只靠表达谱差异，模型定位出的高密度区域正好是 IF 染出的 pSer129 $\alpha$-syn 纤维聚集区（杏仁核神经元聚集区），局部伴随 *Myl4*、*Cdh9*、*Bdnf* 等基因的紊乱。配套的判据是局部表达发散度（JSD）：病灶区域在重建空间里表现为局部表达异质性的异常升高。
 
@@ -164,3 +172,7 @@ Slide-tags 这类技术在微流控环节会丢失一部分细胞核的空间标
 - Russell AJC, et al. Slide-tags: scalable, multiplexed spatial profiling of single cells. *Nature*. 2024.
 - Ho J, Jain A, Abbeel P. Denoising Diffusion Probabilistic Models. *NeurIPS*. 2020.
 - Xu M, et al. GeoDiff: a geometric diffusion model for molecular conformation generation. *ICLR*. 2022.
+
+> 文中插图引自原论文（Yu et al., *Nature Methods*, 2026），版权归原作者与期刊所有，仅作学习引用。
+
+*最后更新于 2026-12-14。*
