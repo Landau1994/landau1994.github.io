@@ -295,7 +295,7 @@ mjx-container[display="true"] + br {
             </div>
             <h2 class="post-title">组织重建：用生成式 AI 从解离单细胞还原空间图谱（Nature Methods, 2026）</h2>
             <div class="post-meta">
-                本文共计5462个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
+                本文共计6306个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
                     您是第&nbsp;<span id="busuanzi_value_page_pv"></span>&nbsp;位看到它们的小伙伴</span>
             </div>
         </div>
@@ -323,6 +323,13 @@ mapping）</strong>：Tangram、CytoSPACE、scSpace、CeLEry
 </ul>
 <p>论文的假设是：多张空间切片上训练一个生成模型，配合全局/局部自注意力与一个对平移、旋转不变的相对距离损失，模型就能把“空间先验”学进参数里，之后只看表达谱也能反推位置。</p>
 <h2 id="方法">方法</h2>
+<figure>
+<img src="/figure/posts/luna-tissue-reconstruction-2026/fig1-overview.webp" alt="图 1 LUNA 的总体框架：a，解离单细胞的表达谱 UMAP（左）经“组织重建”还原为空间切片（右）；b，训练流程——表达谱作为条件、真实坐标加噪、去噪后得到预测坐标，损失对旋转平移不变；c，推断时从标准高斯噪声逐级去噪；d，推断时间与显存随细胞数线性增长（Yu et al., Nature Methods 2026, Fig. 1）">
+<figcaption aria-hidden="true">图 1 LUNA
+的总体框架：a，解离单细胞的表达谱
+UMAP（左）经“组织重建”还原为空间切片（右）；b，训练流程——表达谱作为条件、真实坐标加噪、去噪后得到预测坐标，损失对旋转平移不变；c，推断时从标准高斯噪声逐级去噪；d，推断时间与显存随细胞数线性增长（Yu
+et al., Nature Methods 2026, Fig. 1）</figcaption>
+</figure>
 <h3 id="模型与损失">模型与损失</h3>
 <p>LUNA 建立在条件去噪扩散概率模型（DDPM）之上：</p>
 <ul>
@@ -389,6 +396,16 @@ elastix 做弹性配准，DAPI 通道与 Xenium 坐标严格对齐。</li>
 染出来的同一片脑区。</p>
 <h2 id="结果">结果</h2>
 <h3 id="全脑尺度与零样本">全脑尺度与零样本</h3>
+<figure>
+<img src="/figure/posts/luna-tissue-reconstruction-2026/fig2-wholebrain.webp" alt="图 2 123 万细胞的小鼠全脑重建：a，Animal 1 训练、Animal 2 推断；b，三个代表性切片的 ground truth（上）与预测（下）；c，四类神经递质；d，Rxfp1/Rorb 两个空间可变基因；e，Rorb 的 Moran’s I 相关（ρ=0.99）；f–i，零样本设置下未见细胞类别（NP-CT-L6b Glut、血管细胞）的定位与标志基因（Yu et al., Nature Methods 2026, Fig. 2）">
+<figcaption aria-hidden="true">图 2 123 万细胞的小鼠全脑重建：a，Animal
+1 训练、Animal 2 推断；b，三个代表性切片的 ground
+truth（上）与预测（下）；c，四类神经递质；d，<em>Rxfp1</em>/<em>Rorb</em>
+两个空间可变基因；e，<em>Rorb</em> 的 Moran’s I
+相关（ρ=0.99）；f–i，零样本设置下未见细胞类别（NP-CT-L6b
+Glut、血管细胞）的定位与标志基因（Yu et al., Nature Methods 2026, Fig.
+2）</figcaption>
+</figure>
 <ul>
 <li>在 123 万细胞的 ABC MERFISH
 数据上，重建坐标与真实位置的空间自相关（Moran’s I）达到 Pearson <span class="math inline"><mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="1.17ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 517 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="\rho = 0.95"><g data-mml-node="mi" data-latex="\rho"><path data-c="1D70C" d="M361 442C248 442 154 320 129 220L33-169C31-177 30-182 30-185C30-206 40-216 61-216C76-216 89-208 99-193L160 46C183 7 215-13 256-13C322-13 380 19 431 84C478 145 502 210 502 277C502 368 449 442 361 442M359 412C402 412 423 381 423 319C423 292 417 257 406 212C384 127 353 70 314 40C293 24 274 16 255 16C236 16 219 23 206 36C185 57 175 79 175 100C176 107 178 119 182 136C205 231 225 292 241 320C276 381 315 412 359 412Z"></path></g></g></g></svg><mjx-break size="4"> </mjx-break><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="6.411ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2833.8 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="\rho = 0.95"><g data-mml-node="mo" data-latex="="><path data-c="3D" d="M698 367L80 367C64 367 56 359 56 344C56 329 64 321 80 321L698 321C714 321 722 329 722 344C722 356 711 367 698 367M698 179L80 179C64 179 56 171 56 156C56 141 64 133 80 133L698 133C714 133 722 141 722 156C722 169 711 179 698 179Z"></path></g><g data-mml-node="mn" data-latex="0.95" transform="translate(1055.8,0)"><path data-c="30" d="M249-22C390-22 460 92 460 320C460 473 428 575 365 625C330 652 291 666 250 666C109 666 39 551 39 320C39 136 88-22 249-22M361 524C368 489 371 425 371 332C371 240 367 172 360 128C347 48 310 8 249 8C226 8 203 17 182 34C155 57 139 104 132 176C129 201 128 253 128 332C128 419 131 480 136 513C145 568 163 603 191 618C213 630 232 636 249 636C314 636 350 583 361 524Z"></path><path data-c="2E" d="M192 53C192 82 168 106 139 106C110 106 86 82 86 53C86 24 110 0 139 0C168 0 192 24 192 53Z" transform="translate(500,0)"></path><path data-c="39" d="M116 140C83 140 67 123 67 89C67 14 128-22 207-22C287-22 351 18 398 99C437 166 457 243 457 329C457 456 434 546 388 599C349 644 304 666 253 666C194 666 145 645 106 602C63 557 42 503 42 440C42 379 60 327 96 284C134 238 183 215 242 215C294 215 334 243 361 299L361 286C361 177 342 103 303 63C272 30 239 14 206 14C166 14 137 23 118 42C149 42 165 60 165 91C165 119 144 140 116 140M243 246C204 246 175 266 155 306C144 329 138 374 138 439C138 504 145 548 158 573C180 613 212 633 253 633C294 633 324 608 343 558C354 531 361 485 361 420C361 333 322 246 243 246Z" transform="translate(778,0)"></path><path data-c="35" d="M118 315C123 315 129 319 134 326C164 371 205 393 257 393C292 393 319 373 337 332C348 305 354 264 354 209C354 146 346 102 331 76C306 35 272 14 229 14C162 14 109 62 91 114C94 113 96 114 100 114C130 114 155 137 155 167C155 198 130 219 100 219C65 219 50 200 50 163C50 63 131-22 231-22C292-22 344 0 386 44C428 88 449 141 449 202C449 260 432 310 398 353C361 400 315 423 259 423C212 423 171 408 138 378L138 556C165 548 191 544 218 544C264 544 304 555 338 578C369 597 390 616 402 634C408 642 411 648 411 651C411 661 406 666 396 666C341 645 294 634 256 634C211 634 168 643 127 662C122 664 118 665 114 665C105 665 100 656 100 637L100 345C100 324 100 315 118 315Z" transform="translate(1278,0)"></path></g></g></g></svg></mjx-container></span>；单个基因 <em>Rorb</em> 达到
@@ -421,6 +438,14 @@ GB，时间与显存都随细胞数线性增长。这一点决定了它能在百
 <em>Nefh</em>、皮层分层发育基因
 <em>Nr2f1</em>。作者的解读是：组织宏观拓扑在很大程度上被少数标志基因的表达模式“编码”了，这也解释了为什么仅凭表达谱就能恢复出相当准确的解剖结构。</p>
 <h3 id="数据补全">数据补全</h3>
+<figure>
+<img src="/figure/posts/luna-tissue-reconstruction-2026/fig5-slidetags.webp" alt="图 5 Slide-tags 稀疏数据的空间补全：a–e，小鼠 E14 脑；f–i，人黑色素瘤中 CLU+ / DISC1FP1+ 生态位；j–k，补全后检出的空间可变基因（含 POLR3D、U2SURP）（Yu et al., Nature Methods 2026, Fig. 5）">
+<figcaption aria-hidden="true">图 5 Slide-tags
+稀疏数据的空间补全：a–e，小鼠 E14 脑；f–i，人黑色素瘤中 <em>CLU</em>+ /
+<em>DISC1FP1</em>+ 生态位；j–k，补全后检出的空间可变基因（含
+<em>POLR3D</em>、<em>U2SURP</em>）（Yu et al., Nature Methods 2026, Fig.
+5）</figcaption>
+</figure>
 <p>Slide-tags 这类技术在微流控环节会丢失一部分细胞核的空间标签。LUNA
 给这些丢失坐标的细胞核赋回位置：</p>
 <ul>
@@ -433,6 +458,15 @@ GB，时间与显存都随细胞数线性增长。这一点决定了它能在百
 两个空间生态位。</li>
 </ul>
 <h3 id="帕金森病模型不用测空间也能定位病灶">帕金森病模型：不用测空间也能定位病灶</h3>
+<figure>
+<img src="/figure/posts/luna-tissue-reconstruction-2026/fig6-parkinson.webp" alt="图 6 帕金森病模型的空间重建：a，α-syn PFF 注射与病理扩散示意；b，MERFISH 预训练 → 对照样本微调 → 3MPI 推断；c，NP-CT-L6b Glut 与 DG-IMN Glut 亚群的训练/测试/预测位置；d，局部基因表达差异识别病理区域；e–f，IF 染出的 α-syn 聚集区与 LUNA 预测的病理区域重合（Yu et al., Nature Methods 2026, Fig. 6）">
+<figcaption aria-hidden="true">图 6 帕金森病模型的空间重建：a，α-syn PFF
+注射与病理扩散示意；b，MERFISH 预训练 → 对照样本微调 → 3MPI
+推断；c，NP-CT-L6b Glut 与 DG-IMN Glut
+亚群的训练/测试/预测位置；d，局部基因表达差异识别病理区域；e–f，IF
+染出的 α-syn 聚集区与 LUNA 预测的病理区域重合（Yu et al., Nature Methods
+2026, Fig. 6）</figcaption>
+</figure>
 <p>这是全文最有意思的一段。用野生型切片微调过的模型，去重建 3MPI
 患病小鼠的切片；输入<strong>没有任何空间坐标</strong>，只靠表达谱差异，模型定位出的高密度区域正好是
 IF 染出的 pSer129 <span class="math inline"><mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.448ex" height="1.025ex" role="img" focusable="false" viewBox="0 -442 640 453"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="\alpha"><g data-mml-node="mi" data-latex="\alpha"><path data-c="1D6FC" d="M310 442C241 442 179 412 124 353C69 294 41 229 41 159C41 61 107-11 205-11C274-11 342 16 410 69C425 16 456-11 502-11C538-11 589 27 589 63C589 72 584 76 573 76C566 76 560 72 557 64C549 43 528 18 505 18C488 18 479 50 479 115C479 129 482 140 488 147C515 180 539 218 558 260C583 314 598 354 602 380L602 384C599 391 593 394 586 394C581 393 575 385 568 371C547 299 518 237 479 186L479 236C479 352 421 442 310 442M403 211C403 152 404 116 405 103C340 46 274 18 207 18C150 18 122 53 122 122C122 180 155 288 178 324C216 383 260 413 309 413C340 413 361 401 374 377C381 365 386 353 391 342C399 319 403 258 403 211Z"></path></g></g></g></svg></mjx-container></span>-syn
@@ -539,6 +573,11 @@ profiling of single cells. <em>Nature</em>. 2024.</li>
 <li>Xu M, et al. GeoDiff: a geometric diffusion model for molecular
 conformation generation. <em>ICLR</em>. 2022.</li>
 </ul>
+<blockquote>
+<p>文中插图引自原论文（Yu et al., <em>Nature Methods</em>,
+2026），版权归原作者与期刊所有，仅作学习引用。</p>
+</blockquote>
+<p><em>最后更新于 2026-12-14。</em></p>
 
             
                 
