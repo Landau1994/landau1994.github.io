@@ -33,7 +33,7 @@ photos: /figure/posts/gemma-family-2026/cover.webp
 
 > **一句话** ｜ Gemma 是 Google DeepMind 的**开放权重模型家族**：Gemma 1–4 构成通用主线，PaliGemma、EmbeddingGemma、ShieldGemma 等变体负责专项任务；MedGemma、EmbeddingGemma for Biomedicine、CellGemma 则把这条路线延伸到医疗与生命科学。
 
-> 本文信息截至 2026-12-21，主要依据 [Gemma Models](https://gemma.ai/models/)、[Gemma Releases](https://gemma.ai/models/releases/) 和 Google Health AI Developer Foundations（HAI-DEF）的模型卡整理。题图与图 1 是本文根据官方模型文件绘制的示意图。
+> 本文信息截至 2026-12-21，主要依据 [Gemma Models](https://gemma.ai/models/)、[Gemma Releases](https://gemma.ai/models/releases/) 和 Google Health AI Developer Foundations（HAI-DEF）的模型卡整理；2026-12-21 更新：补充 EmbeddingGemma for Biomedicine 官方 GitHub 仓库的 notebook 与许可证信息。题图与图 1 是本文根据官方模型文件绘制的示意图。
 
 ## 先看全局：一条主线，加上一群“专才”
 
@@ -160,7 +160,7 @@ MedGemma 2 的重点，是从“多模态问答”转向**能够接入临床工�
 
 ### EmbeddingGemma for Biomedicine：生物医学多模态检索底座
 
-2026-12-17 发布的 EmbeddingGemma for Biomedicine 基于 EmbeddingGemma 2 和 Gemma 4 架构，是面向医疗检索的嵌入模型：
+2026-12-17 发布的 EmbeddingGemma for Biomedicine 是 HAI-DEF 中的**领域专用开放权重多模态嵌入模型**，基于 EmbeddingGemma 2 和 Gemma 4 架构。官方仓库把它定位在**非生成式**的医疗与生命科学开发工作流：多模态搜索、临床检索增强生成（RAG）、零样本分类和线性探测；如果需要生成式医疗应用，官方推荐使用 MedGemma。
 
 - 总计 740M 参数；文本 + 图像模式约 440M 活跃参数，纯文本约 270M；
 - 将临床文本、纵向 EHR、临床指南、生物医学文献、2D/多视角医学图像和序列化的单细胞 RNA-seq 表达谱映射到同一个 768 维空间；
@@ -168,6 +168,28 @@ MedGemma 2 的重点，是从“多模态问答”转向**能够接入临床工�
 - 典型用途包括医学图文检索、临床 RAG、指南检索、零样本分类、线性探测和细胞聚类；
 - 可与 MedGemma 2 搭配做私有化部署的临床 RAG；
 - 其音频编码器继承自 EmbeddingGemma 2，但没有针对生物医学音频做适配或评估。
+- **许可证分两部分**：模型权重适用 HAI-DEF Terms of Use；GitHub 仓库中的代码和 notebook 使用 Apache 2.0。
+
+#### 官方 GitHub 仓库里有什么
+
+[Google-Health/embeddinggemma-biomed](https://github.com/Google-Health/embeddinggemma-biomed) 提供了 10 个可直接运行的 notebook，覆盖从推理到微调的完整流程：
+
+| 类别 | Notebook | 内容 |
+|---|---|---|
+| 快速上手 | [quick_start_with_hugging_face](https://github.com/Google-Health/embeddinggemma-biomed/blob/main/notebooks/quick_start_with_hugging_face.ipynb) | 用 Hugging Face + Sentence Transformers 在本地计算医学图像与文本嵌入，包含任务前缀和 768/512/256 维截断 |
+| 分类 | [zero_shot_classification](https://github.com/Google-Health/embeddinggemma-biomed/blob/main/notebooks/zero_shot_classification.ipynb) | 无需标注数据，通过比较图像嵌入与文本提示做单标签/多标签医学图像分类 |
+| 分类 | [multi_image_classification](https://github.com/Google-Health/embeddinggemma-biomed/blob/main/notebooks/multi_image_classification.ipynb) | 把一个皮肤科病例的多张照片编码为一个输入，并与单图、平均嵌入或平均分数对比 |
+| 检索 | [image_text_and_literature_retrieval](https://github.com/Google-Health/embeddinggemma-biomed/blob/main/notebooks/image_text_and_literature_retrieval.ipynb) | 从生物医学文章中检索图表和图注，以及用不同任务前缀检索能回答生物医学问题的 PubMed 摘要 |
+| 检索 | [clinical_guideline_retrieval](https://github.com/Google-Health/embeddinggemma-biomed/blob/main/notebooks/clinical_guideline_retrieval.ipynb) | 用患者病历或简短问题检索临床实践指南的相关章节 |
+| 检索 | [ehr_retrieval](https://github.com/Google-Health/embeddinggemma-biomed/blob/main/notebooks/ehr_retrieval.ipynb) | 把合成患者的 FHIR 资源转换成文本，再检索与问题相关的医疗记录 |
+| 线性探测 | [linear_probe_image_classification](https://github.com/Google-Health/embeddinggemma-biomed/blob/main/notebooks/linear_probe_image_classification.ipynb) | 在冻结的图像嵌入上训练线性分类器，并评估所需标注样本量 |
+| 线性探测 | [single_cell_linear_probe](https://github.com/Google-Health/embeddinggemma-biomed/blob/main/notebooks/single_cell_linear_probe.ipynb) | 将单细胞 RNA-seq 过滤到 18,080 个训练用 canonical genes，写成文本后嵌入，用 UMAP 可视化并训练癌细胞系线性分类器 |
+| 微调 | [fine_tune_with_hugging_face](https://github.com/Google-Health/embeddinggemma-biomed/blob/main/notebooks/fine_tune_with_hugging_face.ipynb) | 用 Hugging Face 对图像-文本对做对比式微调 |
+| 微调 | [fine_tune_for_image_classification](https://github.com/Google-Health/embeddinggemma-biomed/blob/main/notebooks/fine_tune_for_image_classification.ipynb) | 加分类头进行多标签图像分类微调 |
+
+仓库还包含 `notebooks/canonical_genes.tsv`。官方单细胞 notebook 给出了训练时的预处理细节：先把基因过滤到 18,080 个 canonical human genes（训练集排除了 `MALAT1` 等高丰度非信息转录本），再把保留的 counts 归一化到 10,000 并做 `log1p`；随后按表达量从高到低排序，同值基因归为一组，写成“表达基因数 + 0.5 宽度的表达直方图 + 最多 2,048 个高表达基因”的文本；单细胞输入不做任务前缀，最大序列长度设为 6,400。跳过这一步基因过滤会让归一化和基因排序失真。
+
+实践上，quick start 建议在支持 `bfloat16` 的 GPU（如 NVIDIA L4、A100）上运行，也可以在 CPU 上用 `float32`，但会慢很多；纯文本或单细胞输入可以只加载文本编码器，跳过视觉编码器。做维度截断后，需要在 `float32` 中重新归一化向量。
 
 ### CellGemma：细胞扰动预测
 
@@ -197,7 +219,7 @@ TxGemma 基于 Gemma 2，提供 2B、9B、27B 三个尺寸，使用 Therapeutics
 | MedGemma 1 | Gemma 3 | 医疗文本与图像理解 | 4B 多模态、27B 文本、27B 多模态 |
 | MedGemma 1.5 | Gemma 3 | 3D 影像、WSI、纵向胸片、文档与 EHR | 4B 多模态 |
 | MedGemma 2 | Gemma 4 | 临床推理、工具调用、RAG、EHR、医疗语音 | 4B E4B 与 26B A4B |
-| EmbeddingGemma for Biomedicine | EmbeddingGemma 2 / Gemma 4 | 生物医学多模态检索与嵌入 | 740M 总参数，768 维 |
+| EmbeddingGemma for Biomedicine | EmbeddingGemma 2 / Gemma 4 | 生物医学多模态检索与嵌入 | 740M 总参数，768 维；代码 Apache 2.0 |
 | CellGemma | Gemma 4 E4B | 单细胞扰动预测 | 非对话模型，研究用途 |
 | TxGemma | Gemma 2 | 治疗学性质预测与对话 | 2B / 9B / 27B |
 | MedSigLIP | SigLIP-400M | 医学图像-文本检索与分类 | 非 Gemma 解码器 |
@@ -221,7 +243,7 @@ TxGemma 基于 Gemma 2，提供 2B、9B、27B 三个尺寸，使用 Therapeutics
 2. **MedSigLIP、MedASR 不是 Gemma 架构。** 它们是 HAI-DEF 中与 MedGemma 配套的专用组件，只是经常一起使用。
 3. **参数名称要看清。** E2B / E4B 是 effective parameters，`26B A4B` 是总参数 25.2B、激活约 3.8B 的 MoE；`4B` 和 `4.5B` 也并非简单等价。
 4. **上下文长度的“架构支持”和“已验证”可能不同。** 例如 MedGemma 2 26B 的 Gemma 4 架构支持 256K，但模型卡当前验证到 128K。
-5. **许可证不是统一的。** Gemma 4 是 Apache 2.0，较早的 Gemma 系列是 Gemma Terms of Use，HAI-DEF 模型使用 HAI-DEF 条款；商用或二次分发前要逐个确认。
+5. **许可证不是统一的。** Gemma 4 是 Apache 2.0，较早的 Gemma 系列是 Gemma Terms of Use，HAI-DEF 模型使用 HAI-DEF 条款；EmbeddingGemma for Biomedicine 的权重是 HAI-DEF Terms，而仓库代码是 Apache 2.0。商用或二次分发前要逐个确认。
 6. **生物医学模型的输出需要验证。** MedGemma、CellGemma、MedASR 都明确说明预测可能出错，不能替代实验验证或临床判断。
 
 ## 参考链接
@@ -237,6 +259,8 @@ TxGemma 基于 Gemma 2，提供 2B、9B、27B 三个尺寸，使用 Therapeutics
 - [MedGemma 2 模型卡](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card)
 - [MedGemma 1.5 模型卡](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.5)
 - [EmbeddingGemma for Biomedicine 模型卡](https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card)
+- [EmbeddingGemma for Biomedicine GitHub 仓库](https://github.com/Google-Health/embeddinggemma-biomed)
+- [EmbeddingGemma for Biomedicine Notebooks](https://github.com/Google-Health/embeddinggemma-biomed/tree/main/notebooks)
 - [TxGemma 模型卡](https://developers.google.com/health-ai-developer-foundations/txgemma/model-card)
 - [MedSigLIP 模型卡](https://developers.google.com/health-ai-developer-foundations/medsiglip/model-card)
 - [MedASR 模型卡](https://developers.google.com/health-ai-developer-foundations/medasr/model-card)
