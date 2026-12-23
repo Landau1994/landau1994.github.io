@@ -425,7 +425,14 @@ Copilot以其高效的代码补全和跨语言支持著称，但隐私和依赖�
 <script src="/js/SimpleCore.js"></script>
 
 
-<script defer src="https://events.vercount.one/js"></script>
+
+<script>
+window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = 'https://events.vercount.one/js';
+    document.body.appendChild(s);
+});
+</script>
 
 </div>
 <!-- search pop -->

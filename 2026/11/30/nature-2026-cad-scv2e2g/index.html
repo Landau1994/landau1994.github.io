@@ -705,7 +705,14 @@ Genetics</em>（本文所用单细胞增强子-基因预测模型 scE2G
 <script src="/js/SimpleCore.js"></script>
 
 
-<script defer src="https://events.vercount.one/js"></script>
+
+<script>
+window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = 'https://events.vercount.one/js';
+    document.body.appendChild(s);
+});
+</script>
 
 </div>
 <!-- search pop -->

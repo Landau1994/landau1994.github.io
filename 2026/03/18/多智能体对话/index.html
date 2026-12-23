@@ -407,7 +407,14 @@ API​</strong>​：智能体调用工具（搜索、计算等）时立即返�
 <script src="/js/SimpleCore.js"></script>
 
 
-<script defer src="https://events.vercount.one/js"></script>
+
+<script>
+window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = 'https://events.vercount.one/js';
+    document.body.appendChild(s);
+});
+</script>
 
 </div>
 <!-- search pop -->

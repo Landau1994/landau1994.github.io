@@ -624,7 +624,14 @@ Zenodo（doi:<a target="_blank" rel="noopener" href="https://doi.org/10.5281/zen
 <script src="/js/SimpleCore.js"></script>
 
 
-<script defer src="https://events.vercount.one/js"></script>
+
+<script>
+window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = 'https://events.vercount.one/js';
+    document.body.appendChild(s);
+});
+</script>
 
 </div>
 <!-- search pop -->
