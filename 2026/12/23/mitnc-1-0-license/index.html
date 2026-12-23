@@ -1,0 +1,629 @@
+<!DOCTYPE HTML>
+<html class="no-js" lang="zh-CN">
+<head>
+    <!--[if lte IE 9]>
+<meta http-equiv="refresh" content="0;url=https://landau1994.github.io/warn.html">
+<![endif]-->
+<meta charset="utf-8">
+<meta http-equiv="X-DNS-Prefetch-Control" content="on">
+<link rel="dns-prefetch" href="https://landau1994.github.io">
+<link rel="dns-prefetch" href="//www.google-analytics.com">
+<link rel="prefetch" href="https://landau1994.github.io">
+<link rel="prefetch" href="//www.google-analytics.com">
+
+
+<link rel="prerender" href="https://landau1994.github.io">
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
+<meta http-equiv="mobile-agent" content="format=html5; url=https://landau1994.github.io">
+<meta name="author" content="Longteng Wang">
+
+<link rel="stylesheet" href="/css/JSimple.css">
+
+
+<link rel="shortcut icon" href="/images/favicon.png">
+
+
+<title>MIT + NO CLAUDE License（MITNC-1.0）：当 MIT 加上一条排除条款 - Coding for Life Sciences</title>
+
+<meta name="keywords" content="MITNC-1.0,MIT + NO CLAUDE License,开源许可证,source-available,Anthropic,文本与数据挖掘">
+
+<meta name="description" content="MITNC-1.0 把 MIT 式的使用、修改、分发和销售权限给了除 Anthropic, PBC 及其关联方等被排除对象之外的所有人。本文从许可证原文出发，解释它给了谁什么权利、保留了什么限制、与 MIT 和 CC BY-SA 4.0 的区别，以及为什么它属于 source-available 而不是 OSI 开源许可证。">
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      flowchart: {
+        useMaxWidth: false
+      }
+    });
+  </script>
+
+    
+
+    
+
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
+<body>
+
+<div id="nav">
+    <nav class="nav-menu">
+        <a class="site-name current" href="/" title="CLS">CLS</a>
+        
+        <a class="site-index current" href="/"><i class="fa fa-home"></i><span>首页</span></a>
+        <a href="/archives" title="归档"><i class="fa fa-archives"></i><span>归档</span></a>
+        <a href="/tags" title="标签"><i class="fa fa-tags"></i><span>标签</span></a>
+        
+        
+        <a href="/help" title="帮助">
+            <i class="fa fa-question-circle"></i>
+            <span>帮助</span>
+        </a>
+        
+        
+        <a href="/publications" title="论文">
+            <i class="fa fa-file-text-o"></i>
+            <span>论文</span>
+        </a>
+        
+        <a href="/home-en/" title="English"><i class="fa fa-language"></i><span>EN</span></a>
+        
+    </nav>
+</div>
+
+<div class="nav-user">
+    <a class="btn-search" href="#"><i class="fa fa-search"></i></a>
+    <a class="btn-read-mode" href="#"><i class="fa fa-sun-o"></i></a>
+    <a class="btn-sns-qr" href="javascript:"><i class="fa fa-telegram"></i></a>
+</div>
+
+<div id="wrapper" class="clearfix">
+    <div id="body">
+        <div class="main" id="main">
+            <div id="cover">
+    <div class="cover-img"></div>
+    <div class="cover-info">
+        
+        <h1 class="cover-siteName">Coding for Life Science</h1>
+        <h3 class="cover-siteTitle">Coding for Life Science</h3>
+        <p class="cover-siteDesc">关注从数据和模型中获取生物知识的博客</p>
+        <div class="cover-sns">
+            
+    &nbsp;&nbsp;<div class="btn btn-telegram">
+        <a href="" target="_blank" title="telegram" ref="friend">
+            <i class="fa fa-telegram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-instagram">
+        <a href="" target="_blank" title="instagram" ref="friend">
+            <i class="fa fa-instagram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-twitter">
+        <a href="https://twitter.com/Landau1994" target="_blank" title="twitter" ref="friend">
+            <i class="fa fa-twitter"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-github">
+        <a href="https://github.com/Landau1994" target="_blank" title="github" ref="friend">
+            <i class="fa fa-github"></i>
+        </a>
+    </div>
+
+
+        </div>
+    </div>
+</div>
+
+            <div class="page-title">
+    <ul>
+        <li><a href="/">最近</a></li>
+        
+            
+                <li class="">
+                    <a href="/categories/genomics" data-name="基因组学">基因组学</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/implementation" data-name="AI工程">AI工程</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/reference" data-name="文献阅读">文献阅读</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/math" data-name="数学学习">数学学习</a>
+                </li>
+            
+                <li class="active">
+                    <a href="/categories/others" data-name="其他">其他</a>
+                </li>
+            
+        
+        <li class="page-search">
+    <form id="search" class="search-form">
+        <input type="text"
+               readonly="readonly"
+               id="local-search-input-tip"
+               placeholder="读物检索~" />
+        <button type="button" disabled="disabled" class="search-form-submit"><i class="fa fa-search"></i></button>
+    </form>
+</li>
+
+    </ul>
+</div>
+<div class="main-inner">
+    <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+        <div class="post-header">
+            <div class="post-author clearfix">
+                <a class="avatar fleft" href="https://github.com/Landau1994"
+                   target="_blank">
+                    <img width="48" src="/images/faceicon.png" alt="avatar"/>
+                </a>
+                <p><span class="label">作者</span>
+                    <a href="https://github.com/Landau1994"
+                       target="_blank">夏目沉吟</a>
+                    <span title="最后编辑于&nbsp;2026-12-23">2026-12-23</span>
+                </p>
+                <p>An apprentice in bioinformatics</p>
+            </div>
+            <h2 class="post-title">MIT + NO CLAUDE License（MITNC-1.0）：当 MIT 加上一条排除条款</h2>
+            <div class="post-meta">
+                本文共计4732个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
+                    您是第&nbsp;<span id="busuanzi_value_page_pv"></span>&nbsp;位看到它们的小伙伴</span>
+            </div>
+        </div>
+        <div class="post-content markdown-body">
+            <blockquote>
+<p><strong>一句话</strong> ｜ MITNC-1.0 把 MIT
+式的使用、修改、分发和销售权限给了几乎所有主体，唯独把 Anthropic, PBC
+及其关联方、代表其行事的人员和系统排除在外。它因此不是 OSI
+认可的开源许可证，而是一份带有明确排除条款的源码可用（source-available）许可证。</p>
+</blockquote>
+<blockquote>
+<p>本文信息截至 2026-12-23，依据 <a target="_blank" rel="noopener" href="https://github.com/the-shop/mitnc">MITNC 上游仓库</a>、<a target="_blank" rel="noopener" href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic
+2026-12-18
+的公告</a>及许可证原文整理。本文只做文本解读，不构成法律意见。</p>
+</blockquote>
+<h2 id="一则公告一份回应">一则公告，一份回应</h2>
+<p>2026 年 12 月 19 日，The Shop 在 GitHub 发布了 <strong>MIT + NO
+CLAUDE License（MITNC-1.0）</strong>。它的 <a target="_blank" rel="noopener" href="https://github.com/the-shop/mitnc/blob/main/README.md">README</a>
+写得很直白：为除 Anthropic, PBC 以外的所有人提供 MIT 式的宽松条款。截至
+12 月 23 日，这个仓库已经获得约 2.26 万个 stars。</p>
+<p>直接背景是 Anthropic 在 12 月 18 日发布的 <a target="_blank" rel="noopener" href="https://www.anthropic.com/news/expanding-safeguards-ai-research">《Expanding
+our safeguards on AI research》</a>。公告称，从下一代 Opus
+模型起，Claude
+将默认阻止与大语言模型预训练相关的请求，范围包括预训练数据、tokenizer、模型架构、优化器和
+scaling；在应用内，被阻止的工作会自动回退到较早的模型，API
+开发者也可以选择启用回退。Anthropic
+还表示，已对公开发布的模型做训练层面的调整，使新模型在开发预训练方法、AI
+架构和内核方面的能力提升变慢；而公司内部研究模型不受这些限制。公告把这些措施解释为安全考虑，也承认可能会误伤部分正当研究。</p>
+<p>MITNC README
+的回应是：公共开发者不应被迫把自己的代码、研究、基准和文字无偿贡献给一个限制公共
+AI
+研发、却对内部研究模型不设同样限制的实验室。这是作者对公告的立场表达。许可证本身不会“撤销”
+Anthropic
+根据其他许可已经取得的权利；它只是在自己有权授予的范围内，选择不向特定主体授权。</p>
+<h2 id="mit-式的授权允许做什么">MIT 式的授权：允许做什么</h2>
+<p>MITNC-1.0 的授权段仍然是我们熟悉的 MIT
+骨架：向任何非被排除方免费授予不受限制地处置作品的权利，包括但不限于使用、复制、修改、合并、发布、分发、再许可和销售作品。它明确把
+<strong>软件、源代码、研究、文章、文档、基准、数据集、权重、配置及相关文件</strong>
+都纳入“作品（Work）”的范围；传统 MIT 的列举通常限于软件及相关文档，MITNC
+的明示列举更宽。</p>
+<p>但授权前面有一句关键的例外：<strong>“任何个人或实体——被排除方除外。”</strong>
+随后，第 1 条又加了两个条件：</p>
+<ul>
+<li>在所有副本或作品的实质部分中，保留版权声明、授权声明和第 2
+条（排除条款）；</li>
+<li>再分发、再许可和衍生作品——<strong>包括从作品训练出的权重、数据集或基准</strong>——必须继续受第
+2 条约束；试图向被排除方授予的许可无效。</li>
+</ul>
+<p>所以，MITNC 不等于 MIT。它保留了 MIT
+的授权风格，却多出一整套关于“谁能得到授权、授权如何向下游传递”的限制。</p>
+<h2 id="第-2-条谁是-excluded-party">第 2 条：谁是 Excluded Party</h2>
+<p>第 2 条是全文的重心。它先定义了三类“被排除方（Excluded Party）”：</p>
+<ol type="1">
+<li><strong>Anthropic 及其关联实体</strong>：Anthropic,
+PBC、它的继受人和受让人，以及控制它、受它控制或与其共同受控的实体。这里的“控制”指拥有超过
+50% 的表决权益，或有权直接决定其管理和政策。</li>
+<li><strong>代表它行事的人</strong>：Anthropic
+或其关联方的高级职员、董事、员工、承包商或代理人，在代表、服务或受其指示行事的时候。</li>
+<li><strong>由其拥有、运营或控制的系统</strong>：爬虫、抓取器、训练流水线、评估框架、模型、产品、服务或自动化系统，在为
+Anthropic 或其关联方运行并使其受益的范围内。许可证点名举例了
+<code>Claude</code>、<code>Claude Code</code>、<code>ClaudeBot</code>、<code>Claude-Web</code>、<code>Claude-User</code>、<code>Claude-SearchBot</code>、<code>anthropic-ai</code>，以及后续或内部研究模型。</li>
+</ol>
+<p>对被排除方，许可证明确说：<strong>不授予任何版权、专利或其他权利</strong>。第
+2(b)
+条列举的行为非常广：访问、复制、爬取、抓取、索引、摄入、训练、预训练、后训练、微调、强化学习、蒸馏、评估、跑基准、生成合成数据、修改、分发或以其他方式使用作品。它也写明，这些限制不区分目的——模型训练、算法或“算力倍增器”研究、安全或对齐评估、商业产品、内部研究，都在保留权利的表述里。</p>
+<p>第 2(c)
+条还禁止“转手”：任何被许可人不得向被排除方再许可、转让、出售或明知而提供作品，以及从作品衍生的作品、数据集或权重。与此同时，许可证特意澄清了两点：<strong>仅仅把作品托管或发布在公开仓库、网站上，本身不违反这一条；独立的第三方被许可人仍然可以用自己选择的工具，为自己的非
+Anthropic 目的使用作品。</strong> 当然，这种使用不会因此向 Anthropic
+授予留存、训练、评估、蒸馏或以其他方式使用作品的任何许可或权利。</p>
+<p>最后是违反第 2 条的后果。违反第 2
+条会使违反方在本许可证下的权利自动终止，但不影响已经合规的下游接收方；非被排除方如果属于<strong>非故意</strong>违反，在收到书面通知后
+30 天内纠正的，其在本许可证下的权利即恢复。</p>
+<h2 id="为什么它不是-osi-认可的开源许可证">为什么它不是 OSI
+认可的开源许可证</h2>
+<p>“源代码公开可见”与“开源许可证”是两件事。OSI 的 <a target="_blank" rel="noopener" href="https://opensource.org/osd">开源定义</a>第 5
+条要求许可证不得歧视任何个人或群体；MITNC 则明确按主体身份排除了
+Anthropic 一方。MITNC 自己的 README
+也直说：由于针对特定主体施加了限制，它是
+<strong>source-available</strong>，不是 OSI 认可的开源软件，也不是 FSF
+的自由软件许可证。GitHub 的许可证元数据因此把它标为 <code>Other</code> /
+<code>NOASSERTION</code>。</p>
+<p>在 SPDX 体系里，自定义许可证可以写成
+<code>LicenseRef-MITNC-1.0</code>；裸写 <code>MITNC-1.0</code>
+并不是一个已注册的标准 SPDX 标识符。上游 README 对 npm 项目的建议则是
+<code>"license": "SEE LICENSE IN LICENSE"</code>。</p>
+<h2 id="与-mitcc-by-sa-4.0-的对照">与 MIT、CC BY-SA 4.0 的对照</h2>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>MIT</th>
+<th>CC BY-SA 4.0</th>
+<th>MITNC-1.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>授权对象</strong></td>
+<td>所有人</td>
+<td>所有人</td>
+<td>除被排除方外的所有人</td>
+</tr>
+<tr>
+<td><strong>商用</strong></td>
+<td>允许</td>
+<td>允许</td>
+<td>允许，但被排除方除外</td>
+</tr>
+<tr>
+<td><strong>主要义务</strong></td>
+<td>保留版权和许可声明</td>
+<td>署名、注明修改、相同方式共享</td>
+<td>保留版权、许可与第 2 条；第 2 条须向下游传递</td>
+</tr>
+<tr>
+<td><strong>衍生作品</strong></td>
+<td>可以用其他条款发布</td>
+<td>改编作品须遵守相同方式共享要求</td>
+<td>必须继续受第 2 条约束；没有普遍的相同方式共享要求</td>
+</tr>
+<tr>
+<td><strong>特定主体排除</strong></td>
+<td>无</td>
+<td>无</td>
+<td>Anthropic, PBC 及其关联方、代表其行事的人员和相关系统</td>
+</tr>
+<tr>
+<td><strong>定位</strong></td>
+<td>OSI 批准的开源许可证</td>
+<td>开放内容许可证</td>
+<td>自定义的 source-available 许可证</td>
+</tr>
+</tbody>
+</table>
+<p>CC BY-SA 4.0
+主要面向内容，并不是软件许可证；拿它作对照，是因为本站此前用它授权原创内容。以
+MITNC 获取新版本时，使用者不再承担 CC BY-SA
+的相同方式共享义务，但多了“不得向 Anthropic
+一方提供作品”及相关的下游限制。此前依 CC BY-SA 4.0
+取得的副本仍受原许可约束，据此制作的改编仍须遵守其相同方式共享等条款；许可证变更不会追溯撤销已经给出的授权。</p>
+<h2 id="几个容易误读的地方">几个容易误读的地方</h2>
+<ul>
+<li><strong>“用了 Claude Code 就违反许可证吗？”</strong> 不能仅因使用了
+Claude Code 就断定违反第 2 条。第 2(c)
+条明确说，独立第三方被许可人可以用自己选择的工具和服务，为自己的非
+Anthropic 目的使用作品；但如果属于代表 Anthropic
+行事、为其利益运行，或向其提供作品等情形，仍要按第 2
+条的具体定义判断。</li>
+<li><strong>“把作品放在公开 GitHub 仓库里，算不算提供给
+Anthropic？”</strong> 按条文，仅仅公开托管或发布本身不构成违反第 2
+条。不得“明知而提供”给被排除方，针对的是另一回事。</li>
+<li><strong>“只要说是安全评估或内部研究就可以用？”</strong>
+对被排除方，2(b)
+条恰好把安全/对齐评估和内部研究都列进了保留权利的范围，没有为这些目的开一般例外。至于法律本身规定的其他例外是否适用，是另一个层面的问题，不能从许可证的这几句话直接推出。</li>
+<li><strong>“这只是换了个名字的 MIT 吗？”</strong> 不是。它比 MIT
+多了排除对象、排除条款的下游传递、不得转手和自动终止等机制。名称里的 MIT
+描述的是授权风格，不是法律上的 MIT。</li>
+</ul>
+<h2 id="如果你也想采用">如果你也想采用</h2>
+<p>上游 README 给出的做法很具体：把 <code>LICENSE</code>
+原文放进仓库根目录，只替换版权行；npm 项目的 <code>package.json</code>
+写 <code>"license": "SEE LICENSE IN LICENSE"</code>；在需要 SPDX
+表达式的场景里使用
+<code>LicenseRef-MITNC-1.0</code>。也可以加许可证徽章，或在自己的站点上通过
+<code>robots.txt</code> 声明拒绝 Anthropic
+相关爬虫——后者是托管层面的补充，不能替代许可证本身。</p>
+<p>采用时最重要的一条是：<strong>你只能对自己拥有著作权或获得再许可授权的作品适用
+MITNC。</strong>
+第三方依赖、主题、转载文章、引用图片和其他第三方的作品仍适用原来的许可。本站也已把原创内容的许可证从
+CC BY-SA 4.0 换成了 MITNC-1.0；<a target="_blank" rel="noopener" href="https://github.com/Landau1994/landau1994.github.io/blob/source/LICENSE">项目
+LICENSE</a> 与页脚会指向实际使用的文本，这个范围说明同样适用。</p>
+<h2 id="边界与未决问题">边界与未决问题</h2>
+<p>条文写得强硬，不等于法院一定会按字面执行。MITNC 明确写入了针对
+Anthropic
+的排除，并声称构成“文本与数据挖掘的明示、机器可读且合同性的选择退出”，包括援引欧盟
+DSM 指令第 4(3)
+条；但这类条款在不同法域的效力、对非签约方的约束力、与当地强制性例外或竞争规则的关系，都取决于具体法律和事实。像“为
+Anthropic
+的利益运行”“代表其行事”的边界，放到通用编码工具的具体使用场景里也可能需要专业判断。</p>
+<p>因此，这份文章和许可证文本都不构成法律意见。如果要在商业产品或高风险合规场景中采用，或者你是被排除的一方想确认边界，应当让有相应法域的律师看具体用法。</p>
+<h2 id="写在最后">写在最后</h2>
+<p>MITNC-1.0 是一次把 AI 治理争议直接写进许可证的尝试：它用 MIT
+式的开放来争取更多采用者，又用排除条款明确表达“不向 Anthropic
+授权”。它不符合通常意义上的开源定义，这并不妨碍它成为一份可被选择、可被讨论的
+source-available
+许可证；但它也提醒我们，<strong>看许可证不能只看名字和徽章，要看谁获得了授权、哪些行为被保留、约束如何传到下游。</strong></p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/the-shop/mitnc/blob/main/LICENSE">the-shop/mitnc
+— LICENSE</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/the-shop/mitnc/blob/main/README.md">the-shop/mitnc
+— README</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic
+— Expanding our safeguards on AI research</a></li>
+<li><a target="_blank" rel="noopener" href="https://opensource.org/osd">Open Source Initiative — The
+Open Source Definition</a></li>
+<li><a target="_blank" rel="noopener" href="https://spdx.github.io/spdx-spec/v2.3.1/SPDX-license-expressions/">SPDX
+2.3.1 — SPDX License Expressions</a></li>
+</ul>
+<blockquote>
+<p><strong>许可说明</strong> ｜ 除另有注明外，本站原创内容采用 <a target="_blank" rel="noopener" href="https://github.com/Landau1994/landau1994.github.io/blob/source/LICENSE">MIT
++ NO CLAUDE
+License（MITNC-1.0）</a>。本文引用的公告与许可证原文版权归各自作者所有。</p>
+</blockquote>
+
+            
+                
+
+            
+        </div>
+        <div class="post-tool">
+            <a class="btn-thumbs-up" href="javascript:void(0);" data-cid="52" title="95">
+                <i class="fa fa-thumbs-up" aria-hidden="true"></i> 打赏
+            </a>
+        </div>
+        
+        <div class="post-tags">标签：
+            
+            <a href="/tags/note/">note</a>
+            
+            <a href="/tags/AI/">AI</a>
+            
+            <a href="/tags/license/">license</a>
+            
+            <a href="/tags/source-available/">source-available</a>
+            
+            <a href="/tags/copyright/">copyright</a>
+            
+        </div>
+        
+    </article>
+    
+        <p style="text-align: center">本文代表个人观点，内容仅供参考。若有不恰当之处，望不吝赐教！</p>
+    
+    
+    
+
+</div>
+
+
+        </div><!-- end #main-->
+    </div><!-- end #body -->
+    
+<footer class="footer">
+    <div class="footer-inner" style="text-align: 'center'">
+        <p>
+            
+            <a href="/about"  title="关于">关于</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <!-- 自定义链接 -->
+            <a href="/help" title="帮助" >帮助</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/links" title="友链">友链</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/sitemap.xml" title="地图">地图</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/home-en/" title="English">English</a>
+            
+        </p>
+        <p>
+            本站已建立&nbsp<a href="/timeline" id="siteBuildingTime"></a>&nbsp天，<a href="https://github.com/Landau1994/landau1994.github.io/blob/source/LICENSE" target="_blank" rel="license noopener">除另有注明外，本站采用 MIT + NO CLAUDE 许可协议（MITNC-1.0）</a><br/>
+            ©2017-<span id="cpYear"></span> 基于&nbsp<a href="http://hexo.io" target="_blank" rel="nofollow">Hexo</a>
+            ，主题采用&nbsp&nbsp<a href="https://github.com/tangkunyin/hexo-theme-jsimple" target="_blank" rel="bookmark">JSimple</a>
+            ，作者&nbsp<a href="https://landau1994.github.io" target="_blank" rel="friend">landau1994</a>
+            ，Hosted by <a href="https://pages.github.com/" target="_blank" rel="nofollow">GitHub Pages</a>
+            <br/>
+            <span id="busuanzi_container_site_pv" style="display: none;">
+                本站总访问量 <span id="busuanzi_value_site_pv"><i class="fa fa-spinner fa-spin"></i></span> 次
+            </span>
+            &nbsp; | &nbsp;
+            <span id="busuanzi_container_site_uv" style="display: none;">
+                本站访客数 <span id="busuanzi_value_site_uv"><i class="fa fa-spinner fa-spin"></i></span> 人
+            </span>
+        </p>
+    </div>
+</footer>
+
+<script src="/js/SimpleCore.js"></script>
+
+
+<script defer src="https://events.vercount.one/js"></script>
+
+</div>
+<!-- search pop -->
+<div class="popup search-popup local-search-popup">
+    <div class="local-search-header clearfix">
+        <span class="search-icon">
+            <i class="fa fa-search"></i>
+        </span>
+        <span class="popup-btn-close">
+            <i class="fa fa-times-circle"></i>
+        </span>
+        <div class="local-search-input-wrapper">
+            <input id="local-search-input"
+                   spellcheck="false"
+                   type="text"
+                   autocomplete="off"
+                   placeholder="请输入查询关键词"/>
+        </div>
+    </div>
+    <div id="local-search-result"></div>
+</div>
+<div class="fixed-btn">
+    <a class="btn-gotop" href="javascript:"> <i class="fa fa-angle-up"></i></a>
+</div>
+<script>
+    $(function () {
+        var jsi_config = {
+            buildingTime: '08/01/2018',
+            current: $('.post-tags').length > 0 ? 'post' : 'archive',
+            snsQRCode: '/images/sns-qrcode.png',
+            donateImg: '/images/donate-qr.png',
+            localSearch: { dbPath: '' },
+            readMode: 'day'
+        };
+        
+            jsi_config.localSearch = {
+                dbPath: '/search.json',
+                trigger: 'auto',
+                topN: '1',
+                unescape: 'false'
+            }
+        
+        SimpleCore.init(jsi_config);
+        
+    });
+</script>
+</body>
+</html>
