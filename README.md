@@ -78,6 +78,16 @@ git push origin source
 
 ---
 
+## 许可证
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
+本仓库中由项目作者拥有著作权的原创源代码和内容，自本次变更起采用 [MIT + NO CLAUDE 许可协议（MITNC-1.0）](LICENSE) 授权（SPDX：`LicenseRef-MITNC-1.0`）。该协议以 MIT 条款为基础，允许使用、复制、修改、分发、再许可和销售，但排除 Anthropic, PBC 及其关联方，并保留针对它们的文本与数据挖掘等权利；它属于源码可用（source-available）许可，不是 OSI 认定的开源许可证。许可证正文取自 [the-shop/mitnc](https://github.com/the-shop/mitnc)，仅替换了版权行。
+
+第三方依赖、JSimple 主题、转载文章、引用的图片及其他第三方素材仍归各自权利人所有，适用其原有许可和条款，不因本项目更换许可证而被重新授权。此前已按 CC BY-SA 4.0 发布的副本继续适用原授权；本次变更不撤销既有的 CC BY-SA 4.0 授权。
+
+---
+
 ## 更新日志
 
 - **2026-12-19**: 发布 UDL 第 3 章习题笔记（三）3.13–3.18（第 3 章收尾）：二维七种激活模式、三维最多 8 个区域、Zaslavsky 公式的 7 与 16、两个网络的方程与作图、参数公式 $P=(D_i+1)D+(D+1)D_o$（含 3 张图）。依赖：`npm update` 更新 `highlight.js` 11.12.0 → 11.13.0（仅 lockfile，构建通过、公式页无 `data-mjx-error`）；`@mathjax/src` 保持 4.1.2，`npm audit` 仍有 3 个 moderate（stylus 链）。

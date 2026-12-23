@@ -75,6 +75,16 @@ To use the locally installed Hexo:
 
 ---
 
+## License
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
+Original source code and content in this repository for which the project author holds copyright are licensed, from this revision onward, under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (SPDX: `LicenseRef-MITNC-1.0`). Based on MIT, it allows use, copying, modification, distribution, sublicensing, and sale, but excludes Anthropic, PBC and its affiliates and reserves rights against them, including for text and data mining. It is source-available, not an OSI-approved open-source license. The license text is taken from [the-shop/mitnc](https://github.com/the-shop/mitnc), with only the copyright line changed.
+
+Third-party dependencies, the JSimple theme, republished articles, quoted figures, and other third-party materials remain with their respective owners under their own licenses and terms; this project's license does not relicense them. Copies previously distributed under CC BY-SA 4.0 remain under that grant; the change does not revoke rights already granted under CC BY-SA 4.0.
+
+---
+
 ## Changelog
 
 - **2026-12-19**: Published UDL chapter 3 exercise notes, part 3 (3.13–3.18, finishing chapter 3): seven activation patterns in 2D, at most 8 regions in 3D, Zaslavsky's formula giving 7 and 16, equations and drawings for two networks, and the parameter formula $P=(D_i+1)D+(D+1)D_o$ (with 3 figures). Dependencies: `npm update` bumped `highlight.js` 11.12.0 → 11.13.0 (lockfile only; build passed, no `data-mjx-error` on formula pages); `@mathjax/src` stays at 4.1.2 and `npm audit` still reports 3 moderate issues in the stylus chain.
