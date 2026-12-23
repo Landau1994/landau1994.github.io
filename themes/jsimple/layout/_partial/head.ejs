@@ -26,6 +26,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
 <meta http-equiv="mobile-agent" content="format=html5; url=<%= config.url %>">
 <meta name="author" content="<%= config.author %>">
+<% if (!is_post()) { %>
+<script>
+(function () {
+    var coverMode = '<%= theme.read_mode === 'night' ? 'night' : 'day' %>';
+    try {
+        var storedMode = window.localStorage.getItem('read-mode');
+        if (storedMode === 'night' || storedMode === 'day') {
+            coverMode = storedMode;
+        }
+    } catch (e) {}
+    document.documentElement.setAttribute('data-cover', coverMode);
+    var preloadCover = document.createElement('link');
+    preloadCover.rel = 'preload';
+    preloadCover.as = 'image';
+    preloadCover.type = 'image/webp';
+    preloadCover.href = '/images/cover-' + coverMode + '.webp';
+    preloadCover.setAttribute('fetchpriority', 'high');
+    document.head.appendChild(preloadCover);
+})();
+</script>
+<% } %>
 <%- css(['/css/JSimple.css']) %>
 <% if (theme.favicon){ %>
 <%- favicon_tag(theme.favicon) %>
@@ -90,7 +111,11 @@ if (page.description) {
 <% } %>
 <% } %>
 
-<% if (config.mermaid && config.mermaid.enable){ %>
+<%
+// Load Mermaid only on pages whose rendered content actually contains diagrams.
+var pageUsesMermaid = typeof page.content === 'string' && /class=(?:"[^"]*\bmermaid\b[^"]*"|'[^']*\bmermaid\b[^']*')/.test(page.content);
+%>
+<% if (config.mermaid && config.mermaid.enable && pageUsesMermaid){ %>
   <script src="<%= config.mermaid.cdn %>"></script>
   <script>
     mermaid.initialize({

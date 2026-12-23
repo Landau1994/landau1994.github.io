@@ -5,7 +5,7 @@
     <%- partial('_widget/ads/adSense-auto', null, {cache: !config.relative_link}) %>
     <%- partial('_widget/analytics', null, {cache: !config.relative_link}) %>
 </head>
-<body>
+<body<% if (is_post()) { %> class="single"<% } %>>
 <%- partial('_partial/leftMenu') %>
 <%- partial('_widget/user-entry', null, {cache: !config.relative_link}) %>
 <div id="wrapper" class="clearfix">

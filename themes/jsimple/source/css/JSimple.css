@@ -359,6 +359,12 @@ body {
     bottom:0;
     width:100%
 }
+body:not(.single) #cover .cover-img {
+    background:#d6d6d6 url('/images/cover-day.webp') center / cover no-repeat
+}
+html[data-cover="night"] body:not(.single) #cover .cover-img {
+    background-image:url('/images/cover-night.webp')
+}
 #cover .cover-info {
     position:absolute;
     bottom:0;
