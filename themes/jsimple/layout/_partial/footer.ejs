@@ -40,4 +40,11 @@ var langHref = page.alt || (isEn ? '/' : '/home-en/');
 </footer>
 <%- js(['js/SimpleCore']) %>
 <%# 站点访问统计：Vercount（busuanzi 兼容接口，Go+Redis 共享计数，无需自建后端）。失败时不填数字，容器保持隐藏。 %>
-<script defer src="https://events.vercount.one/js"></script>
+<%# 在 load 之后才注入第三方脚本，避免它的网络延迟拖住页面的 load 事件。 %>
+<script>
+window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = 'https://events.vercount.one/js';
+    document.body.appendChild(s);
+});
+</script>

@@ -2,11 +2,20 @@
 
 ## 现状：Vercount 公共计数器
 
-页脚（`layout/_partial/footer.ejs`）加载：
+页脚（`layout/_partial/footer.ejs`）在 `window.load` 之后注入：
 
 ```html
-<script defer src="https://events.vercount.one/js"></script>
+<script>
+window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = 'https://events.vercount.one/js';
+    document.body.appendChild(s);
+});
+</script>
 ```
+
+这样第三方脚本的网络延迟不会拖住页面的 `load` 事件。Vercount 脚本会检查
+`document.readyState`，此时已经不是 `loading`，所以会立即初始化并填充计数元素。
 
 Vercount（<https://www.vercount.one>，GPL-3.0，Go + Redis 后端）兼容不蒜子的元素 id，
 所以模板里不需要改 id，只保留：
@@ -42,7 +51,7 @@ Vercount（<https://www.vercount.one>，GPL-3.0，Go + Redis 后端）兼容不�
 
 1. 浏览器控制台 Network 里看 `api/v2/log` 是否 200、返回是否 `{"status":"success",...}`。
 2. 容器仍然隐藏 → 说明脚本没加载（被拦截）或接口报错，先确认网络可达。
-3. 想临时屏蔽本地调试的计数，可在页脚注释掉该 `<script>`，或用一个本地代理。
+3. 想临时屏蔽本地调试的计数，可在页脚注释掉注入 Vercount 的 `addEventListener` 代码块，或用一个本地代理。
 
 ## 备选方案
 
