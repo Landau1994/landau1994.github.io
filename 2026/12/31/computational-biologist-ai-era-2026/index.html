@@ -1,0 +1,488 @@
+<!DOCTYPE HTML>
+<html class="no-js" lang="zh-CN">
+<head>
+    <!--[if lte IE 9]>
+<meta http-equiv="refresh" content="0;url=https://landau1994.github.io/warn.html">
+<![endif]-->
+<meta charset="utf-8">
+<meta http-equiv="X-DNS-Prefetch-Control" content="on">
+<link rel="dns-prefetch" href="https://landau1994.github.io">
+<link rel="dns-prefetch" href="//www.google-analytics.com">
+<link rel="prefetch" href="https://landau1994.github.io">
+<link rel="prefetch" href="//www.google-analytics.com">
+
+
+<link rel="prerender" href="https://landau1994.github.io">
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
+<meta http-equiv="mobile-agent" content="format=html5; url=https://landau1994.github.io">
+<meta name="author" content="Longteng Wang">
+
+
+<link rel="stylesheet" href="/css/JSimple.css">
+
+
+<link rel="shortcut icon" href="/images/favicon.png">
+
+
+<title>AI 时代，好的计算生物学家应该具备哪些品质？ - Coding for Life Sciences</title>
+
+<meta name="keywords" content="计算生物学,生物信息学,AI,科学方法,组学技术,Benchmark">
+
+<meta name="description" content="根据张翼《AI猜想》改写：从 Claude 猜想 5 的组学分析出发，讨论 AI 时代计算生物学家应具备的六项品质——科学判断、领域基础、组学技术、实验设计、演化基因组学，以及生物信息学与 AI 工程。">
+
+
+
+
+
+
+
+
+
+    
+
+    
+
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
+<body class="single">
+
+<div id="nav">
+    <nav class="nav-menu">
+        <a class="site-name current" href="/" title="CLS">CLS</a>
+        
+        <a class="site-index current" href="/"><i class="fa fa-home"></i><span>首页</span></a>
+        <a href="/archives" title="归档"><i class="fa fa-archives"></i><span>归档</span></a>
+        <a href="/tags" title="标签"><i class="fa fa-tags"></i><span>标签</span></a>
+        
+        
+        <a href="/help" title="帮助">
+            <i class="fa fa-question-circle"></i>
+            <span>帮助</span>
+        </a>
+        
+        
+        <a href="/publications" title="论文">
+            <i class="fa fa-file-text-o"></i>
+            <span>论文</span>
+        </a>
+        
+        <a href="/home-en/" title="English"><i class="fa fa-language"></i><span>EN</span></a>
+        
+    </nav>
+</div>
+
+<div class="nav-user">
+    <a class="btn-search" href="#"><i class="fa fa-search"></i></a>
+    <a class="btn-read-mode" href="#"><i class="fa fa-sun-o"></i></a>
+    <a class="btn-sns-qr" href="javascript:"><i class="fa fa-telegram"></i></a>
+</div>
+
+<div id="wrapper" class="clearfix">
+    <div id="body">
+        <div class="main" id="main">
+            <div id="cover">
+    <div class="cover-img"></div>
+    <div class="cover-info">
+        
+        <h1 class="cover-siteName">Coding for Life Science</h1>
+        <h3 class="cover-siteTitle">Coding for Life Science</h3>
+        <p class="cover-siteDesc">关注从数据和模型中获取生物知识的博客</p>
+        <div class="cover-sns">
+            
+    &nbsp;&nbsp;<div class="btn btn-telegram">
+        <a href="" target="_blank" title="telegram" ref="friend">
+            <i class="fa fa-telegram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-instagram">
+        <a href="" target="_blank" title="instagram" ref="friend">
+            <i class="fa fa-instagram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-twitter">
+        <a href="https://twitter.com/Landau1994" target="_blank" title="twitter" ref="friend">
+            <i class="fa fa-twitter"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-github">
+        <a href="https://github.com/Landau1994" target="_blank" title="github" ref="friend">
+            <i class="fa fa-github"></i>
+        </a>
+    </div>
+
+
+        </div>
+    </div>
+</div>
+
+            <div class="page-title">
+    <ul>
+        <li><a href="/">最近</a></li>
+        
+            
+                <li class="">
+                    <a href="/categories/genomics" data-name="基因组学">基因组学</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/implementation" data-name="AI工程">AI工程</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/reference" data-name="文献阅读">文献阅读</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/math" data-name="数学学习">数学学习</a>
+                </li>
+            
+                <li class="active">
+                    <a href="/categories/others" data-name="其他">其他</a>
+                </li>
+            
+        
+        <li class="page-search">
+    <form id="search" class="search-form">
+        <input type="text"
+               readonly="readonly"
+               id="local-search-input-tip"
+               placeholder="读物检索~" />
+        <button type="button" disabled="disabled" class="search-form-submit"><i class="fa fa-search"></i></button>
+    </form>
+</li>
+
+    </ul>
+</div>
+<div class="main-inner">
+    <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+        <div class="post-header">
+            <div class="post-author clearfix">
+                <a class="avatar fleft" href="https://github.com/Landau1994"
+                   target="_blank">
+                    <img width="48" src="/images/faceicon.png" alt="avatar"/>
+                </a>
+                <p><span class="label">作者</span>
+                    <a href="https://github.com/Landau1994"
+                       target="_blank">夏目沉吟</a>
+                    <span title="最后编辑于&nbsp;2026-12-31">2026-12-31</span>
+                </p>
+                <p>An apprentice in bioinformatics</p>
+            </div>
+            <h2 class="post-title">AI 时代，好的计算生物学家应该具备哪些品质？</h2>
+            <div class="post-meta">
+                本文共计1943个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
+                    您是第&nbsp;<span id="busuanzi_value_page_pv"></span>&nbsp;位看到它们的小伙伴</span>
+            </div>
+        </div>
+        <div class="post-content markdown-body">
+            <blockquote>
+<p><strong>说明</strong>｜原作者：张翼（首都医学科学创新中心）。本文根据其《AI猜想:
+知识边疆的无人远征》（《知识分子》，2026-12-30）改写；<a
+href="/2026/12/31/ai-conjectures-knowledge-frontier-2026/">原文转载</a>
+｜ <a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/otXjfZeLoRF4D952pPKEwQ">微信公众号原文</a>。</p>
+</blockquote>
+<p>张翼在文中拆解了 <strong>Claude 猜想 5（Conjecture
+5）</strong>：球石藻 <em>Emiliania huxleyi</em>
+的基因编码链上，可能带有一种未知的 DNA 修饰。线索来自 PacBio
+原始数据里编码链 C-T 位点的大量 polyA
+插入；在模板链上，这类插入极为罕见。模型据此推测，编码链的 C
+碱基上可能存在某种未知修饰，使聚合酶在测序时停顿，产生错误的 polyA
+插入。为了排除测序误差，又检查了 cDNA
+双链的插入数量、亚硫酸盐转化和纳米孔测序中的异常，并把信号放到多种藻类中比较；最后指向一种可能被糖基化保护的
+5-羟甲基胞嘧啶。</p>
+<p>这个例子说明，AI
+可以帮我们抓数据、跑分析、拼接证据，但从什么现象值得追，到哪种证据足以支持结论，仍然要看人的判断。张翼原本列的是“一个人类科学家发现该现象并作出猜想”所需的六项能力；把它放到今天的计算生物学家身上，我想改写成下面几条。它们不是六项并列的技能，而是一条从问题到证据的链：先有科学判断和研究规范，再懂分子生物学、测序技术和实验设计，最后用生物信息学与
+AI 把公开数据变成可检验的证据。</p>
+<h2 id="科学判断与研究规范">1. 科学判断与研究规范</h2>
+<ul>
+<li><strong>从知识和数据的边界里找问题。</strong>
+知道一个领域已经知道什么、还缺什么，能从手头的数据、异常或矛盾中凝练出值得追的问题。</li>
+<li><strong>对自己、团队和 AI 的假说都保持批判性。</strong>
+不因为一个想法来自自己就相信它，也不因为一个方向符合自己的兴趣就跟随它；愿意做严格检验，也愿意接受证伪。这样才能把真正有效、真正新的发现和“看起来新”的想法区分开。</li>
+<li><strong>科研习惯与协作。</strong>
+自我管理、项目管理、团队协作，以及清晰的沟通与表达，是支撑前面所有能力的基础。到了
+AI
+时代，写作、数据存储与共享规范反而更重要：它们决定了别人能否复核、复用你的工作。</li>
+</ul>
+<h2 id="分子生物学生物化学与细胞生物学的基础">2.
+分子生物学、生物化学与细胞生物学的基础</h2>
+<p>对分子生物学、生物化学、细胞生物学和遗传学的基本规律有扎实、广泛而深入的理解。不仅要记住教科书上的结论，还要知道这些结论成立的条件，能察觉与常见规律不一致的“非共识”现象。比如
+DNA
+双螺旋对称位置的修饰通常一致，而某种生物偏偏在编码链上出现了不对称的信号。看见异常只是开始，能判断它值不值得追下去，才是基本功。</p>
+<h2 id="多种组学技术的底层原理">3. 多种组学技术的底层原理</h2>
+<p>熟悉多种测序与组学技术的原理，知道同一种碱基修饰会在不同技术里留下什么信号、又会在哪些步骤里被抹掉。PacBio
+的长读长、cDNA
+扩增、亚硫酸盐转化和纳米孔测序给出的证据并不相同；能把数据读回实验过程，才能判断一个异常更像生物学修饰，还是更像测序伪影。</p>
+<h2 id="实验生物学对照与误差">4. 实验生物学：对照与误差</h2>
+<p>对实验生物学有足够的了解，能正确选择对照组，排除仪器和实验方法带来的误差。例如比较正负链、扩增与非扩增产物、处理与未处理样本；把可能的伪影一一列出来，再用实验或独立数据排除。计算分析不能只给出一张漂亮的结果图，还要能说明它在实验上意味着什么。</p>
+<h2 id="系统发育演化生物学与基因组学">5.
+系统发育、演化生物学与基因组学</h2>
+<p>能把测序信号放回基因组和演化树里：选择近缘与远缘物种做验证，检查信号在演化上是否保守；把基因组结构与测序结果关联起来，判断一个现象是物种特异，还是更广泛的规律。一个位点“看起来有修饰”，和它“为什么在演化中被保留”，是两个层次的问题。</p>
+<h2 id="生物信息学软件工程与-ai-工程">6. 生物信息学、软件工程与 AI
+工程</h2>
+<ul>
+<li><strong>从公开数据里高效取回证据。</strong> 能自己、或者借助 AI
+在短时间内找到合适的验证数据，完成计算、分析、推理和验证。</li>
+<li><strong>把领域知识接回计算。</strong>
+能从数据里凝练科学问题，并设计实验或计算方案来回答它；不只是“跑完流程”，而是知道每一步在检验什么。</li>
+<li><strong>软件工程与 AI 工程仍是基本功。</strong>
+即使智能体可以写代码、查文献、做分析，也需要能搭流程、管理数据、调试和评估输出的研究者。AI
+可以加速执行，但不会替你理解结果。</li>
+<li><strong>Benchmark 意识。</strong>
+熟悉领域内的基准数据集和公认的评价标准；能判断智能体辅助的结果是否可信；更进一步，能提出新的基准测试或评价标准，让下一轮比较有据可依。</li>
+</ul>
+<h2 id="写在最后">写在最后</h2>
+<p>这六项里，前两项是判断力和领域基础，中间三项是技术、实验和演化语境，最后一项是把它们串起来的数据与工程能力。AI
+可以替我们读数据、写代码、提出猜想，但提出什么问题、相信什么证据、怎样排除错误，仍然取决于人的科学判断。也许这正是
+AI 时代计算生物学家最核心的竞争力。</p>
+<hr />
+<p>本文改写自张翼《AI猜想:
+知识边疆的无人远征》（《知识分子》，2026-12-30）。原文版权归原作者及《知识分子》所有。</p>
+
+            
+                
+
+            
+        </div>
+        <div class="post-tool">
+            <a class="btn-thumbs-up" href="javascript:void(0);" data-cid="52" title="95">
+                <i class="fa fa-thumbs-up" aria-hidden="true"></i> 打赏
+            </a>
+        </div>
+        
+        <div class="post-tags">标签：
+            
+            <a href="/tags/note/">note</a>
+            
+            <a href="/tags/AI/">AI</a>
+            
+            <a href="/tags/ai-for-science/">ai-for-science</a>
+            
+            <a href="/tags/llm/">llm</a>
+            
+            <a href="/tags/computational-biology/">computational-biology</a>
+            
+            <a href="/tags/bioinformatics/">bioinformatics</a>
+            
+        </div>
+        
+    </article>
+    
+        <p style="text-align: center">本文代表个人观点，内容仅供参考。若有不恰当之处，望不吝赐教！</p>
+    
+    
+    
+
+</div>
+
+
+        </div><!-- end #main-->
+    </div><!-- end #body -->
+    
+<footer class="footer">
+    <div class="footer-inner" style="text-align: 'center'">
+        <p>
+            
+            <a href="/about"  title="关于">关于</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <!-- 自定义链接 -->
+            <a href="/help" title="帮助" >帮助</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/links" title="友链">友链</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/sitemap.xml" title="地图">地图</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/home-en/" title="English">English</a>
+            
+        </p>
+        <p>
+            本站已建立&nbsp<a href="/timeline" id="siteBuildingTime"></a>&nbsp天，<a href="https://github.com/Landau1994/landau1994.github.io/blob/source/LICENSE" target="_blank" rel="license noopener">除另有注明外，本站采用 MIT + NO CLAUDE 许可协议（MITNC-1.0）</a><br/>
+            ©2017-<span id="cpYear"></span> 基于&nbsp<a href="http://hexo.io" target="_blank" rel="nofollow">Hexo</a>
+            ，主题采用&nbsp&nbsp<a href="https://github.com/tangkunyin/hexo-theme-jsimple" target="_blank" rel="bookmark">JSimple</a>
+            ，作者&nbsp<a href="https://landau1994.github.io" target="_blank" rel="friend">landau1994</a>
+            ，Hosted by <a href="https://pages.github.com/" target="_blank" rel="nofollow">GitHub Pages</a>
+            <br/>
+            <span id="busuanzi_container_site_pv" style="display: none;">
+                本站总访问量 <span id="busuanzi_value_site_pv"><i class="fa fa-spinner fa-spin"></i></span> 次
+            </span>
+            &nbsp; | &nbsp;
+            <span id="busuanzi_container_site_uv" style="display: none;">
+                本站访客数 <span id="busuanzi_value_site_uv"><i class="fa fa-spinner fa-spin"></i></span> 人
+            </span>
+        </p>
+    </div>
+</footer>
+
+<script src="/js/SimpleCore.js"></script>
+
+
+
+<script>
+window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = 'https://events.vercount.one/js';
+    document.body.appendChild(s);
+});
+</script>
+
+</div>
+<!-- search pop -->
+<div class="popup search-popup local-search-popup">
+    <div class="local-search-header clearfix">
+        <span class="search-icon">
+            <i class="fa fa-search"></i>
+        </span>
+        <span class="popup-btn-close">
+            <i class="fa fa-times-circle"></i>
+        </span>
+        <div class="local-search-input-wrapper">
+            <input id="local-search-input"
+                   spellcheck="false"
+                   type="text"
+                   autocomplete="off"
+                   placeholder="请输入查询关键词"/>
+        </div>
+    </div>
+    <div id="local-search-result"></div>
+</div>
+<div class="fixed-btn">
+    <a class="btn-gotop" href="javascript:"> <i class="fa fa-angle-up"></i></a>
+</div>
+<script>
+    $(function () {
+        var jsi_config = {
+            buildingTime: '08/01/2018',
+            current: $('.post-tags').length > 0 ? 'post' : 'archive',
+            snsQRCode: '/images/sns-qrcode.png',
+            donateImg: '/images/donate-qr.png',
+            localSearch: { dbPath: '' },
+            readMode: 'day'
+        };
+        
+            jsi_config.localSearch = {
+                dbPath: '/search.json',
+                trigger: 'auto',
+                topN: '1',
+                unescape: 'false'
+            }
+        
+        SimpleCore.init(jsi_config);
+        
+    });
+</script>
+</body>
+</html>
