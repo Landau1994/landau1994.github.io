@@ -90,6 +90,7 @@ git push origin source
 
 ## 更新日志
 
+- **2026-12-31**: 依赖安全更新：通过 npm `overrides` 将全部 `domutils`（含 `htmlparser2` 7/9/10 的传递依赖）升级并固定到 4.1.2，修复深层嵌套或宽文档触发 `removeSubsets()` CPU 占用过高的问题（GHSA-42h4-gpjh-8xhf / CVE-2026-145165）。同时 `npm update` 更新 `glob`、`minimatch`、`nunjucks`、`rimraf` 等传递依赖；`@mathjax/src` 保持 4.1.2。`npm audit` 为 0 漏洞，全量构建通过（506 个文件），公式页无 `data-mjx-error`。
 - **2026-12-26**: 发布 UDL 第 4 章习题笔记（一）4.1–4.6：两个折线网络的复合、四个结构超参数、两层 ReLU 的尺度重分配、三层隐藏网络的矩阵方程与维数、深度/宽度读法、加深与加宽的权重代价（含 3 张图）。依赖：`npm update` 更新 `underscore` 1.13.8 → 1.13.9（仅 lockfile，构建通过、无 `data-mjx-error`）；`@mathjax/src` 保持 4.1.2，`npm audit` 仍有 3 个 moderate（stylus 链）。
 - **2026-12-19**: 发布 UDL 第 3 章习题笔记（三）3.13–3.18（第 3 章收尾）：二维七种激活模式、三维最多 8 个区域、Zaslavsky 公式的 7 与 16、两个网络的方程与作图、参数公式 $P=(D_i+1)D+(D+1)D_o$（含 3 张图）。依赖：`npm update` 更新 `highlight.js` 11.12.0 → 11.13.0（仅 lockfile，构建通过、公式页无 `data-mjx-error`）；`@mathjax/src` 保持 4.1.2，`npm audit` 仍有 3 个 moderate（stylus 链）。
 - **2026-12-14**: LUNA 导读（*Nature Methods* 2026，空间重建）补入 4 张原文插图（Fig. 1、2、5、6，WebP 151–264 KB，注明出处），文末加版权说明与更新时间。周末写作任务的定时提醒加入依赖维护：每周六先按 README「依赖包更新」检查 `outdated` 与 `audit`，依赖改动须经构建验证（公式页 `mjx-container` > 0、无 `data-mjx-error`）后才随文章发布。当日检查：仅 `@mathjax/src` 4.1.3 可选（按约定保持 4.1.2），`npm audit` 有 3 个 moderate（stylus 链）待上游修复。
