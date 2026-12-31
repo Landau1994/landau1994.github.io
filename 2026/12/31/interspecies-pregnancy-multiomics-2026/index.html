@@ -1,0 +1,648 @@
+<!DOCTYPE HTML>
+<html class="no-js" lang="zh-CN">
+<head>
+    <!--[if lte IE 9]>
+<meta http-equiv="refresh" content="0;url=https://landau1994.github.io/warn.html">
+<![endif]-->
+<meta charset="utf-8">
+<meta http-equiv="X-DNS-Prefetch-Control" content="on">
+<link rel="dns-prefetch" href="https://landau1994.github.io">
+<link rel="dns-prefetch" href="//www.google-analytics.com">
+<link rel="prefetch" href="https://landau1994.github.io">
+<link rel="prefetch" href="//www.google-analytics.com">
+
+
+<link rel="prerender" href="https://landau1994.github.io">
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
+<meta http-equiv="mobile-agent" content="format=html5; url=https://landau1994.github.io">
+<meta name="author" content="Longteng Wang">
+
+
+<link rel="stylesheet" href="/css/JSimple.css">
+
+
+<link rel="shortcut icon" href="/images/favicon.png">
+
+
+<title>Dev Cell | 种间妊娠 + 空间多组学：揭示保守母体妊娠程序的物种特异性实现（转载） - Coding for Life Sciences</title>
+
+<meta name="keywords" content="种间妊娠,蜕膜,空间转录组,单细胞多组学,母胎界面,Developmental Cell">
+
+<meta name="description" content="转载 DevBio前沿 对 Developmental Cell 论文的解读：整合空间转录组、单细胞多组学（RNA + ATAC）与双向种间妊娠模型，绘制小鼠和大鼠着床后早期蜕膜图谱，区分保守的母体功能骨架与物种特异性的分子实现。">
+
+
+
+
+
+
+
+
+
+    
+
+    
+
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
+<body class="single">
+
+<div id="nav">
+    <nav class="nav-menu">
+        <a class="site-name current" href="/" title="CLS">CLS</a>
+        
+        <a class="site-index current" href="/"><i class="fa fa-home"></i><span>首页</span></a>
+        <a href="/archives" title="归档"><i class="fa fa-archives"></i><span>归档</span></a>
+        <a href="/tags" title="标签"><i class="fa fa-tags"></i><span>标签</span></a>
+        
+        
+        <a href="/help" title="帮助">
+            <i class="fa fa-question-circle"></i>
+            <span>帮助</span>
+        </a>
+        
+        
+        <a href="/publications" title="论文">
+            <i class="fa fa-file-text-o"></i>
+            <span>论文</span>
+        </a>
+        
+        <a href="/home-en/" title="English"><i class="fa fa-language"></i><span>EN</span></a>
+        
+    </nav>
+</div>
+
+<div class="nav-user">
+    <a class="btn-search" href="#"><i class="fa fa-search"></i></a>
+    <a class="btn-read-mode" href="#"><i class="fa fa-sun-o"></i></a>
+    <a class="btn-sns-qr" href="javascript:"><i class="fa fa-telegram"></i></a>
+</div>
+
+<div id="wrapper" class="clearfix">
+    <div id="body">
+        <div class="main" id="main">
+            <div id="cover">
+    <div class="cover-img"></div>
+    <div class="cover-info">
+        
+        <h1 class="cover-siteName">Coding for Life Science</h1>
+        <h3 class="cover-siteTitle">Coding for Life Science</h3>
+        <p class="cover-siteDesc">关注从数据和模型中获取生物知识的博客</p>
+        <div class="cover-sns">
+            
+    &nbsp;&nbsp;<div class="btn btn-telegram">
+        <a href="" target="_blank" title="telegram" ref="friend">
+            <i class="fa fa-telegram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-instagram">
+        <a href="" target="_blank" title="instagram" ref="friend">
+            <i class="fa fa-instagram"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-twitter">
+        <a href="https://twitter.com/Landau1994" target="_blank" title="twitter" ref="friend">
+            <i class="fa fa-twitter"></i>
+        </a>
+    </div>
+
+    &nbsp;&nbsp;<div class="btn btn-github">
+        <a href="https://github.com/Landau1994" target="_blank" title="github" ref="friend">
+            <i class="fa fa-github"></i>
+        </a>
+    </div>
+
+
+        </div>
+    </div>
+</div>
+
+            <div class="page-title">
+    <ul>
+        <li><a href="/">最近</a></li>
+        
+            
+                <li class="active">
+                    <a href="/categories/genomics" data-name="基因组学">基因组学</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/implementation" data-name="AI工程">AI工程</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/reference" data-name="文献阅读">文献阅读</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/math" data-name="数学学习">数学学习</a>
+                </li>
+            
+                <li class="">
+                    <a href="/categories/others" data-name="其他">其他</a>
+                </li>
+            
+        
+        <li class="page-search">
+    <form id="search" class="search-form">
+        <input type="text"
+               readonly="readonly"
+               id="local-search-input-tip"
+               placeholder="读物检索~" />
+        <button type="button" disabled="disabled" class="search-form-submit"><i class="fa fa-search"></i></button>
+    </form>
+</li>
+
+    </ul>
+</div>
+<div class="main-inner">
+    <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+        <div class="post-header">
+            <div class="post-author clearfix">
+                <a class="avatar fleft" href="https://github.com/Landau1994"
+                   target="_blank">
+                    <img width="48" src="/images/faceicon.png" alt="avatar"/>
+                </a>
+                <p><span class="label">作者</span>
+                    <a href="https://github.com/Landau1994"
+                       target="_blank">夏目沉吟</a>
+                    <span title="最后编辑于&nbsp;2026-12-31">2026-12-31</span>
+                </p>
+                <p>An apprentice in bioinformatics</p>
+            </div>
+            <h2 class="post-title">Dev Cell | 种间妊娠 + 空间多组学：揭示保守母体妊娠程序的物种特异性实现（转载）</h2>
+            <div class="post-meta">
+                本文共计5442个字<span id="busuanzi_container_page_pv" style="display: none;">&nbsp;|&nbsp;
+                    您是第&nbsp;<span id="busuanzi_value_page_pv"></span>&nbsp;位看到它们的小伙伴</span>
+            </div>
+        </div>
+        <div class="post-content markdown-body">
+            <blockquote>
+<p><strong>转载</strong> ｜ 原文：<a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/TfKnWPe08EYOw4z6Kc-5bw">Dev Cell |
+种间妊娠 + 空间多组学：揭示保守母体妊娠程序的物种特异性实现</a> ｜
+公众号：DevBio前沿 ｜ 2026-12-31</p>
+</blockquote>
+<p>原文文字与图片版权归
+DevBio前沿、原论文作者及出版方所有，本文仅作学习存档；如涉版权问题请联系删除。</p>
+<blockquote>
+<p><strong>为什么转这篇</strong>
+这篇文章把“保守”拆成了可检验的两层：空间结构、细胞谱系和核心信号通路在不同物种间对应，而具体的转录因子、配体与受体配置却在物种间替换。双向种间妊娠模型则进一步说明，早期蜕膜的时空程序主要由母体决定，胚胎物种信号更多是调节而非重写。文末对空间分辨率、时序对齐与功能验证的局限也交代得比较清楚。</p>
+</blockquote>
+<p>胚胎着床后的蜕膜发育是哺乳动物妊娠建立的核心环节。子宫基质细胞通过蜕膜化分化，协同免疫、血管、上皮系统共同构建起临时的母胎界面，为早期胚胎提供结构支撑、营养供给与免疫耐受环境。尽管这些核心功能在哺乳动物中高度保守，但不同物种的蜕膜在形态结构、发育时序与分子特征上存在显著差异。这种功能保守性背后的分子实现方式，以及母体程序对胚胎物种身份的耐受边界，一直是发育生殖生物学领域尚未系统解答的问题。</p>
+<p>近期，斯坦福大学 Hiromitsu Nakauchi 团队在《Developmental
+Cell》发表研究，整合空间转录组、单细胞多组学（RNA +
+ATAC）与双向种间妊娠模型，系统绘制了小鼠与大鼠着床后早期蜕膜的时空分子图谱。研究不仅解析了跨物种保守的母体功能骨架与物种特异性的分子执行机制，更通过胚胎
+- 母体物种错配的体内扰动，量化了蜕膜程序的鲁棒性与可塑性边界。</p>
+<figure>
+<img
+src="/figure/posts/interspecies-pregnancy-multiomics-2026/fig01.webp"
+alt="Developmental Cell 论文首页与图形摘要：种间妊娠的时空多组学图谱" />
+<figcaption aria-hidden="true">Developmental Cell
+论文首页与图形摘要：种间妊娠的时空多组学图谱</figcaption>
+</figure>
+<p><em>图：Developmental Cell 论文首页与图形摘要</em></p>
+<h2
+id="一空间转录组保守的区域骨架差异化的基因部署">一、空间转录组：保守的区域骨架，差异化的基因部署</h2>
+<p>研究首先对小鼠胚胎日（E）5.5–6.5、大鼠 E6.5–7.5
+的着床位点进行空间转录组测序，覆盖着床后最初两天的蜕膜发育进程。</p>
+<figure>
+<img
+src="/figure/posts/interspecies-pregnancy-multiomics-2026/fig02.webp"
+alt="小鼠与大鼠着床后早期蜕膜的空间转录组图谱与区域分布" />
+<figcaption
+aria-hidden="true">小鼠与大鼠着床后早期蜕膜的空间转录组图谱与区域分布</figcaption>
+</figure>
+<p><em>图：小鼠与大鼠着床后早期蜕膜的空间转录组图谱与区域分布</em></p>
+<p>通过经典标记基因比对，两个物种的蜕膜呈现出高度对应的空间结构域：包括胚胎邻近的初级蜕膜区（PDZ）、向外分化的次级蜕膜区（SDZ）、子宫肌层、腔上皮（LE）、腺上皮（GE）以及未蜕膜化的前蜕膜基质细胞（pre-DSCs）。Wnt4、Hand2、Bmp2
+等核心孕激素响应基因均呈现典型的反系膜 -
+系膜极性分布，证实了啮齿类动物蜕膜空间组织框架的进化保守性。</p>
+<p>但在保守的空间骨架之下，物种层面的差异同样清晰：</p>
+<ul>
+<li>大鼠蜕膜整体的基因表达密度与信号强度低于小鼠；</li>
+<li>发育时序上，两个物种均呈现非蜕膜化区域缩减、蜕膜化区域扩张的趋势，但大鼠的
+SDZ 与系膜区扩张范围更广，小鼠则以 PDZ/SDZ 过渡区的扩展为主；</li>
+<li>大量同源基因呈现物种特异性的空间表达模式，血管重塑、ECM
+重构相关基因的时空分布差异尤为明显。</li>
+</ul>
+<p>这一结果表明，<strong>蜕膜的宏观空间架构与核心功能模块在进化中高度保守，但具体基因的空间部署与发育速率存在物种特异性的精细调整</strong>。</p>
+<h2
+id="二单细胞多组学保守的细胞谱系特化的调控程序">二、单细胞多组学：保守的细胞谱系，特化的调控程序</h2>
+<p>为进一步在细胞与染色质层面解析保守性与分化，研究对更早发育阶段（小鼠
+E4.5、大鼠 E5.5）至 E6.5/E7.5 的蜕膜组织开展单细胞核多组学测序。</p>
+<figure>
+<img
+src="/figure/posts/interspecies-pregnancy-multiomics-2026/fig03.webp"
+alt="小鼠与大鼠蜕膜的单细胞多组学图谱与细胞谱系组成" />
+<figcaption
+aria-hidden="true">小鼠与大鼠蜕膜的单细胞多组学图谱与细胞谱系组成</figcaption>
+</figure>
+<p><em>图：小鼠与大鼠蜕膜的单细胞多组学图谱与细胞谱系组成</em></p>
+<h3 id="细胞谱系组成的跨物种保守性">细胞谱系组成的跨物种保守性</h3>
+<p>两个物种的蜕膜均包含五大类核心细胞谱系：基质细胞、免疫细胞（髓系 +
+淋巴系）、上皮细胞、内皮细胞、周细胞 /
+平滑肌细胞。各谱系的空间定位高度吻合：上皮细胞富集于腔上皮区，周细胞 /
+平滑肌细胞邻近肌层，内皮细胞集中于血管重塑活跃的
+SDZ，淋巴样细胞定位于系膜区，与空间转录组的区域特征完全对应。</p>
+<p>基质细胞亚群呈现功能状态的跨物种对应性：均可分为增殖态、蜕膜化启动态、信号态、血管重塑态等功能亚群，且对应亚群在空间上定位于相似的解剖区域。双向标记转移分析显示，信号系膜型、前蜕膜型、SDZ
+型等核心基质状态的跨物种对应性超过 30%。</p>
+<p>物种差异同样体现在亚群层面：大鼠的基质细胞细分更精细，存在专门调控形态发生信号（R6
+亚群）和紧密连接屏障形成（R7 亚群）的特有类群；小鼠则存在一个仅在 E4.5
+短暂出现的 Wnt
+信号富集亚群（M9）。免疫细胞与上皮细胞也存在物种特有的亚型组成与特征基因。</p>
+<h3
+id="染色质调控的保守框架与物种特异性部署">染色质调控的保守框架与物种特异性部署</h3>
+<p>通过染色质开放图谱分析，研究发现一个关键规律：<strong>转录因子基序家族（motif
+family）的活性模式在跨物种细胞谱系中高度保守</strong>。例如基质细胞的
+HOX 基序、髓系细胞的 SPI 基序、NK 细胞的 RUNX
+基序，在两个物种中呈现几乎完全一致的谱系特异性激活模式。</p>
+<figure>
+<img
+src="/figure/posts/interspecies-pregnancy-multiomics-2026/fig04.webp"
+alt="蜕膜转录因子调控网络与染色质基序的跨物种比较" />
+<figcaption
+aria-hidden="true">蜕膜转录因子调控网络与染色质基序的跨物种比较</figcaption>
+</figure>
+<p><em>图：蜕膜转录因子调控网络与染色质基序的跨物种比较</em></p>
+<p>但在具体调控因子层面，物种分化显著：</p>
+<ul>
+<li>共鉴定出小鼠 134 个、大鼠 106 个候选阳性调控因子，其中仅 37
+个为两物种共享，17 个为小鼠偏向、11 个为大鼠偏向；</li>
+<li>同一基序家族内部，不同物种会部署不同的旁系同源转录因子执行功能，例如
+HOX 家族的不同成员分别在两个物种中作为核心调控因子；</li>
+<li>部分物种偏向的调控因子，在另一物种中也能检测到对应的基序可及性与 DNA
+足迹，说明调控分化更多来自转录因子的部署差异，而非染色质可及性的整体改变。</li>
+</ul>
+<h2
+id="三细胞间通讯保守通路的物种特异性配体---受体配置">三、细胞间通讯：保守通路的物种特异性配体
+- 受体配置</h2>
+<p>细胞间信号网络是蜕膜功能协同的核心。研究通过 CellChat
+系统解析了两个物种蜕膜中的细胞间通讯图谱。</p>
+<figure>
+<img
+src="/figure/posts/interspecies-pregnancy-multiomics-2026/fig05.webp"
+alt="小鼠与大鼠蜕膜细胞间通讯网络及配体-受体配置" />
+<figcaption
+aria-hidden="true">小鼠与大鼠蜕膜细胞间通讯网络及配体-受体配置</figcaption>
+</figure>
+<p><em>图：小鼠与大鼠蜕膜细胞间通讯网络及配体-受体配置</em></p>
+<h3 id="核心信号通路的高度保守性">核心信号通路的高度保守性</h3>
+<p>共鉴定出 25
+条两个物种共享的信号通路，排名靠前的包括胶原、层粘连蛋白、PTN 等 ECM
+相关通路，以及血管发育、生长因子信号通路，与蜕膜组织重塑、血管生成的核心生理功能完全一致。</p>
+<p>在这 25 条共享通路中，19 条采用了完全相同的配体 -
+受体（LR）对与相同的源 -
+靶细胞类型，构成了跨物种保守的核心信号架构，涵盖 BMP 形态发生信号、ANGPT
+血管重塑、PDGF 生长因子信号、ECM 黏附信号等关键过程。</p>
+<h3 id="物种特异性的信号分子配置">物种特异性的信号分子配置</h3>
+<p>剩余的 6 条共享通路存在不同程度的物种差异：部分通路保留相同的源 -
+靶细胞类型，但使用不同的配体 - 受体对；部分通路（如非经典
+Wnt、THBS）则采用了完全不同的细胞互作模式与分子配置。</p>
+<p>即使是共享的配体 -
+受体相互作用，也存在<strong>空间表达模式与出现时序的物种差异</strong>。例如
+ECM 通路中的 Cd44
+在两个物种的肌层均有表达，但在小鼠中延伸至系膜区；整合素受体 Itga8
+则呈现完全不重叠的空间分布（小鼠肌层 vs 大鼠系膜 / PDZ 区）。</p>
+<p>配体替换与受体替换是信号通路物种特异性实现的主要方式：在相同的通路与细胞类型背景下，两个物种会使用不同的配体（对应同一受体）或不同的受体（对应同一配体），且这些替代分子通常表达在相似的解剖区域，在保证局部信号功能保守的同时，实现了分子层面的进化分歧。</p>
+<p>调控元件分析进一步显示，这些信号基因的启动子区域染色质可及性高度保守，但远端调控元件的进化保守性较低，符合“启动子功能保守、增强子快速进化”的一般规律。</p>
+<h2
+id="四种间妊娠核心蜕膜程序不依赖胚胎物种匹配">四、种间妊娠：核心蜕膜程序不依赖胚胎物种匹配</h2>
+<p>为了测试母体蜕膜程序对胚胎物种身份的鲁棒性，研究构建了双向种间妊娠模型作为体内扰动：</p>
+<figure>
+<img
+src="/figure/posts/interspecies-pregnancy-multiomics-2026/fig06.webp"
+alt="双向种间妊娠模型及种间蜕膜的空间转录组图谱" />
+<figcaption
+aria-hidden="true">双向种间妊娠模型及种间蜕膜的空间转录组图谱</figcaption>
+</figure>
+<p><em>图：双向种间妊娠模型及种间蜕膜的空间转录组图谱</em></p>
+<ul>
+<li><strong>rM</strong>：大鼠囊胚移植入假孕小鼠子宫；</li>
+<li><strong>mR</strong>：小鼠囊胚移植入假孕大鼠子宫。</li>
+</ul>
+<p>已知这类跨物种移植的胚胎会在胎盘形成前停止发育，但蜕膜组织可在早期阶段维持结构完整。研究利用这一特性，专门考察母体组织在胚胎物种错配下的保留程度与重塑模式。</p>
+<h3 id="空间结构的整体保留与局部紊乱">空间结构的整体保留与局部紊乱</h3>
+<p>空间转录组分析显示，种间妊娠的蜕膜保留了绝大部分经典空间区域，核心蜕膜化模块（SDZ
+扩张、SMC ECM
+重塑等）均存在，只是表达水平有所降低，区域边界相对模糊。自然杀伤细胞（uNK）相关标记在系膜区的表达下降，提示免疫相关程序对胚胎物种信号更为敏感。</p>
+<p>同时也出现了一些非正常结构：例如缺乏 Wnt5a
+的“非经典系膜区”，以及散在分布的 RNA
+加工富集区域。这些异常结构的基因特征提示，物种错配会导致部分区域的细胞状态与组织结构紊乱。</p>
+<figure>
+<img
+src="/figure/posts/interspecies-pregnancy-multiomics-2026/fig07.webp"
+alt="种间妊娠蜕膜的单细胞转录组图谱与细胞亚群" />
+<figcaption
+aria-hidden="true">种间妊娠蜕膜的单细胞转录组图谱与细胞亚群</figcaption>
+</figure>
+<p><em>图：种间妊娠蜕膜的单细胞转录组图谱与细胞亚群</em></p>
+<p>时间动态分析显示，种间蜕膜的区域组成变化趋势与<strong>母体物种</strong>高度一致：小鼠作为母体时，呈现非蜕膜化区减少的特征；大鼠作为母体时，呈现
+SDZ
+与系膜区扩张的特征。这直接说明，蜕膜的时空发育模式主要由母体遗传背景决定，胚胎物种信号的影响是次要的。</p>
+<h3
+id="细胞谱系的核心保守性与亚型重塑">细胞谱系的核心保守性与亚型重塑</h3>
+<p>单细胞转录组分析证实，种间妊娠的蜕膜包含所有主要细胞谱系，整体谱系组成与同种妊娠高度相似。上皮细胞、周细胞
+/
+平滑肌细胞的转录组与同种妊娠匹配度最高，说明这两类细胞的身份维持几乎不依赖胚胎物种信号。</p>
+<p>内皮细胞与免疫细胞的亚型重塑更为明显：例如 rM
+中出现细胞毒性淋巴样细胞，mR 中 T
+细胞亚群比例改变；内皮细胞的分化状态也与同种妊娠存在差异。</p>
+<p>基质细胞方面，核心的功能亚群（增殖、蜕膜化、信号、血管重塑）均得以保留，标记基因与空间定位和母体物种一致。但也出现了同种妊娠中未观察到的亚群，例如
+mR
+中的免疫相关基质细胞群。此外，前蜕膜细胞群体的持续存在提示，胚胎物种错配可能延缓或部分干扰了基质细胞的蜕膜化进程。</p>
+<h2
+id="五信号网络的可塑性配体---受体的扩张与重分布">五、信号网络的可塑性：配体
+- 受体的扩张与重分布</h2>
+<p>种间妊娠为研究信号网络的适应性提供了天然的扰动模型。分析发现，在 19
+条四组共享的通路中，16 条采用了完全一致的配体 - 受体 -
+细胞类型配置，构成了高度保守的核心信号网络。</p>
+<p>在此基础上，研究观察到两种典型的信号重编程模式：</p>
+<ol type="1">
+<li><strong>受体 /
+配体扩张</strong>：同一个配体在种间条件下，同时启用小鼠型与大鼠型两种受体（或反之）。这种模式在
+rM
+中更为普遍，相当于母体通过补充额外的信号组件来应对不匹配的胚胎信号。</li>
+<li><strong>受体 /
+配体重分布</strong>：原本在大鼠中使用的受体，在两种种间妊娠中被分配到不同的细胞场景中使用。这种重分布提示，信号网络可以通过调整分子的部署范围来适应物种错配。</li>
+</ol>
+<p>研究还鉴定了少量严格的母体物种特异性与胚胎物种特异性信号。例如
+Cdh4-Cdh4 同型相互作用为小鼠 / rM 特有，定位于 PDZ/SDZ 区，在大鼠与 mR
+中几乎不表达，代表了物种特异性的细胞间黏附程序。</p>
+<figure>
+<img
+src="/figure/posts/interspecies-pregnancy-multiomics-2026/fig08.webp"
+alt="种间妊娠中信号网络的配体-受体扩张与重分布" />
+<figcaption
+aria-hidden="true">种间妊娠中信号网络的配体-受体扩张与重分布</figcaption>
+</figure>
+<p><em>图：种间妊娠中信号网络的配体-受体扩张与重分布</em></p>
+<h2 id="讨论与展望">讨论与展望</h2>
+<p>这项研究构建了迄今最全面的啮齿类早期蜕膜空间多组学图谱，并创新性地将种间妊娠作为体内扰动工具，系统解析了母体蜕膜程序的保守性与特异性。</p>
+<figure>
+<img
+src="/figure/posts/interspecies-pregnancy-multiomics-2026/fig09.webp"
+alt="研究概念图：保守的母体程序与物种特异性的分子实现" />
+<figcaption
+aria-hidden="true">研究概念图：保守的母体程序与物种特异性的分子实现</figcaption>
+</figure>
+<p><em>图：研究概念图——保守的母体程序与物种特异性的分子实现</em></p>
+<p>研究提出核心模型：<strong>哺乳动物早期妊娠存在一个进化上高度保守的母体功能骨架——包括空间组织结构、主要细胞谱系、核心信号通路与基序调控网络；而在这个骨架之上，不同物种通过差异化的基因空间部署、转录因子使用、配体
+- 受体配置，实现物种特异性的分子执行</strong>。</p>
+<p>种间妊娠实验进一步证明，这个核心母体骨架具有很强的鲁棒性：即使胚胎物种完全不匹配，核心的蜕膜结构、细胞组成与功能程序依然可以维持。这也解释了为何异种胚胎可以在早期阶段成功着床并诱导蜕膜化。同时，胚胎物种信号也能部分重塑母体的细胞状态与信号网络，提示母体
+- 胚胎之间存在双向的分子对话。</p>
+<p>这项工作为理解妊娠进化、生殖障碍与跨物种生殖生物学提供了新的研究框架。当然研究也存在局限：空间转录组尚未达到单细胞分辨率；发育时间点仅为近似对应，缺乏精确的时序对齐；信号互作均为转录组水平预测，缺乏蛋白水平与功能验证。未来结合更高分辨率的时空组学与功能实验，将进一步揭示母体
+- 胚胎互作的进化逻辑与分子机制。</p>
+<p><strong>论文信息</strong>：Igarashi KJ, Nishimura T, Suchy FP, Baker
+JC, Nakauchi H. A spatial multi-omic atlas of interspecies pregnancy
+reveals species-specific implementation of conserved maternal programs.
+<em>Dev Cell</em>. 2026 Dec 29:S1534-5807(26)00474-0. <a
+target="_blank" rel="noopener" href="https://doi.org/10.1016/j.devcel.2026.12.004">doi:10.1016/j.devcel.2026.12.004</a></p>
+<hr />
+<p>本文为学习存档的转载，文字与图表版权归
+DevBio前沿、原论文作者及出版方所有；研究结论以 Developmental Cell
+原文为准。</p>
+
+            
+                
+
+            
+        </div>
+        <div class="post-tool">
+            <a class="btn-thumbs-up" href="javascript:void(0);" data-cid="52" title="95">
+                <i class="fa fa-thumbs-up" aria-hidden="true"></i> 打赏
+            </a>
+        </div>
+        
+        <div class="post-tags">标签：
+            
+            <a href="/tags/note/">note</a>
+            
+            <a href="/tags/biology/">biology</a>
+            
+            <a href="/tags/ATAC-seq/">ATAC-seq</a>
+            
+            <a href="/tags/single-cell/">single-cell</a>
+            
+            <a href="/tags/genomics/">genomics</a>
+            
+            <a href="/tags/spatial-transcriptomics/">spatial-transcriptomics</a>
+            
+        </div>
+        
+    </article>
+    
+        <p style="text-align: center">本文代表个人观点，内容仅供参考。若有不恰当之处，望不吝赐教！</p>
+    
+    
+    
+
+</div>
+
+
+        </div><!-- end #main-->
+    </div><!-- end #body -->
+    
+<footer class="footer">
+    <div class="footer-inner" style="text-align: 'center'">
+        <p>
+            
+            <a href="/about"  title="关于">关于</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <!-- 自定义链接 -->
+            <a href="/help" title="帮助" >帮助</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/links" title="友链">友链</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/sitemap.xml" title="地图">地图</a>&nbsp;&nbsp<em>·</em>&nbsp;&nbsp
+            <a href="/home-en/" title="English">English</a>
+            
+        </p>
+        <p>
+            本站已建立&nbsp<a href="/timeline" id="siteBuildingTime"></a>&nbsp天，<a href="https://github.com/Landau1994/landau1994.github.io/blob/source/LICENSE" target="_blank" rel="license noopener">除另有注明外，本站采用 MIT + NO CLAUDE 许可协议（MITNC-1.0）</a><br/>
+            ©2017-<span id="cpYear"></span> 基于&nbsp<a href="http://hexo.io" target="_blank" rel="nofollow">Hexo</a>
+            ，主题采用&nbsp&nbsp<a href="https://github.com/tangkunyin/hexo-theme-jsimple" target="_blank" rel="bookmark">JSimple</a>
+            ，作者&nbsp<a href="https://landau1994.github.io" target="_blank" rel="friend">landau1994</a>
+            ，Hosted by <a href="https://pages.github.com/" target="_blank" rel="nofollow">GitHub Pages</a>
+            <br/>
+            <span id="busuanzi_container_site_pv" style="display: none;">
+                本站总访问量 <span id="busuanzi_value_site_pv"><i class="fa fa-spinner fa-spin"></i></span> 次
+            </span>
+            &nbsp; | &nbsp;
+            <span id="busuanzi_container_site_uv" style="display: none;">
+                本站访客数 <span id="busuanzi_value_site_uv"><i class="fa fa-spinner fa-spin"></i></span> 人
+            </span>
+        </p>
+    </div>
+</footer>
+
+<script src="/js/SimpleCore.js"></script>
+
+
+
+<script>
+window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = 'https://events.vercount.one/js';
+    document.body.appendChild(s);
+});
+</script>
+
+</div>
+<!-- search pop -->
+<div class="popup search-popup local-search-popup">
+    <div class="local-search-header clearfix">
+        <span class="search-icon">
+            <i class="fa fa-search"></i>
+        </span>
+        <span class="popup-btn-close">
+            <i class="fa fa-times-circle"></i>
+        </span>
+        <div class="local-search-input-wrapper">
+            <input id="local-search-input"
+                   spellcheck="false"
+                   type="text"
+                   autocomplete="off"
+                   placeholder="请输入查询关键词"/>
+        </div>
+    </div>
+    <div id="local-search-result"></div>
+</div>
+<div class="fixed-btn">
+    <a class="btn-gotop" href="javascript:"> <i class="fa fa-angle-up"></i></a>
+</div>
+<script>
+    $(function () {
+        var jsi_config = {
+            buildingTime: '08/01/2018',
+            current: $('.post-tags').length > 0 ? 'post' : 'archive',
+            snsQRCode: '/images/sns-qrcode.png',
+            donateImg: '/images/donate-qr.png',
+            localSearch: { dbPath: '' },
+            readMode: 'day'
+        };
+        
+            jsi_config.localSearch = {
+                dbPath: '/search.json',
+                trigger: 'auto',
+                topN: '1',
+                unescape: 'false'
+            }
+        
+        SimpleCore.init(jsi_config);
+        
+    });
+</script>
+</body>
+</html>
