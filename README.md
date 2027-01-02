@@ -90,6 +90,7 @@ git push origin source
 
 ## 更新日志
 
+- **2027-01-02**: 发布 UDL 第 4 章习题笔记（二）4.7–4.11（第 4 章收尾）：ReLU 表示恒等映射、四段折叠函数与 $4^n$ 自复合、两单元/四单元的满幅往返能力、等宽深层网络参数公式、同参数量浅网与深网的区域数和速度比较（286 参数；96 vs $6^{10}$ 区域；含 3 张图）。依赖：`npm.cmd outdated` 仅 `@mathjax/src` 4.1.3 可升（按约定保持 4.1.2），无需更新；`npm audit` 为 0。
 - **2026-12-31**: 依赖安全更新：通过 npm `overrides` 将全部 `domutils`（含 `htmlparser2` 7/9/10 的传递依赖）升级并固定到 4.1.2，修复深层嵌套或宽文档触发 `removeSubsets()` CPU 占用过高的问题（GHSA-42h4-gpjh-8xhf / CVE-2026-145165）。同时 `npm update` 更新 `glob`、`minimatch`、`nunjucks`、`rimraf` 等传递依赖；`@mathjax/src` 保持 4.1.2。`npm audit` 为 0 漏洞，全量构建通过（506 个文件），公式页无 `data-mjx-error`。
 - **2026-12-26**: 发布 UDL 第 4 章习题笔记（一）4.1–4.6：两个折线网络的复合、四个结构超参数、两层 ReLU 的尺度重分配、三层隐藏网络的矩阵方程与维数、深度/宽度读法、加深与加宽的权重代价（含 3 张图）。依赖：`npm update` 更新 `underscore` 1.13.8 → 1.13.9（仅 lockfile，构建通过、无 `data-mjx-error`）；`@mathjax/src` 保持 4.1.2，`npm audit` 仍有 3 个 moderate（stylus 链）。
 - **2026-12-19**: 发布 UDL 第 3 章习题笔记（三）3.13–3.18（第 3 章收尾）：二维七种激活模式、三维最多 8 个区域、Zaslavsky 公式的 7 与 16、两个网络的方程与作图、参数公式 $P=(D_i+1)D+(D+1)D_o$（含 3 张图）。依赖：`npm update` 更新 `highlight.js` 11.12.0 → 11.13.0（仅 lockfile，构建通过、公式页无 `data-mjx-error`）；`@mathjax/src` 保持 4.1.2，`npm audit` 仍有 3 个 moderate（stylus 链）。
